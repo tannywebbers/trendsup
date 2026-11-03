@@ -14,6 +14,16 @@ User confirmed ownership/permission. Backend: **user's existing (external) Supab
 - [x] Frontend wired to the real project via .env.local (VITE_SUPABASE_URL + publishable key).
 - [x] Cleanup: repo has no .sql files, no supabase/ or migrations directories; the Files copy of
       the repair SQL removed.
+- [x] Nov 3 fixes: chat fits the screen on both ends (client widget responsive — fills small
+      screens, capped on desktop; admin inbox full-bleed with mobile single-pane flow); tickets
+      default to "pending" in the DB until an admin opens/claims them (support_tickets default,
+      ensure/open/reply functions updated, existing unassigned tickets migrated); nav tab
+      highlight corrected on both ends (section-prefix matching); app state persists (React
+      Query staleTime 5 min / gcTime 30 min / no refetch-on-focus; chat widget open/minimized/
+      draft kept in sessionStorage across reloads); forgot-password + reset-password flow added
+      for both client and admin logins (/forgot-password, /reset-password).
+- [ ] Password reset email delivery end to end — blocked on the user's Supabase SMTP config;
+      the reset page, invalid-link state and both login links are verified in the browser.
 
 ## Notes
 - Repo supabase/functions already live in the user's Supabase project — not copied.
