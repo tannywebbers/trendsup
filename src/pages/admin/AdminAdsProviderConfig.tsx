@@ -149,7 +149,7 @@ export default function AdminAdsProviderConfig() {
             is_enabled: ad.is_enabled,
             ad_code: ad.ad_code,
             placement: ad.placement,
-          })
+          } as any)
           .eq("ad_type", ad.ad_type);
         if (error) throw error;
       }

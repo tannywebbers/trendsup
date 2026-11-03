@@ -129,7 +129,7 @@ export default function AdminAppSettings({ initialTab = "branding" }: { initialT
           ...defaultSettings,
           ...data,
           social_links: (data.social_links as unknown as SocialLinks) || defaultSettings.social_links,
-        });
+        } as AppSettings);
       }
 
       const { data: siteData } = await supabase
