@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/rr-compat";
 import { motion } from "framer-motion";
 import { 
   Coins, 

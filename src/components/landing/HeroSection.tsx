@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Play, Sparkles, Heart, MessageCircle, Bookmark, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/rr-compat";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 

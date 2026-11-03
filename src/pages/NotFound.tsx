@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/rr-compat";
 import { useEffect } from "react";
 
 const NotFound = () => {

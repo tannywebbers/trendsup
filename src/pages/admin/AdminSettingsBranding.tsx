@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/rr-compat";
 import { ArrowLeft, Palette, Globe, Smartphone, Share2, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 

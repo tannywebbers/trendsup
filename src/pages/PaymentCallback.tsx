@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "@/lib/rr-compat";
 import { motion } from "framer-motion";
 import { Loader2, CheckCircle2, XCircle, Coins } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
