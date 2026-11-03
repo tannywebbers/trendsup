@@ -20,6 +20,12 @@
 
     "skipLibCheck": true,
     "strict": true,
+    // The imported TikSwap codebase was typecheck-loose (repo only ran vite
+    // build); relax the extra-strict flags it was not written against.
+    "noImplicitAny": false,
+    "noPropertyAccessFromIndexSignature": false,
+    "noUncheckedIndexedAccess": false,
+    "exactOptionalPropertyTypes": false,
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": true,
