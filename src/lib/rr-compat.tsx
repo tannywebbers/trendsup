@@ -11,14 +11,14 @@ import {
   Link as TanLink,
   Navigate as TanNavigate,
   Outlet,
-  useLocation,
+  useLocation as useTanLocation,
   useParams as useTanParams,
   useNavigate as useTanNavigate,
   useSearch,
   useRouterState,
 } from "@tanstack/react-router";
 
-export { Link as TanLinkInternal, Outlet, useLocation };
+export { Link as TanLinkInternal, Outlet };
 
 export type NavLinkProps = {
   to?: string;
@@ -31,6 +31,36 @@ export type NavLinkProps = {
   title?: string;
   "aria-label"?: string;
 };
+
+/**
+ * History state must be JSON-serializable; react-router callers pass rich
+ * objects (e.g. the whole location) that can contain circular references.
+ * Anything unserializable is dropped.
+ */
+function toHistoryState(state: unknown): unknown {
+  if (state === undefined || state === null) return undefined;
+  try {
+    return JSON.parse(
+      JSON.stringify(state, (_k, v) => (typeof v === "function" ? undefined : v)),
+    );
+  } catch {
+    return undefined;
+  }
+}
+
+export function useLocation() {
+  const location = useTanLocation();
+  return useMemo(
+    () => ({
+      pathname: location.pathname,
+      search: location.search,
+      hash: location.hash,
+      state: location.state,
+      key: location.key,
+    }),
+    [location.pathname, location.search, location.hash, location.state, location.key],
+  );
+}
 
 export const Link = forwardRef<HTMLAnchorElement, any>(function Link(
   { to, ...rest },
