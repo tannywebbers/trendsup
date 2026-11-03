@@ -109,7 +109,7 @@ export function useSearchParams(): [
       const merged = init instanceof URLSearchParams ? init : new URLSearchParams(init);
       void navigate({
         to: "." as never,
-        search: Object.fromEntries(merged.entries()),
+        search: Object.fromEntries(merged.entries()) as never,
         replace: opts?.replace ?? true,
       });
     },

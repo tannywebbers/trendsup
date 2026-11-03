@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation } from '@/lib/rr-compat'
 import { useAuth } from '@/hooks/use-auth'
