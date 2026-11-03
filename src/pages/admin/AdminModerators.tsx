@@ -207,7 +207,7 @@ export default function AdminModerators() {
         };
       });
 
-      setModerators(mods);
+      setModerators(mods as Moderator[]);
     } catch (error) {
       console.error("Error fetching moderators:", error);
       toast({ variant: "destructive", title: "Error", description: "Failed to load moderators." });
