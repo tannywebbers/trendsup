@@ -85,7 +85,7 @@ export function Navigate(props: any) {
     <TanNavigate
       to={props.to as never}
       replace={props.replace}
-      state={toHistoryState(props.state)}
+      state={toHistoryState(props.state) as never}
     />
   );
 }
