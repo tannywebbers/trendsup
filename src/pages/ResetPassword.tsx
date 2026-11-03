@@ -64,12 +64,12 @@ export default function ResetPassword() {
       const { error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
       setDone(true);
+      const toAdmin = sessionStorage.getItem(RESET_INTENT_KEY) === "admin";
       sessionStorage.removeItem(RESET_INTENT_KEY);
       toast({
         title: "Password updated",
         description: "You can now sign in with your new password.",
       });
-      const toAdmin = sessionStorage.getItem(RESET_INTENT_KEY) === "admin";
       setTimeout(() => navigate(toAdmin ? "/baki/stage/admin/login" : "/login"), 1500);
     } catch (err: any) {
       toast({

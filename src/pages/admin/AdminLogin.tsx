@@ -193,6 +193,20 @@ export default function AdminLogin() {
               {errors.password && <p className="text-xs text-red-400">{errors.password}</p>}
             </div>
 
+            <div className="flex justify-end">
+              <Link
+                to="/forgot-password"
+                onClick={() => {
+                  try {
+                    sessionStorage.setItem("password-reset-intent", "admin");
+                  } catch {}
+                }}
+                className="text-xs text-neutral-400 hover:text-neutral-200 hover:underline"
+              >
+                Forgot password?
+              </Link>
+            </div>
+
             {authError && (
               <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20">
                 <p className="text-sm text-red-400">{authError}</p>
