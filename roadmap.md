@@ -1,6 +1,6 @@
 # Import tannywebbers/trendup-clientside (TikSwap) into this project
 
-User confirmed ownership/permission. Backend: **user's existing (external) Supabase** — connected by the user in Settings → General → External Supabase → Connect; not yet connected.
+User confirmed ownership/permission. Backend: **user's existing (external) Supabase** — reachable directly from the sandbox via the DB password from the user's env file; app wired through .env.local.
 
 ## Tasks
 - [x] Import source, deps, route files, theme, providers; build clean; typecheck clean
