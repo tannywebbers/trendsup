@@ -199,7 +199,7 @@ export function ProfilePage() {
           last_name: formData.lastName,
           country: formData.country,
         })
-        .eq("user_id", user?.id);
+        .eq("user_id", user?.id as string);
 
       if (error) throw error;
 

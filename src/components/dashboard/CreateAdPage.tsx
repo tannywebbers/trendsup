@@ -63,7 +63,7 @@ export function CreateAdPage() {
       const { error: adError } = await supabase
         .from("ads")
         .insert({
-          creator_id: user?.id,
+          creator_id: user?.id as string,
           tiktok_post_url: postLink,
           task_type: "combo_large" as any,
           required_completions: completions,
@@ -78,11 +78,11 @@ export function CreateAdPage() {
       const { error: updateError } = await supabase
         .from("profiles")
         .update({ tik_points: userBalance - totalCost })
-        .eq("user_id", user?.id);
+        .eq("user_id", user?.id as string);
       if (updateError) throw updateError;
 
       await supabase.from("transactions").insert({
-        user_id: user?.id,
+        user_id: user?.id as string,
         amount: -totalCost,
         type: "spend",
         description: "Added post for content boost",

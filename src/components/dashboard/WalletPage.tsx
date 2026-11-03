@@ -131,7 +131,7 @@ export function WalletPage() {
       const { data: profile, error: profileError } = await supabase
         .from("profiles")
         .select("tik_points")
-        .eq("user_id", user?.id)
+        .eq("user_id", user?.id as string)
         .single();
 
       if (profileError) throw profileError;
@@ -140,7 +140,7 @@ export function WalletPage() {
       const { data: txData, error: txError } = await supabase
         .from("transactions")
         .select("*")
-        .eq("user_id", user?.id)
+        .eq("user_id", user?.id as string)
         .order("created_at", { ascending: false })
         .limit(20);
 

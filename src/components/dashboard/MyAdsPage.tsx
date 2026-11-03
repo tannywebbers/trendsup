@@ -123,7 +123,7 @@ export function MyAdsPage() {
       const { data: adsData, error: adsError } = await supabase
         .from("ads")
         .select("*")
-        .eq("creator_id", user?.id)
+        .eq("creator_id", user?.id as string)
         .order("created_at", { ascending: false });
 
       if (adsError) throw adsError;
@@ -134,7 +134,7 @@ export function MyAdsPage() {
       const { data: boosts } = await (supabase as any)
         .from("post_boosts")
         .select("ad_id")
-        .eq("creator_id", user?.id)
+        .eq("creator_id", user?.id as string)
         .eq("status", "active");
       const boostedAdIds = new Set(boosts?.map((b: any) => b.ad_id) || []);
 

@@ -81,7 +81,7 @@ export default function TaskBrowser() {
         supabase
           .from("task_submissions")
           .select("ad_id")
-          .eq("user_id", user?.id),
+          .eq("user_id", user?.id as string),
         supabase
           .from("ads")
           .select("*")
@@ -97,7 +97,7 @@ export default function TaskBrowser() {
 
       let ads = (adsRes.data || []).filter(
         (a: any) =>
-          a.creator_id !== user?.id &&
+          a.creator_id !== user?.id as string &&
           a.completed_count < a.required_completions &&
           !submittedAds.has(a.id)
       );

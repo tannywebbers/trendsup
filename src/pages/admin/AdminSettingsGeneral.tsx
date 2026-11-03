@@ -62,7 +62,7 @@ export default function AdminSettingsGeneral() {
         .from("smtp_config")
         .select("is_enabled, password_set")
         .maybeSingle();
-      setSmtpConfigured(smtpData?.is_enabled && smtpData?.password_set);
+      setSmtpConfigured(Boolean(smtpData?.is_enabled && smtpData?.password_set));
     } catch (error) {
       console.error("Error fetching settings:", error);
     } finally {

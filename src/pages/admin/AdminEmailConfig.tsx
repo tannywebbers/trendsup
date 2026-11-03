@@ -145,7 +145,7 @@ export default function AdminEmailConfig() {
       if (smtpConfig.id) {
         const { error } = await supabase
           .from("smtp_config")
-          .update(updateData)
+          .update(updateData as any)
           .eq("id", smtpConfig.id);
         
         if (error) throw error;

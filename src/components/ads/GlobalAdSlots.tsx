@@ -54,7 +54,7 @@ export function GlobalAdSlot({ slot, className = "" }: AdSlotProps) {
         return;
       }
 
-      setAdSetting(data);
+      setAdSetting(data as AdSetting);
     } catch (error) {
       console.error(`Error fetching ad slot ${slot}:`, error);
     }

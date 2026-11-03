@@ -187,7 +187,7 @@ export default function AdminModerators() {
         roleMap.set(r.user_id, r.role);
       });
 
-      const mods: Moderator[] = (permissionsData || []).map(perm => {
+      const mods = (permissionsData || [] as any[]).map(perm => {
         const profile = profilesData?.find(p => p.user_id === perm.user_id);
         return {
           id: perm.id,
