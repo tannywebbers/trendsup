@@ -169,6 +169,7 @@ function LiveChat() {
   const scrollRef = useRef(null)
   const inputRef = useRef(null)
   const fileRef = useRef(null)
+  const restoredRef = useRef(false)
 
   const isAdminArea = location.pathname.startsWith('/baki/stage/admin')
 
@@ -225,6 +226,28 @@ function LiveChat() {
     window.addEventListener('openLiveChat', open)
     return () => window.removeEventListener('openLiveChat', open)
   }, [])
+
+  // Persist the widget's state (open, minimized, typed draft) in this tab's
+  // sessionStorage so switching tabs or reloading the page brings the chat back
+  // exactly as it was instead of starting over.
+  useEffect(() => {
+    if (restoredRef.current) return
+    restoredRef.current = true
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('livechat-ui-state') || 'null')
+      if (saved?.open) {
+        setIsOpen(true)
+        setIsMinimized(!!saved.min)
+        if (typeof saved.draft === 'string' && saved.draft) setInput(saved.draft)
+      }
+    } catch {}
+  }, [])
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('livechat-ui-state', JSON.stringify({ open: isOpen, min: isMinimized, draft: input }))
+    } catch {}
+  }, [isOpen, isMinimized, input])
 
   useEffect(() => {
     if (!isOpen || !session || isAdminArea) return
@@ -453,7 +476,11 @@ function LiveChat() {
 
       {isOpen && (
         <div
-          className={`fixed bottom-6 right-6 z-50 flex w-80 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:w-96 transition-all ${isMinimized ? 'h-14' : 'h-[500px] max-h-[80vh]'}`}
+          className={`fixed z-50 flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transition-all ${
+            isMinimized
+              ? 'inset-x-2 bottom-2 h-14 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-96'
+              : 'inset-x-2 bottom-2 top-2 sm:inset-x-auto sm:top-auto sm:bottom-6 sm:right-6 sm:w-96 sm:h-[min(600px,calc(100dvh-3.5rem))]'
+          }`}
         >
           <div className="flex h-14 shrink-0 items-center gap-3 border-b border-[#e5e5ea] bg-white px-4">
             {supportStaff ? (
