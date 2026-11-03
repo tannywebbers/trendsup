@@ -54,8 +54,8 @@ export function Navigate(props: any) {
   return <TanNavigate to={props.to as never} replace={props.replace} state={props.state} />;
 }
 
-export function useParams(): Record<string, string | undefined> {
-  return useTanParams({ strict: false }) as Record<string, string | undefined>;
+export function useParams<T = Record<string, string>>(): T {
+  return useTanParams({ strict: false }) as unknown as T;
 }
 
 /**
@@ -71,7 +71,11 @@ export function useNavigate() {
         return;
       }
       if (typeof to === "string") {
-        void navigate({ to: to as never, replace: opts?.replace, state: opts?.state });
+        void navigate({
+          to: to as never,
+          replace: opts?.replace,
+          state: opts?.state as never,
+        });
         return;
       }
       void navigate(to);
