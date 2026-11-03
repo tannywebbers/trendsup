@@ -466,7 +466,7 @@ return (
     // two full-height panes run edge to edge and fit the viewport exactly.
     <div className="-mx-4 -my-4 lg:-mx-6 lg:-my-6 bg-white">
       <div className="grid lg:grid-cols-[clamp(300px,24%,380px)_1fr]">
-            <div className={`flex ${PANEL_H} flex-col border-r border-slate-100`}>
+            <div className={`${activeId ? 'hidden lg:flex' : 'flex'} ${PANEL_H} flex-col border-r border-slate-100`}>
               <div className="shrink-0 border-b border-slate-100 p-4">
                 <div className="relative">
                   <IconSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -600,7 +600,10 @@ return (
                 </div>
               )}
             </div>
-            <div className="min-w-0">
+            {/* Mobile: single pane — the list until a ticket is opened, then only
+                the thread (the ‹ back button returns to the list). Desktop keeps
+                both panes side by side. */}
+            <div className={`${activeId ? 'block' : 'hidden'} lg:block min-w-0`}>
               {current ? (
                 <TicketThread
                   key={current.id}
