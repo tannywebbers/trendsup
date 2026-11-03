@@ -1,0 +1,6 @@
+import { createFileRoute } from "@tanstack/react-router";
+import Notifications from "@/pages/Notifications";
+
+export const Route = createFileRoute("/dashboard/notifications")({
+  component: Notifications,
+});
