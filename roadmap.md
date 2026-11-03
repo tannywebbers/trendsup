@@ -1,20 +1,20 @@
 # Import tannywebbers/trendup-clientside (TikSwap) into this project
 
-User confirmed ownership/permission. Choices: **existing Supabase** (user connects it via Settings → External Supabase; env VITE_SUPABASE_* already wired in repo client), **full app** scope.
+User confirmed ownership/permission. Backend: **user's existing (external) Supabase** — connected by the user in Settings → General → External Supabase → Connect; not yet connected.
 
 ## Tasks
-- [x] Download repo, inspect scope (185 TS files, 71 pages, ~50 admin pages)
-- [ ] Copy src/pages, components, hooks, lib, context, assets, integrations into project (skip App.tsx, App.css)
-- [ ] Install missing deps; pin react-day-picker v8, @hookform/resolvers v3, date-fns v3 to match repo code
-- [ ] RR compat shim (src/lib/rr-compat.tsx): Link, NavLink, Navigate, Outlet, useParams, useLocation, useNavigate, useSearchParams; sed react-router-dom → @/lib/rr-compat
-- [ ] Generate route files from App.tsx route table (dashboard layout w/ ProtectedRoute; admin layout w/ standalone bypass for login/verify-2fa/db; root notFound → pages/NotFound)
-- [ ] Port index.css tokens to src/styles.css (hsl wrap, success/warning tokens, shadows, gradients, keyframes, utilities, typography plugin)
-- [ ] Mount providers in __root.tsx (DBInitProvider, ThemeProvider, TooltipProvider, Toaster, Sonner, AuthProvider, LiveChat, PwaManifestUpdater); guard localStorage in supabase client for SSR
-- [ ] Build + fix loop until clean
-- [ ] Playwright check: landing renders, /login renders, dashboard redirects to login signed-out
-- [ ] Report: user connects own Supabase in Settings → External Supabase
+- [x] Import source, deps, route files, theme, providers; build clean; typecheck clean
+- [x] Playwright checks: landing renders, /login + admin login render, dashboard protected
+- [x] Livechat diagnosis: UI calls 11 database functions; repo SQL only defines 3
+      (open_support_chat, ensure_support_ticket, get_public_branding). Repair script
+      written to /mnt/documents/livechat-database-fix.sql (tables, 10 RPCs, RLS,
+      realtime publication, support-attachments bucket + storage policies).
+- [ ] User connects external Supabase in Settings → General → External Supabase → Connect
+- [ ] Apply livechat-database-fix.sql to the connected database, then verify chat
+      end-to-end (customer send/receive + admin inbox reply)
 
 ## Notes
-- Repo supabase/functions already live in the user's Supabase project — not copied; app calls them via supabase.functions.invoke.
-- vite-plugin-pwa skipped (not supported here); PwaManifestUpdater component kept.
-- supabase/database/*.sql kept in repo only; user's DB already migrated.
+- Repo supabase/functions already live in the user's Supabase project — not copied.
+- livechat RPCs expected by the UI: my_chat_summary, open_support_chat, open_support_ticket,
+  get_support_ticket, mark_support_ticket_read, ensure_support_ticket, reply_support_ticket,
+  end_support_chat, set_support_ticket_status, list_support_tickets, get_public_branding.
