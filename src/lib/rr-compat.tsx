@@ -49,14 +49,14 @@ function toHistoryState(state: unknown): unknown {
 }
 
 export function useLocation() {
-  const location = useTanLocation();
+  const location = useTanLocation() as any;
   return useMemo(
     () => ({
-      pathname: location.pathname,
-      search: location.search,
-      hash: location.hash,
-      state: location.state,
-      key: location.key,
+      pathname: location.pathname as string,
+      search: location.search as unknown as string,
+      hash: location.hash as string,
+      state: location.state as unknown,
+      key: (location.key as string | undefined) ?? "",
     }),
     [location.pathname, location.search, location.hash, location.state, location.key],
   );

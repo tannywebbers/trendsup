@@ -24,7 +24,7 @@ export function ProtectedRoute({ children, requireAdmin = false, blockAdmins = f
   }
 
   if (!user) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    return <Navigate to="/login" replace />;
   }
 
   // Block admins from accessing user panel - redirect to admin login for proper 2FA flow
