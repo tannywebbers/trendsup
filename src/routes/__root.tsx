@@ -106,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   }),
   shellComponent: RootShell,
   component: RootComponent,
-  notFoundComponent: NotFoundComponent,
+  notFoundComponent: () => <NotFound />,
   errorComponent: ErrorComponent,
 });
 
@@ -129,8 +129,22 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <DBInitProvider>
+        <ThemeProvider>
+          <TooltipProvider>
+            <AuthProvider>
+              {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+              <Outlet />
+              {/* Global Live Chat */}
+              <LiveChat />
+              {/* Dynamic PWA Manifest from admin settings */}
+              <PwaManifestUpdater />
+            </AuthProvider>
+          </TooltipProvider>
+        </ThemeProvider>
+      </DBInitProvider>
+      <Toaster />
+      <Sonner />
     </QueryClientProvider>
   );
 }
