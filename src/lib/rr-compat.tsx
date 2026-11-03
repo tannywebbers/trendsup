@@ -81,7 +81,13 @@ export const NavLink = forwardRef<HTMLAnchorElement, any>(function NavLink(
 });
 
 export function Navigate(props: any) {
-  return <TanNavigate to={props.to as never} replace={props.replace} state={props.state} />;
+  return (
+    <TanNavigate
+      to={props.to as never}
+      replace={props.replace}
+      state={toHistoryState(props.state)}
+    />
+  );
 }
 
 export function useParams<T = Record<string, string>>(): T {
@@ -104,7 +110,7 @@ export function useNavigate() {
         void navigate({
           to: to as never,
           replace: opts?.replace,
-          state: opts?.state as never,
+          state: toHistoryState(opts?.state) as never,
         });
         return;
       }
