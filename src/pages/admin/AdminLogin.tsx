@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "@/lib/rr-compat";
+import { Link, useNavigate } from "@/lib/rr-compat";
 import { motion } from "framer-motion";
 import { Shield, Lock, Mail, Eye, EyeOff, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -191,6 +191,20 @@ export default function AdminLogin() {
                 </button>
               </div>
               {errors.password && <p className="text-xs text-red-400">{errors.password}</p>}
+            </div>
+
+            <div className="flex justify-end">
+              <Link
+                to="/forgot-password"
+                onClick={() => {
+                  try {
+                    sessionStorage.setItem("password-reset-intent", "admin");
+                  } catch {}
+                }}
+                className="text-xs text-neutral-400 hover:text-neutral-200 hover:underline"
+              >
+                Forgot password?
+              </Link>
             </div>
 
             {authError && (

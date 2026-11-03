@@ -31,9 +31,11 @@ const STATUS_FILTERS = [
   { label: 'Closed', value: 'closed' },
 ]
 const PAGE = 12
-// The inbox is a full-bleed workspace: it fills everything below the mobile bar
-// and the whole viewport on desktop, where the sidebar replaces the top bar.
-const PANEL_H = 'h-[calc(100dvh-4rem)] lg:h-[100dvh]'
+// The inbox is a full-bleed workspace: it fills everything below the admin top
+// bar (h-16 = 4rem) on both mobile and desktop. The route page escapes the
+// AdminLayout main padding with negative margins so the panel ends exactly at
+// the viewport edge — no scrolling.
+const PANEL_H = 'h-[calc(100dvh-4rem)]'
 
 function IconUser({ className = '' }) {
   return (
@@ -460,9 +462,11 @@ export default function AdminInbox() {
   // Each column carries PANEL_H, so the grid takes that height on its own and the
 // two panes always line up. No percentage height needed on the wrappers.
 return (
-    <div className="bg-white">
+    // Negative margins cancel the AdminLayout main padding (p-4 / lg:p-6) so the
+    // two full-height panes run edge to edge and fit the viewport exactly.
+    <div className="-mx-4 -my-4 lg:-mx-6 lg:-my-6 bg-white">
       <div className="grid lg:grid-cols-[clamp(300px,24%,380px)_1fr]">
-            <div className={`flex ${PANEL_H} flex-col border-r border-slate-100`}>
+            <div className={`${activeId ? 'hidden lg:flex' : 'flex'} ${PANEL_H} flex-col border-r border-slate-100`}>
               <div className="shrink-0 border-b border-slate-100 p-4">
                 <div className="relative">
                   <IconSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -596,7 +600,10 @@ return (
                 </div>
               )}
             </div>
-            <div className="min-w-0">
+            {/* Mobile: single pane — the list until a ticket is opened, then only
+                the thread (the ‹ back button returns to the list). Desktop keeps
+                both panes side by side. */}
+            <div className={`${activeId ? 'block' : 'hidden'} lg:block min-w-0`}>
               {current ? (
                 <TicketThread
                   key={current.id}

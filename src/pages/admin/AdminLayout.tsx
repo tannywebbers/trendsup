@@ -38,6 +38,14 @@ const allNavItems = [
   { icon: Settings, label: "Settings", href: "/baki/stage/admin/settings", pageKey: "settings", alwaysShow: true },
 ];
 
+// A nav item stays highlighted for its whole section: exact match on the admin
+// root, otherwise the item's path or any sub-path under it (e.g. Settings also
+// covers /settings/email and the other settings sub-pages).
+const isNavItemActive = (href: string, pathname: string) =>
+  href === "/baki/stage/admin"
+    ? pathname === href
+    : pathname === href || pathname.startsWith(`${href}/`);
+
 function NavContent({ 
   onItemClick, 
   userRole, 
@@ -64,10 +72,7 @@ function NavContent({
   return (
     <nav className="flex-1 p-4 space-y-1">
       {filteredItems.map((item) => {
-        const isActive =
-          item.href === "/baki/stage/admin"
-            ? location.pathname === item.href
-            : location.pathname.startsWith(item.href);
+        const isActive = isNavItemActive(item.href, location.pathname);
         return (
           <Link
             key={item.href}
@@ -242,11 +247,7 @@ export default function AdminLayout() {
           </div>
 
           <h1 className="text-lg font-medium truncate text-foreground">
-            {allNavItems.find(item =>
-              item.href === "/baki/stage/admin"
-                ? location.pathname === item.href
-                : location.pathname.startsWith(item.href)
-            )?.label || "Admin"}
+            {allNavItems.find(item => isNavItemActive(item.href, location.pathname))?.label || "Admin"}
           </h1>
           
           <div className="flex items-center gap-2">

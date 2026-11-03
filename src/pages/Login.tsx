@@ -223,6 +223,15 @@ export default function Login() {
                   {errors.password && <p className="text-sm text-destructive">{errors.password}</p>}
                 </div>
 
+                <div className="flex justify-end">
+                  <Link
+                    to="/forgot-password"
+                    className="text-xs font-medium text-primary hover:underline"
+                  >
+                    Forgot password?
+                  </Link>
+                </div>
+
                 <Button variant="gradient" className="w-full" size="lg" type="submit" disabled={isLoading}>
                   {isLoading ? (
                     <>

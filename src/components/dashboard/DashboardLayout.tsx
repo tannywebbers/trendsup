@@ -47,6 +47,14 @@ const navItems = [
   { icon: Settings, label: "Settings", href: "/dashboard/settings" },
 ];
 
+// A nav item stays highlighted for its whole section, not just the exact page:
+// exact match on the /dashboard root, otherwise the item's path or any
+// sub-path under it.
+const isNavItemActive = (href: string, pathname: string) =>
+  href === "/dashboard"
+    ? pathname === "/dashboard"
+    : pathname === href || pathname.startsWith(`${href}/`);
+
 export function DashboardLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
@@ -100,7 +108,7 @@ export function DashboardLayout() {
         <ScrollArea className="flex-1 min-h-0">
           <nav className="p-4 space-y-1">
             {navItems.map((item) => {
-              const isActive = location.pathname === item.href;
+              const isActive = isNavItemActive(item.href, location.pathname);
               return (
                 <Link
                   key={item.href}
@@ -157,7 +165,7 @@ export function DashboardLayout() {
             <ScrollArea className="flex-1 min-h-0">
               <nav className="p-4 space-y-1">
                 {navItems.map((item) => {
-                  const isActive = location.pathname === item.href;
+                  const isActive = isNavItemActive(item.href, location.pathname);
                   return (
                     <Link
                       key={item.href}
