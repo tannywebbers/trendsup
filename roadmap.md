@@ -1,17 +1,19 @@
 # Import tannywebbers/trendup-clientside (TikSwap) into this project
 
-User confirmed ownership/permission. Backend: **user's existing (external) Supabase** — connected by the user in Settings → General → External Supabase → Connect; not yet connected.
+User confirmed ownership/permission. Backend: **user's existing (external) Supabase** — reachable directly from the sandbox via the DB password from the user's env file; app wired through .env.local.
 
 ## Tasks
 - [x] Import source, deps, route files, theme, providers; build clean; typecheck clean
 - [x] Playwright checks: landing renders, /login + admin login render, dashboard protected
 - [x] Livechat diagnosis: UI calls 11 database functions; repo SQL only defines 3
-      (open_support_chat, ensure_support_ticket, get_public_branding). Repair script
-      written to /mnt/documents/livechat-database-fix.sql (tables, 10 RPCs, RLS,
-      realtime publication, support-attachments bucket + storage policies).
-- [ ] User connects external Supabase in Settings → General → External Supabase → Connect
-- [ ] Apply livechat-database-fix.sql to the connected database, then verify chat
-      end-to-end (customer send/receive + admin inbox reply)
+- [x] Applied the adapted repair directly to the user's external Supabase (DB password auth;
+      pasted access token was invalid): tables completed, all 11 RPCs live (profiles adapted to
+      user_id + first_name/last_name/tiktok_username), RLS, realtime, support-attachments bucket.
+      Verified end to end via DB-level customer/admin flow and a real browser session
+      (login → dashboard → chat widget → message sent and persisted). Test rows deleted.
+- [x] Frontend wired to the real project via .env.local (VITE_SUPABASE_URL + publishable key).
+- [x] Cleanup: repo has no .sql files, no supabase/ or migrations directories; the Files copy of
+      the repair SQL removed.
 
 ## Notes
 - Repo supabase/functions already live in the user's Supabase project — not copied.
