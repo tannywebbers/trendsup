@@ -10,33 +10,888 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CookiesRouteImport } from './routes/cookies'
+import { Route as DashboardRouteRouteImport } from './routes/dashboard/route'
+import { Route as FaqsRouteImport } from './routes/faqs'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PaymentCallbackRouteImport } from './routes/payment-callback'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
+import { Route as DashboardCheckInRouteImport } from './routes/dashboard/check-in'
+import { Route as DashboardCreateAdRouteImport } from './routes/dashboard/create-ad'
+import { Route as DashboardLeaderboardRouteImport } from './routes/dashboard/leaderboard'
+import { Route as DashboardMyAdsRouteImport } from './routes/dashboard/my-ads'
+import { Route as DashboardNotificationsRouteImport } from './routes/dashboard/notifications'
+import { Route as DashboardProfileRouteImport } from './routes/dashboard/profile'
+import { Route as DashboardRaidRouteImport } from './routes/dashboard/raid'
+import { Route as DashboardReferralsRouteImport } from './routes/dashboard/referrals'
+import { Route as DashboardSettingsRouteImport } from './routes/dashboard/settings'
+import { Route as DashboardTasksRouteImport } from './routes/dashboard/tasks'
+import { Route as DashboardWallRouteImport } from './routes/dashboard/wall'
+import { Route as DashboardWalletRouteImport } from './routes/dashboard/wallet'
+import { Route as BakiStageAdminRouteRouteImport } from './routes/baki/stage/admin/route'
+import { Route as BakiStageAdminIndexRouteImport } from './routes/baki/stage/admin/index'
+import { Route as BakiStageAdmin2faRouteImport } from './routes/baki/stage/admin/2fa'
+import { Route as BakiStageAdminActivitiesRouteImport } from './routes/baki/stage/admin/activities'
+import { Route as BakiStageAdminAdsRouteImport } from './routes/baki/stage/admin/ads'
+import { Route as BakiStageAdminAiConfigRouteImport } from './routes/baki/stage/admin/ai-config'
+import { Route as BakiStageAdminAnalyticsRouteImport } from './routes/baki/stage/admin/analytics'
+import { Route as BakiStageAdminAppSettingsRouteImport } from './routes/baki/stage/admin/app-settings'
+import { Route as BakiStageAdminBonusRouteImport } from './routes/baki/stage/admin/bonus'
+import { Route as BakiStageAdminCommunicationsRouteImport } from './routes/baki/stage/admin/communications'
+import { Route as BakiStageAdminDbRouteImport } from './routes/baki/stage/admin/db'
+import { Route as BakiStageAdminEmailRouteImport } from './routes/baki/stage/admin/email'
+import { Route as BakiStageAdminLandingRouteImport } from './routes/baki/stage/admin/landing'
+import { Route as BakiStageAdminLeaderboardRouteImport } from './routes/baki/stage/admin/leaderboard'
+import { Route as BakiStageAdminLiveChatsRouteImport } from './routes/baki/stage/admin/live-chats'
+import { Route as BakiStageAdminLoginRouteImport } from './routes/baki/stage/admin/login'
+import { Route as BakiStageAdminModeratorsRouteImport } from './routes/baki/stage/admin/moderators'
+import { Route as BakiStageAdminPromptsRouteImport } from './routes/baki/stage/admin/prompts'
+import { Route as BakiStageAdminRaidRouteImport } from './routes/baki/stage/admin/raid'
+import { Route as BakiStageAdminSettingsRouteImport } from './routes/baki/stage/admin/settings'
+import { Route as BakiStageAdminSubmissionsRouteImport } from './routes/baki/stage/admin/submissions'
+import { Route as BakiStageAdminUsersRouteImport } from './routes/baki/stage/admin/users'
+import { Route as BakiStageAdminVerify2faRouteImport } from './routes/baki/stage/admin/verify-2fa'
+import { Route as BakiStageAdminVisualEditorRouteImport } from './routes/baki/stage/admin/visual-editor'
+import { Route as BakiStageAdminCommunicationsAnnouncementsRouteImport } from './routes/baki/stage/admin/communications/announcements'
+import { Route as BakiStageAdminCommunicationsBroadcastRouteImport } from './routes/baki/stage/admin/communications/broadcast'
+import { Route as BakiStageAdminCommunicationsEmailCampaignsRouteImport } from './routes/baki/stage/admin/communications/email-campaigns'
+import { Route as BakiStageAdminSettings2faRouteImport } from './routes/baki/stage/admin/settings/2fa'
+import { Route as BakiStageAdminSettingsAdsRouteImport } from './routes/baki/stage/admin/settings/ads'
+import { Route as BakiStageAdminSettingsAiRouteImport } from './routes/baki/stage/admin/settings/ai'
+import { Route as BakiStageAdminSettingsAppBrandingRouteImport } from './routes/baki/stage/admin/settings/app-branding'
+import { Route as BakiStageAdminSettingsBonusRouteImport } from './routes/baki/stage/admin/settings/bonus'
+import { Route as BakiStageAdminSettingsEmailRouteImport } from './routes/baki/stage/admin/settings/email'
+import { Route as BakiStageAdminSettingsPaystackRouteImport } from './routes/baki/stage/admin/settings/paystack'
+import { Route as BakiStageAdminSettingsPaystackPricingRouteImport } from './routes/baki/stage/admin/settings/paystack-pricing'
+import { Route as BakiStageAdminSettingsPricingRouteImport } from './routes/baki/stage/admin/settings/pricing'
+import { Route as BakiStageAdminUsersUserIdRouteImport } from './routes/baki/stage/admin/users/$userId'
+import { Route as BakiStageAdminSettingsAdsProviderRouteImport } from './routes/baki/stage/admin/settings/ads/$provider'
+import { Route as BakiStageAdminSettingsAiConfigRouteImport } from './routes/baki/stage/admin/settings/ai/config'
+import { Route as BakiStageAdminSettingsAiPromptsRouteImport } from './routes/baki/stage/admin/settings/ai/prompts'
+import { Route as BakiStageAdminSettingsAppBrandingSectionRouteImport } from './routes/baki/stage/admin/settings/app-branding/$section'
+import { Route as BakiStageAdminSettingsAppBrandingMaintenanceRouteImport } from './routes/baki/stage/admin/settings/app-branding/maintenance'
+import { Route as BakiStageAdminSettingsEmailDomainsRouteImport } from './routes/baki/stage/admin/settings/email/domains'
+import { Route as BakiStageAdminSettingsEmailLogsRouteImport } from './routes/baki/stage/admin/settings/email/logs'
+import { Route as BakiStageAdminSettingsEmailSmtpRouteImport } from './routes/baki/stage/admin/settings/email/smtp'
+import { Route as BakiStageAdminSettingsEmailTemplatesRouteImport } from './routes/baki/stage/admin/settings/email/templates'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRouteRoute = DashboardRouteRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqsRoute = FaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaymentCallbackRoute = PaymentCallbackRouteImport.update({
+  id: '/payment-callback',
+  path: '/payment-callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardCheckInRoute = DashboardCheckInRouteImport.update({
+  id: '/check-in',
+  path: '/check-in',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardCreateAdRoute = DashboardCreateAdRouteImport.update({
+  id: '/create-ad',
+  path: '/create-ad',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardLeaderboardRoute = DashboardLeaderboardRouteImport.update({
+  id: '/leaderboard',
+  path: '/leaderboard',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardMyAdsRoute = DashboardMyAdsRouteImport.update({
+  id: '/my-ads',
+  path: '/my-ads',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardNotificationsRoute = DashboardNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardProfileRoute = DashboardProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardRaidRoute = DashboardRaidRouteImport.update({
+  id: '/raid',
+  path: '/raid',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardReferralsRoute = DashboardReferralsRouteImport.update({
+  id: '/referrals',
+  path: '/referrals',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardSettingsRoute = DashboardSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardTasksRoute = DashboardTasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardWallRoute = DashboardWallRouteImport.update({
+  id: '/wall',
+  path: '/wall',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardWalletRoute = DashboardWalletRouteImport.update({
+  id: '/wallet',
+  path: '/wallet',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const BakiStageAdminRouteRoute = BakiStageAdminRouteRouteImport.update({
+  id: '/baki/stage/admin',
+  path: '/baki/stage/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BakiStageAdminIndexRoute = BakiStageAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BakiStageAdminRouteRoute,
+} as any)
+const BakiStageAdmin2faRoute = BakiStageAdmin2faRouteImport.update({
+  id: '/2fa',
+  path: '/2fa',
+  getParentRoute: () => BakiStageAdminRouteRoute,
+} as any)
+const BakiStageAdminActivitiesRoute =
+  BakiStageAdminActivitiesRouteImport.update({
+    id: '/activities',
+    path: '/activities',
+    getParentRoute: () => BakiStageAdminRouteRoute,
+  } as any)
+const BakiStageAdminAdsRoute = BakiStageAdminAdsRouteImport.update({
+  id: '/ads',
+  path: '/ads',
+  getParentRoute: () => BakiStageAdminRouteRoute,
+} as any)
+const BakiStageAdminAiConfigRoute = BakiStageAdminAiConfigRouteImport.update({
+  id: '/ai-config',
+  path: '/ai-config',
+  getParentRoute: () => BakiStageAdminRouteRoute,
+} as any)
+const BakiStageAdminAnalyticsRoute = BakiStageAdminAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => BakiStageAdminRouteRoute,
+} as any)
+const BakiStageAdminAppSettingsRoute =
+  BakiStageAdminAppSettingsRouteImport.update({
+    id: '/app-settings',
+    path: '/app-settings',
+    getParentRoute: () => BakiStageAdminRouteRoute,
+  } as any)
+const BakiStageAdminBonusRoute = BakiStageAdminBonusRouteImport.update({
+  id: '/bonus',
+  path: '/bonus',
+  getParentRoute: () => BakiStageAdminRouteRoute,
+} as any)
+const BakiStageAdminCommunicationsRoute =
+  BakiStageAdminCommunicationsRouteImport.update({
+    id: '/communications',
+    path: '/communications',
+    getParentRoute: () => BakiStageAdminRouteRoute,
+  } as any)
+const BakiStageAdminDbRoute = BakiStageAdminDbRouteImport.update({
+  id: '/db',
+  path: '/db',
+  getParentRoute: () => BakiStageAdminRouteRoute,
+} as any)
+const BakiStageAdminEmailRoute = BakiStageAdminEmailRouteImport.update({
+  id: '/email',
+  path: '/email',
+  getParentRoute: () => BakiStageAdminRouteRoute,
+} as any)
+const BakiStageAdminLandingRoute = BakiStageAdminLandingRouteImport.update({
+  id: '/landing',
+  path: '/landing',
+  getParentRoute: () => BakiStageAdminRouteRoute,
+} as any)
+const BakiStageAdminLeaderboardRoute =
+  BakiStageAdminLeaderboardRouteImport.update({
+    id: '/leaderboard',
+    path: '/leaderboard',
+    getParentRoute: () => BakiStageAdminRouteRoute,
+  } as any)
+const BakiStageAdminLiveChatsRoute = BakiStageAdminLiveChatsRouteImport.update({
+  id: '/live-chats',
+  path: '/live-chats',
+  getParentRoute: () => BakiStageAdminRouteRoute,
+} as any)
+const BakiStageAdminLoginRoute = BakiStageAdminLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => BakiStageAdminRouteRoute,
+} as any)
+const BakiStageAdminModeratorsRoute =
+  BakiStageAdminModeratorsRouteImport.update({
+    id: '/moderators',
+    path: '/moderators',
+    getParentRoute: () => BakiStageAdminRouteRoute,
+  } as any)
+const BakiStageAdminPromptsRoute = BakiStageAdminPromptsRouteImport.update({
+  id: '/prompts',
+  path: '/prompts',
+  getParentRoute: () => BakiStageAdminRouteRoute,
+} as any)
+const BakiStageAdminRaidRoute = BakiStageAdminRaidRouteImport.update({
+  id: '/raid',
+  path: '/raid',
+  getParentRoute: () => BakiStageAdminRouteRoute,
+} as any)
+const BakiStageAdminSettingsRoute = BakiStageAdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => BakiStageAdminRouteRoute,
+} as any)
+const BakiStageAdminSubmissionsRoute =
+  BakiStageAdminSubmissionsRouteImport.update({
+    id: '/submissions',
+    path: '/submissions',
+    getParentRoute: () => BakiStageAdminRouteRoute,
+  } as any)
+const BakiStageAdminUsersRoute = BakiStageAdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => BakiStageAdminRouteRoute,
+} as any)
+const BakiStageAdminVerify2faRoute = BakiStageAdminVerify2faRouteImport.update({
+  id: '/verify-2fa',
+  path: '/verify-2fa',
+  getParentRoute: () => BakiStageAdminRouteRoute,
+} as any)
+const BakiStageAdminVisualEditorRoute =
+  BakiStageAdminVisualEditorRouteImport.update({
+    id: '/visual-editor',
+    path: '/visual-editor',
+    getParentRoute: () => BakiStageAdminRouteRoute,
+  } as any)
+const BakiStageAdminCommunicationsAnnouncementsRoute =
+  BakiStageAdminCommunicationsAnnouncementsRouteImport.update({
+    id: '/announcements',
+    path: '/announcements',
+    getParentRoute: () => BakiStageAdminCommunicationsRoute,
+  } as any)
+const BakiStageAdminCommunicationsBroadcastRoute =
+  BakiStageAdminCommunicationsBroadcastRouteImport.update({
+    id: '/broadcast',
+    path: '/broadcast',
+    getParentRoute: () => BakiStageAdminCommunicationsRoute,
+  } as any)
+const BakiStageAdminCommunicationsEmailCampaignsRoute =
+  BakiStageAdminCommunicationsEmailCampaignsRouteImport.update({
+    id: '/email-campaigns',
+    path: '/email-campaigns',
+    getParentRoute: () => BakiStageAdminCommunicationsRoute,
+  } as any)
+const BakiStageAdminSettings2faRoute =
+  BakiStageAdminSettings2faRouteImport.update({
+    id: '/2fa',
+    path: '/2fa',
+    getParentRoute: () => BakiStageAdminSettingsRoute,
+  } as any)
+const BakiStageAdminSettingsAdsRoute =
+  BakiStageAdminSettingsAdsRouteImport.update({
+    id: '/ads',
+    path: '/ads',
+    getParentRoute: () => BakiStageAdminSettingsRoute,
+  } as any)
+const BakiStageAdminSettingsAiRoute =
+  BakiStageAdminSettingsAiRouteImport.update({
+    id: '/ai',
+    path: '/ai',
+    getParentRoute: () => BakiStageAdminSettingsRoute,
+  } as any)
+const BakiStageAdminSettingsAppBrandingRoute =
+  BakiStageAdminSettingsAppBrandingRouteImport.update({
+    id: '/app-branding',
+    path: '/app-branding',
+    getParentRoute: () => BakiStageAdminSettingsRoute,
+  } as any)
+const BakiStageAdminSettingsBonusRoute =
+  BakiStageAdminSettingsBonusRouteImport.update({
+    id: '/bonus',
+    path: '/bonus',
+    getParentRoute: () => BakiStageAdminSettingsRoute,
+  } as any)
+const BakiStageAdminSettingsEmailRoute =
+  BakiStageAdminSettingsEmailRouteImport.update({
+    id: '/email',
+    path: '/email',
+    getParentRoute: () => BakiStageAdminSettingsRoute,
+  } as any)
+const BakiStageAdminSettingsPaystackRoute =
+  BakiStageAdminSettingsPaystackRouteImport.update({
+    id: '/paystack',
+    path: '/paystack',
+    getParentRoute: () => BakiStageAdminSettingsRoute,
+  } as any)
+const BakiStageAdminSettingsPaystackPricingRoute =
+  BakiStageAdminSettingsPaystackPricingRouteImport.update({
+    id: '/paystack-pricing',
+    path: '/paystack-pricing',
+    getParentRoute: () => BakiStageAdminSettingsRoute,
+  } as any)
+const BakiStageAdminSettingsPricingRoute =
+  BakiStageAdminSettingsPricingRouteImport.update({
+    id: '/pricing',
+    path: '/pricing',
+    getParentRoute: () => BakiStageAdminSettingsRoute,
+  } as any)
+const BakiStageAdminUsersUserIdRoute =
+  BakiStageAdminUsersUserIdRouteImport.update({
+    id: '/$userId',
+    path: '/$userId',
+    getParentRoute: () => BakiStageAdminUsersRoute,
+  } as any)
+const BakiStageAdminSettingsAdsProviderRoute =
+  BakiStageAdminSettingsAdsProviderRouteImport.update({
+    id: '/$provider',
+    path: '/$provider',
+    getParentRoute: () => BakiStageAdminSettingsAdsRoute,
+  } as any)
+const BakiStageAdminSettingsAiConfigRoute =
+  BakiStageAdminSettingsAiConfigRouteImport.update({
+    id: '/config',
+    path: '/config',
+    getParentRoute: () => BakiStageAdminSettingsAiRoute,
+  } as any)
+const BakiStageAdminSettingsAiPromptsRoute =
+  BakiStageAdminSettingsAiPromptsRouteImport.update({
+    id: '/prompts',
+    path: '/prompts',
+    getParentRoute: () => BakiStageAdminSettingsAiRoute,
+  } as any)
+const BakiStageAdminSettingsAppBrandingSectionRoute =
+  BakiStageAdminSettingsAppBrandingSectionRouteImport.update({
+    id: '/$section',
+    path: '/$section',
+    getParentRoute: () => BakiStageAdminSettingsAppBrandingRoute,
+  } as any)
+const BakiStageAdminSettingsAppBrandingMaintenanceRoute =
+  BakiStageAdminSettingsAppBrandingMaintenanceRouteImport.update({
+    id: '/maintenance',
+    path: '/maintenance',
+    getParentRoute: () => BakiStageAdminSettingsAppBrandingRoute,
+  } as any)
+const BakiStageAdminSettingsEmailDomainsRoute =
+  BakiStageAdminSettingsEmailDomainsRouteImport.update({
+    id: '/domains',
+    path: '/domains',
+    getParentRoute: () => BakiStageAdminSettingsEmailRoute,
+  } as any)
+const BakiStageAdminSettingsEmailLogsRoute =
+  BakiStageAdminSettingsEmailLogsRouteImport.update({
+    id: '/logs',
+    path: '/logs',
+    getParentRoute: () => BakiStageAdminSettingsEmailRoute,
+  } as any)
+const BakiStageAdminSettingsEmailSmtpRoute =
+  BakiStageAdminSettingsEmailSmtpRouteImport.update({
+    id: '/smtp',
+    path: '/smtp',
+    getParentRoute: () => BakiStageAdminSettingsEmailRoute,
+  } as any)
+const BakiStageAdminSettingsEmailTemplatesRoute =
+  BakiStageAdminSettingsEmailTemplatesRouteImport.update({
+    id: '/templates',
+    path: '/templates',
+    getParentRoute: () => BakiStageAdminSettingsEmailRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRouteRouteWithChildren
+  '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
+  '/faqs': typeof FaqsRoute
+  '/login': typeof LoginRoute
+  '/payment-callback': typeof PaymentCallbackRoute
+  '/privacy': typeof PrivacyRoute
+  '/register': typeof RegisterRoute
+  '/terms': typeof TermsRoute
+  '/dashboard/check-in': typeof DashboardCheckInRoute
+  '/dashboard/create-ad': typeof DashboardCreateAdRoute
+  '/dashboard/leaderboard': typeof DashboardLeaderboardRoute
+  '/dashboard/my-ads': typeof DashboardMyAdsRoute
+  '/dashboard/notifications': typeof DashboardNotificationsRoute
+  '/dashboard/profile': typeof DashboardProfileRoute
+  '/dashboard/raid': typeof DashboardRaidRoute
+  '/dashboard/referrals': typeof DashboardReferralsRoute
+  '/dashboard/settings': typeof DashboardSettingsRoute
+  '/dashboard/tasks': typeof DashboardTasksRoute
+  '/dashboard/wall': typeof DashboardWallRoute
+  '/dashboard/wallet': typeof DashboardWalletRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/baki/stage/admin': typeof BakiStageAdminRouteRouteWithChildren
+  '/baki/stage/admin/2fa': typeof BakiStageAdmin2faRoute
+  '/baki/stage/admin/activities': typeof BakiStageAdminActivitiesRoute
+  '/baki/stage/admin/ads': typeof BakiStageAdminAdsRoute
+  '/baki/stage/admin/ai-config': typeof BakiStageAdminAiConfigRoute
+  '/baki/stage/admin/analytics': typeof BakiStageAdminAnalyticsRoute
+  '/baki/stage/admin/app-settings': typeof BakiStageAdminAppSettingsRoute
+  '/baki/stage/admin/bonus': typeof BakiStageAdminBonusRoute
+  '/baki/stage/admin/communications': typeof BakiStageAdminCommunicationsRouteWithChildren
+  '/baki/stage/admin/db': typeof BakiStageAdminDbRoute
+  '/baki/stage/admin/email': typeof BakiStageAdminEmailRoute
+  '/baki/stage/admin/landing': typeof BakiStageAdminLandingRoute
+  '/baki/stage/admin/leaderboard': typeof BakiStageAdminLeaderboardRoute
+  '/baki/stage/admin/live-chats': typeof BakiStageAdminLiveChatsRoute
+  '/baki/stage/admin/login': typeof BakiStageAdminLoginRoute
+  '/baki/stage/admin/moderators': typeof BakiStageAdminModeratorsRoute
+  '/baki/stage/admin/prompts': typeof BakiStageAdminPromptsRoute
+  '/baki/stage/admin/raid': typeof BakiStageAdminRaidRoute
+  '/baki/stage/admin/settings': typeof BakiStageAdminSettingsRouteWithChildren
+  '/baki/stage/admin/submissions': typeof BakiStageAdminSubmissionsRoute
+  '/baki/stage/admin/users': typeof BakiStageAdminUsersRouteWithChildren
+  '/baki/stage/admin/verify-2fa': typeof BakiStageAdminVerify2faRoute
+  '/baki/stage/admin/visual-editor': typeof BakiStageAdminVisualEditorRoute
+  '/baki/stage/admin/': typeof BakiStageAdminIndexRoute
+  '/baki/stage/admin/communications/announcements': typeof BakiStageAdminCommunicationsAnnouncementsRoute
+  '/baki/stage/admin/communications/broadcast': typeof BakiStageAdminCommunicationsBroadcastRoute
+  '/baki/stage/admin/communications/email-campaigns': typeof BakiStageAdminCommunicationsEmailCampaignsRoute
+  '/baki/stage/admin/settings/2fa': typeof BakiStageAdminSettings2faRoute
+  '/baki/stage/admin/settings/ads': typeof BakiStageAdminSettingsAdsRouteWithChildren
+  '/baki/stage/admin/settings/ai': typeof BakiStageAdminSettingsAiRouteWithChildren
+  '/baki/stage/admin/settings/app-branding': typeof BakiStageAdminSettingsAppBrandingRouteWithChildren
+  '/baki/stage/admin/settings/bonus': typeof BakiStageAdminSettingsBonusRoute
+  '/baki/stage/admin/settings/email': typeof BakiStageAdminSettingsEmailRouteWithChildren
+  '/baki/stage/admin/settings/paystack': typeof BakiStageAdminSettingsPaystackRoute
+  '/baki/stage/admin/settings/paystack-pricing': typeof BakiStageAdminSettingsPaystackPricingRoute
+  '/baki/stage/admin/settings/pricing': typeof BakiStageAdminSettingsPricingRoute
+  '/baki/stage/admin/users/$userId': typeof BakiStageAdminUsersUserIdRoute
+  '/baki/stage/admin/settings/ads/$provider': typeof BakiStageAdminSettingsAdsProviderRoute
+  '/baki/stage/admin/settings/ai/config': typeof BakiStageAdminSettingsAiConfigRoute
+  '/baki/stage/admin/settings/ai/prompts': typeof BakiStageAdminSettingsAiPromptsRoute
+  '/baki/stage/admin/settings/app-branding/$section': typeof BakiStageAdminSettingsAppBrandingSectionRoute
+  '/baki/stage/admin/settings/app-branding/maintenance': typeof BakiStageAdminSettingsAppBrandingMaintenanceRoute
+  '/baki/stage/admin/settings/email/domains': typeof BakiStageAdminSettingsEmailDomainsRoute
+  '/baki/stage/admin/settings/email/logs': typeof BakiStageAdminSettingsEmailLogsRoute
+  '/baki/stage/admin/settings/email/smtp': typeof BakiStageAdminSettingsEmailSmtpRoute
+  '/baki/stage/admin/settings/email/templates': typeof BakiStageAdminSettingsEmailTemplatesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
+  '/faqs': typeof FaqsRoute
+  '/login': typeof LoginRoute
+  '/payment-callback': typeof PaymentCallbackRoute
+  '/privacy': typeof PrivacyRoute
+  '/register': typeof RegisterRoute
+  '/terms': typeof TermsRoute
+  '/dashboard/check-in': typeof DashboardCheckInRoute
+  '/dashboard/create-ad': typeof DashboardCreateAdRoute
+  '/dashboard/leaderboard': typeof DashboardLeaderboardRoute
+  '/dashboard/my-ads': typeof DashboardMyAdsRoute
+  '/dashboard/notifications': typeof DashboardNotificationsRoute
+  '/dashboard/profile': typeof DashboardProfileRoute
+  '/dashboard/raid': typeof DashboardRaidRoute
+  '/dashboard/referrals': typeof DashboardReferralsRoute
+  '/dashboard/settings': typeof DashboardSettingsRoute
+  '/dashboard/tasks': typeof DashboardTasksRoute
+  '/dashboard/wall': typeof DashboardWallRoute
+  '/dashboard/wallet': typeof DashboardWalletRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/baki/stage/admin/2fa': typeof BakiStageAdmin2faRoute
+  '/baki/stage/admin/activities': typeof BakiStageAdminActivitiesRoute
+  '/baki/stage/admin/ads': typeof BakiStageAdminAdsRoute
+  '/baki/stage/admin/ai-config': typeof BakiStageAdminAiConfigRoute
+  '/baki/stage/admin/analytics': typeof BakiStageAdminAnalyticsRoute
+  '/baki/stage/admin/app-settings': typeof BakiStageAdminAppSettingsRoute
+  '/baki/stage/admin/bonus': typeof BakiStageAdminBonusRoute
+  '/baki/stage/admin/communications': typeof BakiStageAdminCommunicationsRouteWithChildren
+  '/baki/stage/admin/db': typeof BakiStageAdminDbRoute
+  '/baki/stage/admin/email': typeof BakiStageAdminEmailRoute
+  '/baki/stage/admin/landing': typeof BakiStageAdminLandingRoute
+  '/baki/stage/admin/leaderboard': typeof BakiStageAdminLeaderboardRoute
+  '/baki/stage/admin/live-chats': typeof BakiStageAdminLiveChatsRoute
+  '/baki/stage/admin/login': typeof BakiStageAdminLoginRoute
+  '/baki/stage/admin/moderators': typeof BakiStageAdminModeratorsRoute
+  '/baki/stage/admin/prompts': typeof BakiStageAdminPromptsRoute
+  '/baki/stage/admin/raid': typeof BakiStageAdminRaidRoute
+  '/baki/stage/admin/settings': typeof BakiStageAdminSettingsRouteWithChildren
+  '/baki/stage/admin/submissions': typeof BakiStageAdminSubmissionsRoute
+  '/baki/stage/admin/users': typeof BakiStageAdminUsersRouteWithChildren
+  '/baki/stage/admin/verify-2fa': typeof BakiStageAdminVerify2faRoute
+  '/baki/stage/admin/visual-editor': typeof BakiStageAdminVisualEditorRoute
+  '/baki/stage/admin': typeof BakiStageAdminIndexRoute
+  '/baki/stage/admin/communications/announcements': typeof BakiStageAdminCommunicationsAnnouncementsRoute
+  '/baki/stage/admin/communications/broadcast': typeof BakiStageAdminCommunicationsBroadcastRoute
+  '/baki/stage/admin/communications/email-campaigns': typeof BakiStageAdminCommunicationsEmailCampaignsRoute
+  '/baki/stage/admin/settings/2fa': typeof BakiStageAdminSettings2faRoute
+  '/baki/stage/admin/settings/ads': typeof BakiStageAdminSettingsAdsRouteWithChildren
+  '/baki/stage/admin/settings/ai': typeof BakiStageAdminSettingsAiRouteWithChildren
+  '/baki/stage/admin/settings/app-branding': typeof BakiStageAdminSettingsAppBrandingRouteWithChildren
+  '/baki/stage/admin/settings/bonus': typeof BakiStageAdminSettingsBonusRoute
+  '/baki/stage/admin/settings/email': typeof BakiStageAdminSettingsEmailRouteWithChildren
+  '/baki/stage/admin/settings/paystack': typeof BakiStageAdminSettingsPaystackRoute
+  '/baki/stage/admin/settings/paystack-pricing': typeof BakiStageAdminSettingsPaystackPricingRoute
+  '/baki/stage/admin/settings/pricing': typeof BakiStageAdminSettingsPricingRoute
+  '/baki/stage/admin/users/$userId': typeof BakiStageAdminUsersUserIdRoute
+  '/baki/stage/admin/settings/ads/$provider': typeof BakiStageAdminSettingsAdsProviderRoute
+  '/baki/stage/admin/settings/ai/config': typeof BakiStageAdminSettingsAiConfigRoute
+  '/baki/stage/admin/settings/ai/prompts': typeof BakiStageAdminSettingsAiPromptsRoute
+  '/baki/stage/admin/settings/app-branding/$section': typeof BakiStageAdminSettingsAppBrandingSectionRoute
+  '/baki/stage/admin/settings/app-branding/maintenance': typeof BakiStageAdminSettingsAppBrandingMaintenanceRoute
+  '/baki/stage/admin/settings/email/domains': typeof BakiStageAdminSettingsEmailDomainsRoute
+  '/baki/stage/admin/settings/email/logs': typeof BakiStageAdminSettingsEmailLogsRoute
+  '/baki/stage/admin/settings/email/smtp': typeof BakiStageAdminSettingsEmailSmtpRoute
+  '/baki/stage/admin/settings/email/templates': typeof BakiStageAdminSettingsEmailTemplatesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRouteRouteWithChildren
+  '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
+  '/faqs': typeof FaqsRoute
+  '/login': typeof LoginRoute
+  '/payment-callback': typeof PaymentCallbackRoute
+  '/privacy': typeof PrivacyRoute
+  '/register': typeof RegisterRoute
+  '/terms': typeof TermsRoute
+  '/dashboard/check-in': typeof DashboardCheckInRoute
+  '/dashboard/create-ad': typeof DashboardCreateAdRoute
+  '/dashboard/leaderboard': typeof DashboardLeaderboardRoute
+  '/dashboard/my-ads': typeof DashboardMyAdsRoute
+  '/dashboard/notifications': typeof DashboardNotificationsRoute
+  '/dashboard/profile': typeof DashboardProfileRoute
+  '/dashboard/raid': typeof DashboardRaidRoute
+  '/dashboard/referrals': typeof DashboardReferralsRoute
+  '/dashboard/settings': typeof DashboardSettingsRoute
+  '/dashboard/tasks': typeof DashboardTasksRoute
+  '/dashboard/wall': typeof DashboardWallRoute
+  '/dashboard/wallet': typeof DashboardWalletRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/baki/stage/admin': typeof BakiStageAdminRouteRouteWithChildren
+  '/baki/stage/admin/2fa': typeof BakiStageAdmin2faRoute
+  '/baki/stage/admin/activities': typeof BakiStageAdminActivitiesRoute
+  '/baki/stage/admin/ads': typeof BakiStageAdminAdsRoute
+  '/baki/stage/admin/ai-config': typeof BakiStageAdminAiConfigRoute
+  '/baki/stage/admin/analytics': typeof BakiStageAdminAnalyticsRoute
+  '/baki/stage/admin/app-settings': typeof BakiStageAdminAppSettingsRoute
+  '/baki/stage/admin/bonus': typeof BakiStageAdminBonusRoute
+  '/baki/stage/admin/communications': typeof BakiStageAdminCommunicationsRouteWithChildren
+  '/baki/stage/admin/db': typeof BakiStageAdminDbRoute
+  '/baki/stage/admin/email': typeof BakiStageAdminEmailRoute
+  '/baki/stage/admin/landing': typeof BakiStageAdminLandingRoute
+  '/baki/stage/admin/leaderboard': typeof BakiStageAdminLeaderboardRoute
+  '/baki/stage/admin/live-chats': typeof BakiStageAdminLiveChatsRoute
+  '/baki/stage/admin/login': typeof BakiStageAdminLoginRoute
+  '/baki/stage/admin/moderators': typeof BakiStageAdminModeratorsRoute
+  '/baki/stage/admin/prompts': typeof BakiStageAdminPromptsRoute
+  '/baki/stage/admin/raid': typeof BakiStageAdminRaidRoute
+  '/baki/stage/admin/settings': typeof BakiStageAdminSettingsRouteWithChildren
+  '/baki/stage/admin/submissions': typeof BakiStageAdminSubmissionsRoute
+  '/baki/stage/admin/users': typeof BakiStageAdminUsersRouteWithChildren
+  '/baki/stage/admin/verify-2fa': typeof BakiStageAdminVerify2faRoute
+  '/baki/stage/admin/visual-editor': typeof BakiStageAdminVisualEditorRoute
+  '/baki/stage/admin/': typeof BakiStageAdminIndexRoute
+  '/baki/stage/admin/communications/announcements': typeof BakiStageAdminCommunicationsAnnouncementsRoute
+  '/baki/stage/admin/communications/broadcast': typeof BakiStageAdminCommunicationsBroadcastRoute
+  '/baki/stage/admin/communications/email-campaigns': typeof BakiStageAdminCommunicationsEmailCampaignsRoute
+  '/baki/stage/admin/settings/2fa': typeof BakiStageAdminSettings2faRoute
+  '/baki/stage/admin/settings/ads': typeof BakiStageAdminSettingsAdsRouteWithChildren
+  '/baki/stage/admin/settings/ai': typeof BakiStageAdminSettingsAiRouteWithChildren
+  '/baki/stage/admin/settings/app-branding': typeof BakiStageAdminSettingsAppBrandingRouteWithChildren
+  '/baki/stage/admin/settings/bonus': typeof BakiStageAdminSettingsBonusRoute
+  '/baki/stage/admin/settings/email': typeof BakiStageAdminSettingsEmailRouteWithChildren
+  '/baki/stage/admin/settings/paystack': typeof BakiStageAdminSettingsPaystackRoute
+  '/baki/stage/admin/settings/paystack-pricing': typeof BakiStageAdminSettingsPaystackPricingRoute
+  '/baki/stage/admin/settings/pricing': typeof BakiStageAdminSettingsPricingRoute
+  '/baki/stage/admin/users/$userId': typeof BakiStageAdminUsersUserIdRoute
+  '/baki/stage/admin/settings/ads/$provider': typeof BakiStageAdminSettingsAdsProviderRoute
+  '/baki/stage/admin/settings/ai/config': typeof BakiStageAdminSettingsAiConfigRoute
+  '/baki/stage/admin/settings/ai/prompts': typeof BakiStageAdminSettingsAiPromptsRoute
+  '/baki/stage/admin/settings/app-branding/$section': typeof BakiStageAdminSettingsAppBrandingSectionRoute
+  '/baki/stage/admin/settings/app-branding/maintenance': typeof BakiStageAdminSettingsAppBrandingMaintenanceRoute
+  '/baki/stage/admin/settings/email/domains': typeof BakiStageAdminSettingsEmailDomainsRoute
+  '/baki/stage/admin/settings/email/logs': typeof BakiStageAdminSettingsEmailLogsRoute
+  '/baki/stage/admin/settings/email/smtp': typeof BakiStageAdminSettingsEmailSmtpRoute
+  '/baki/stage/admin/settings/email/templates': typeof BakiStageAdminSettingsEmailTemplatesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/contact'
+    | '/cookies'
+    | '/faqs'
+    | '/login'
+    | '/payment-callback'
+    | '/privacy'
+    | '/register'
+    | '/terms'
+    | '/dashboard/check-in'
+    | '/dashboard/create-ad'
+    | '/dashboard/leaderboard'
+    | '/dashboard/my-ads'
+    | '/dashboard/notifications'
+    | '/dashboard/profile'
+    | '/dashboard/raid'
+    | '/dashboard/referrals'
+    | '/dashboard/settings'
+    | '/dashboard/tasks'
+    | '/dashboard/wall'
+    | '/dashboard/wallet'
+    | '/dashboard/'
+    | '/baki/stage/admin'
+    | '/baki/stage/admin/2fa'
+    | '/baki/stage/admin/activities'
+    | '/baki/stage/admin/ads'
+    | '/baki/stage/admin/ai-config'
+    | '/baki/stage/admin/analytics'
+    | '/baki/stage/admin/app-settings'
+    | '/baki/stage/admin/bonus'
+    | '/baki/stage/admin/communications'
+    | '/baki/stage/admin/db'
+    | '/baki/stage/admin/email'
+    | '/baki/stage/admin/landing'
+    | '/baki/stage/admin/leaderboard'
+    | '/baki/stage/admin/live-chats'
+    | '/baki/stage/admin/login'
+    | '/baki/stage/admin/moderators'
+    | '/baki/stage/admin/prompts'
+    | '/baki/stage/admin/raid'
+    | '/baki/stage/admin/settings'
+    | '/baki/stage/admin/submissions'
+    | '/baki/stage/admin/users'
+    | '/baki/stage/admin/verify-2fa'
+    | '/baki/stage/admin/visual-editor'
+    | '/baki/stage/admin/'
+    | '/baki/stage/admin/communications/announcements'
+    | '/baki/stage/admin/communications/broadcast'
+    | '/baki/stage/admin/communications/email-campaigns'
+    | '/baki/stage/admin/settings/2fa'
+    | '/baki/stage/admin/settings/ads'
+    | '/baki/stage/admin/settings/ai'
+    | '/baki/stage/admin/settings/app-branding'
+    | '/baki/stage/admin/settings/bonus'
+    | '/baki/stage/admin/settings/email'
+    | '/baki/stage/admin/settings/paystack'
+    | '/baki/stage/admin/settings/paystack-pricing'
+    | '/baki/stage/admin/settings/pricing'
+    | '/baki/stage/admin/users/$userId'
+    | '/baki/stage/admin/settings/ads/$provider'
+    | '/baki/stage/admin/settings/ai/config'
+    | '/baki/stage/admin/settings/ai/prompts'
+    | '/baki/stage/admin/settings/app-branding/$section'
+    | '/baki/stage/admin/settings/app-branding/maintenance'
+    | '/baki/stage/admin/settings/email/domains'
+    | '/baki/stage/admin/settings/email/logs'
+    | '/baki/stage/admin/settings/email/smtp'
+    | '/baki/stage/admin/settings/email/templates'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/contact'
+    | '/cookies'
+    | '/faqs'
+    | '/login'
+    | '/payment-callback'
+    | '/privacy'
+    | '/register'
+    | '/terms'
+    | '/dashboard/check-in'
+    | '/dashboard/create-ad'
+    | '/dashboard/leaderboard'
+    | '/dashboard/my-ads'
+    | '/dashboard/notifications'
+    | '/dashboard/profile'
+    | '/dashboard/raid'
+    | '/dashboard/referrals'
+    | '/dashboard/settings'
+    | '/dashboard/tasks'
+    | '/dashboard/wall'
+    | '/dashboard/wallet'
+    | '/dashboard'
+    | '/baki/stage/admin/2fa'
+    | '/baki/stage/admin/activities'
+    | '/baki/stage/admin/ads'
+    | '/baki/stage/admin/ai-config'
+    | '/baki/stage/admin/analytics'
+    | '/baki/stage/admin/app-settings'
+    | '/baki/stage/admin/bonus'
+    | '/baki/stage/admin/communications'
+    | '/baki/stage/admin/db'
+    | '/baki/stage/admin/email'
+    | '/baki/stage/admin/landing'
+    | '/baki/stage/admin/leaderboard'
+    | '/baki/stage/admin/live-chats'
+    | '/baki/stage/admin/login'
+    | '/baki/stage/admin/moderators'
+    | '/baki/stage/admin/prompts'
+    | '/baki/stage/admin/raid'
+    | '/baki/stage/admin/settings'
+    | '/baki/stage/admin/submissions'
+    | '/baki/stage/admin/users'
+    | '/baki/stage/admin/verify-2fa'
+    | '/baki/stage/admin/visual-editor'
+    | '/baki/stage/admin'
+    | '/baki/stage/admin/communications/announcements'
+    | '/baki/stage/admin/communications/broadcast'
+    | '/baki/stage/admin/communications/email-campaigns'
+    | '/baki/stage/admin/settings/2fa'
+    | '/baki/stage/admin/settings/ads'
+    | '/baki/stage/admin/settings/ai'
+    | '/baki/stage/admin/settings/app-branding'
+    | '/baki/stage/admin/settings/bonus'
+    | '/baki/stage/admin/settings/email'
+    | '/baki/stage/admin/settings/paystack'
+    | '/baki/stage/admin/settings/paystack-pricing'
+    | '/baki/stage/admin/settings/pricing'
+    | '/baki/stage/admin/users/$userId'
+    | '/baki/stage/admin/settings/ads/$provider'
+    | '/baki/stage/admin/settings/ai/config'
+    | '/baki/stage/admin/settings/ai/prompts'
+    | '/baki/stage/admin/settings/app-branding/$section'
+    | '/baki/stage/admin/settings/app-branding/maintenance'
+    | '/baki/stage/admin/settings/email/domains'
+    | '/baki/stage/admin/settings/email/logs'
+    | '/baki/stage/admin/settings/email/smtp'
+    | '/baki/stage/admin/settings/email/templates'
+  id:
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/contact'
+    | '/cookies'
+    | '/faqs'
+    | '/login'
+    | '/payment-callback'
+    | '/privacy'
+    | '/register'
+    | '/terms'
+    | '/dashboard/check-in'
+    | '/dashboard/create-ad'
+    | '/dashboard/leaderboard'
+    | '/dashboard/my-ads'
+    | '/dashboard/notifications'
+    | '/dashboard/profile'
+    | '/dashboard/raid'
+    | '/dashboard/referrals'
+    | '/dashboard/settings'
+    | '/dashboard/tasks'
+    | '/dashboard/wall'
+    | '/dashboard/wallet'
+    | '/dashboard/'
+    | '/baki/stage/admin'
+    | '/baki/stage/admin/2fa'
+    | '/baki/stage/admin/activities'
+    | '/baki/stage/admin/ads'
+    | '/baki/stage/admin/ai-config'
+    | '/baki/stage/admin/analytics'
+    | '/baki/stage/admin/app-settings'
+    | '/baki/stage/admin/bonus'
+    | '/baki/stage/admin/communications'
+    | '/baki/stage/admin/db'
+    | '/baki/stage/admin/email'
+    | '/baki/stage/admin/landing'
+    | '/baki/stage/admin/leaderboard'
+    | '/baki/stage/admin/live-chats'
+    | '/baki/stage/admin/login'
+    | '/baki/stage/admin/moderators'
+    | '/baki/stage/admin/prompts'
+    | '/baki/stage/admin/raid'
+    | '/baki/stage/admin/settings'
+    | '/baki/stage/admin/submissions'
+    | '/baki/stage/admin/users'
+    | '/baki/stage/admin/verify-2fa'
+    | '/baki/stage/admin/visual-editor'
+    | '/baki/stage/admin/'
+    | '/baki/stage/admin/communications/announcements'
+    | '/baki/stage/admin/communications/broadcast'
+    | '/baki/stage/admin/communications/email-campaigns'
+    | '/baki/stage/admin/settings/2fa'
+    | '/baki/stage/admin/settings/ads'
+    | '/baki/stage/admin/settings/ai'
+    | '/baki/stage/admin/settings/app-branding'
+    | '/baki/stage/admin/settings/bonus'
+    | '/baki/stage/admin/settings/email'
+    | '/baki/stage/admin/settings/paystack'
+    | '/baki/stage/admin/settings/paystack-pricing'
+    | '/baki/stage/admin/settings/pricing'
+    | '/baki/stage/admin/users/$userId'
+    | '/baki/stage/admin/settings/ads/$provider'
+    | '/baki/stage/admin/settings/ai/config'
+    | '/baki/stage/admin/settings/ai/prompts'
+    | '/baki/stage/admin/settings/app-branding/$section'
+    | '/baki/stage/admin/settings/app-branding/maintenance'
+    | '/baki/stage/admin/settings/email/domains'
+    | '/baki/stage/admin/settings/email/logs'
+    | '/baki/stage/admin/settings/email/smtp'
+    | '/baki/stage/admin/settings/email/templates'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DashboardRouteRoute: typeof DashboardRouteRouteWithChildren
+  ContactRoute: typeof ContactRoute
+  CookiesRoute: typeof CookiesRoute
+  FaqsRoute: typeof FaqsRoute
+  LoginRoute: typeof LoginRoute
+  PaymentCallbackRoute: typeof PaymentCallbackRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RegisterRoute: typeof RegisterRoute
+  TermsRoute: typeof TermsRoute
+  BakiStageAdminRouteRoute: typeof BakiStageAdminRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +903,725 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faqs': {
+      id: '/faqs'
+      path: '/faqs'
+      fullPath: '/faqs'
+      preLoaderRoute: typeof FaqsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payment-callback': {
+      id: '/payment-callback'
+      path: '/payment-callback'
+      fullPath: '/payment-callback'
+      preLoaderRoute: typeof PaymentCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/check-in': {
+      id: '/dashboard/check-in'
+      path: '/check-in'
+      fullPath: '/dashboard/check-in'
+      preLoaderRoute: typeof DashboardCheckInRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/create-ad': {
+      id: '/dashboard/create-ad'
+      path: '/create-ad'
+      fullPath: '/dashboard/create-ad'
+      preLoaderRoute: typeof DashboardCreateAdRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/leaderboard': {
+      id: '/dashboard/leaderboard'
+      path: '/leaderboard'
+      fullPath: '/dashboard/leaderboard'
+      preLoaderRoute: typeof DashboardLeaderboardRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/my-ads': {
+      id: '/dashboard/my-ads'
+      path: '/my-ads'
+      fullPath: '/dashboard/my-ads'
+      preLoaderRoute: typeof DashboardMyAdsRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/notifications': {
+      id: '/dashboard/notifications'
+      path: '/notifications'
+      fullPath: '/dashboard/notifications'
+      preLoaderRoute: typeof DashboardNotificationsRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/profile': {
+      id: '/dashboard/profile'
+      path: '/profile'
+      fullPath: '/dashboard/profile'
+      preLoaderRoute: typeof DashboardProfileRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/raid': {
+      id: '/dashboard/raid'
+      path: '/raid'
+      fullPath: '/dashboard/raid'
+      preLoaderRoute: typeof DashboardRaidRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/referrals': {
+      id: '/dashboard/referrals'
+      path: '/referrals'
+      fullPath: '/dashboard/referrals'
+      preLoaderRoute: typeof DashboardReferralsRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/settings': {
+      id: '/dashboard/settings'
+      path: '/settings'
+      fullPath: '/dashboard/settings'
+      preLoaderRoute: typeof DashboardSettingsRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/tasks': {
+      id: '/dashboard/tasks'
+      path: '/tasks'
+      fullPath: '/dashboard/tasks'
+      preLoaderRoute: typeof DashboardTasksRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/wall': {
+      id: '/dashboard/wall'
+      path: '/wall'
+      fullPath: '/dashboard/wall'
+      preLoaderRoute: typeof DashboardWallRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/wallet': {
+      id: '/dashboard/wallet'
+      path: '/wallet'
+      fullPath: '/dashboard/wallet'
+      preLoaderRoute: typeof DashboardWalletRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/baki/stage/admin': {
+      id: '/baki/stage/admin'
+      path: '/baki/stage/admin'
+      fullPath: '/baki/stage/admin'
+      preLoaderRoute: typeof BakiStageAdminRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/baki/stage/admin/': {
+      id: '/baki/stage/admin/'
+      path: '/'
+      fullPath: '/baki/stage/admin/'
+      preLoaderRoute: typeof BakiStageAdminIndexRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/2fa': {
+      id: '/baki/stage/admin/2fa'
+      path: '/2fa'
+      fullPath: '/baki/stage/admin/2fa'
+      preLoaderRoute: typeof BakiStageAdmin2faRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/activities': {
+      id: '/baki/stage/admin/activities'
+      path: '/activities'
+      fullPath: '/baki/stage/admin/activities'
+      preLoaderRoute: typeof BakiStageAdminActivitiesRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/ads': {
+      id: '/baki/stage/admin/ads'
+      path: '/ads'
+      fullPath: '/baki/stage/admin/ads'
+      preLoaderRoute: typeof BakiStageAdminAdsRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/ai-config': {
+      id: '/baki/stage/admin/ai-config'
+      path: '/ai-config'
+      fullPath: '/baki/stage/admin/ai-config'
+      preLoaderRoute: typeof BakiStageAdminAiConfigRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/analytics': {
+      id: '/baki/stage/admin/analytics'
+      path: '/analytics'
+      fullPath: '/baki/stage/admin/analytics'
+      preLoaderRoute: typeof BakiStageAdminAnalyticsRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/app-settings': {
+      id: '/baki/stage/admin/app-settings'
+      path: '/app-settings'
+      fullPath: '/baki/stage/admin/app-settings'
+      preLoaderRoute: typeof BakiStageAdminAppSettingsRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/bonus': {
+      id: '/baki/stage/admin/bonus'
+      path: '/bonus'
+      fullPath: '/baki/stage/admin/bonus'
+      preLoaderRoute: typeof BakiStageAdminBonusRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/communications': {
+      id: '/baki/stage/admin/communications'
+      path: '/communications'
+      fullPath: '/baki/stage/admin/communications'
+      preLoaderRoute: typeof BakiStageAdminCommunicationsRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/db': {
+      id: '/baki/stage/admin/db'
+      path: '/db'
+      fullPath: '/baki/stage/admin/db'
+      preLoaderRoute: typeof BakiStageAdminDbRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/email': {
+      id: '/baki/stage/admin/email'
+      path: '/email'
+      fullPath: '/baki/stage/admin/email'
+      preLoaderRoute: typeof BakiStageAdminEmailRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/landing': {
+      id: '/baki/stage/admin/landing'
+      path: '/landing'
+      fullPath: '/baki/stage/admin/landing'
+      preLoaderRoute: typeof BakiStageAdminLandingRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/leaderboard': {
+      id: '/baki/stage/admin/leaderboard'
+      path: '/leaderboard'
+      fullPath: '/baki/stage/admin/leaderboard'
+      preLoaderRoute: typeof BakiStageAdminLeaderboardRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/live-chats': {
+      id: '/baki/stage/admin/live-chats'
+      path: '/live-chats'
+      fullPath: '/baki/stage/admin/live-chats'
+      preLoaderRoute: typeof BakiStageAdminLiveChatsRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/login': {
+      id: '/baki/stage/admin/login'
+      path: '/login'
+      fullPath: '/baki/stage/admin/login'
+      preLoaderRoute: typeof BakiStageAdminLoginRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/moderators': {
+      id: '/baki/stage/admin/moderators'
+      path: '/moderators'
+      fullPath: '/baki/stage/admin/moderators'
+      preLoaderRoute: typeof BakiStageAdminModeratorsRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/prompts': {
+      id: '/baki/stage/admin/prompts'
+      path: '/prompts'
+      fullPath: '/baki/stage/admin/prompts'
+      preLoaderRoute: typeof BakiStageAdminPromptsRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/raid': {
+      id: '/baki/stage/admin/raid'
+      path: '/raid'
+      fullPath: '/baki/stage/admin/raid'
+      preLoaderRoute: typeof BakiStageAdminRaidRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/settings': {
+      id: '/baki/stage/admin/settings'
+      path: '/settings'
+      fullPath: '/baki/stage/admin/settings'
+      preLoaderRoute: typeof BakiStageAdminSettingsRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/submissions': {
+      id: '/baki/stage/admin/submissions'
+      path: '/submissions'
+      fullPath: '/baki/stage/admin/submissions'
+      preLoaderRoute: typeof BakiStageAdminSubmissionsRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/users': {
+      id: '/baki/stage/admin/users'
+      path: '/users'
+      fullPath: '/baki/stage/admin/users'
+      preLoaderRoute: typeof BakiStageAdminUsersRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/verify-2fa': {
+      id: '/baki/stage/admin/verify-2fa'
+      path: '/verify-2fa'
+      fullPath: '/baki/stage/admin/verify-2fa'
+      preLoaderRoute: typeof BakiStageAdminVerify2faRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/visual-editor': {
+      id: '/baki/stage/admin/visual-editor'
+      path: '/visual-editor'
+      fullPath: '/baki/stage/admin/visual-editor'
+      preLoaderRoute: typeof BakiStageAdminVisualEditorRouteImport
+      parentRoute: typeof BakiStageAdminRouteRoute
+    }
+    '/baki/stage/admin/communications/announcements': {
+      id: '/baki/stage/admin/communications/announcements'
+      path: '/announcements'
+      fullPath: '/baki/stage/admin/communications/announcements'
+      preLoaderRoute: typeof BakiStageAdminCommunicationsAnnouncementsRouteImport
+      parentRoute: typeof BakiStageAdminCommunicationsRoute
+    }
+    '/baki/stage/admin/communications/broadcast': {
+      id: '/baki/stage/admin/communications/broadcast'
+      path: '/broadcast'
+      fullPath: '/baki/stage/admin/communications/broadcast'
+      preLoaderRoute: typeof BakiStageAdminCommunicationsBroadcastRouteImport
+      parentRoute: typeof BakiStageAdminCommunicationsRoute
+    }
+    '/baki/stage/admin/communications/email-campaigns': {
+      id: '/baki/stage/admin/communications/email-campaigns'
+      path: '/email-campaigns'
+      fullPath: '/baki/stage/admin/communications/email-campaigns'
+      preLoaderRoute: typeof BakiStageAdminCommunicationsEmailCampaignsRouteImport
+      parentRoute: typeof BakiStageAdminCommunicationsRoute
+    }
+    '/baki/stage/admin/settings/2fa': {
+      id: '/baki/stage/admin/settings/2fa'
+      path: '/2fa'
+      fullPath: '/baki/stage/admin/settings/2fa'
+      preLoaderRoute: typeof BakiStageAdminSettings2faRouteImport
+      parentRoute: typeof BakiStageAdminSettingsRoute
+    }
+    '/baki/stage/admin/settings/ads': {
+      id: '/baki/stage/admin/settings/ads'
+      path: '/ads'
+      fullPath: '/baki/stage/admin/settings/ads'
+      preLoaderRoute: typeof BakiStageAdminSettingsAdsRouteImport
+      parentRoute: typeof BakiStageAdminSettingsRoute
+    }
+    '/baki/stage/admin/settings/ai': {
+      id: '/baki/stage/admin/settings/ai'
+      path: '/ai'
+      fullPath: '/baki/stage/admin/settings/ai'
+      preLoaderRoute: typeof BakiStageAdminSettingsAiRouteImport
+      parentRoute: typeof BakiStageAdminSettingsRoute
+    }
+    '/baki/stage/admin/settings/app-branding': {
+      id: '/baki/stage/admin/settings/app-branding'
+      path: '/app-branding'
+      fullPath: '/baki/stage/admin/settings/app-branding'
+      preLoaderRoute: typeof BakiStageAdminSettingsAppBrandingRouteImport
+      parentRoute: typeof BakiStageAdminSettingsRoute
+    }
+    '/baki/stage/admin/settings/bonus': {
+      id: '/baki/stage/admin/settings/bonus'
+      path: '/bonus'
+      fullPath: '/baki/stage/admin/settings/bonus'
+      preLoaderRoute: typeof BakiStageAdminSettingsBonusRouteImport
+      parentRoute: typeof BakiStageAdminSettingsRoute
+    }
+    '/baki/stage/admin/settings/email': {
+      id: '/baki/stage/admin/settings/email'
+      path: '/email'
+      fullPath: '/baki/stage/admin/settings/email'
+      preLoaderRoute: typeof BakiStageAdminSettingsEmailRouteImport
+      parentRoute: typeof BakiStageAdminSettingsRoute
+    }
+    '/baki/stage/admin/settings/paystack': {
+      id: '/baki/stage/admin/settings/paystack'
+      path: '/paystack'
+      fullPath: '/baki/stage/admin/settings/paystack'
+      preLoaderRoute: typeof BakiStageAdminSettingsPaystackRouteImport
+      parentRoute: typeof BakiStageAdminSettingsRoute
+    }
+    '/baki/stage/admin/settings/paystack-pricing': {
+      id: '/baki/stage/admin/settings/paystack-pricing'
+      path: '/paystack-pricing'
+      fullPath: '/baki/stage/admin/settings/paystack-pricing'
+      preLoaderRoute: typeof BakiStageAdminSettingsPaystackPricingRouteImport
+      parentRoute: typeof BakiStageAdminSettingsRoute
+    }
+    '/baki/stage/admin/settings/pricing': {
+      id: '/baki/stage/admin/settings/pricing'
+      path: '/pricing'
+      fullPath: '/baki/stage/admin/settings/pricing'
+      preLoaderRoute: typeof BakiStageAdminSettingsPricingRouteImport
+      parentRoute: typeof BakiStageAdminSettingsRoute
+    }
+    '/baki/stage/admin/users/$userId': {
+      id: '/baki/stage/admin/users/$userId'
+      path: '/$userId'
+      fullPath: '/baki/stage/admin/users/$userId'
+      preLoaderRoute: typeof BakiStageAdminUsersUserIdRouteImport
+      parentRoute: typeof BakiStageAdminUsersRoute
+    }
+    '/baki/stage/admin/settings/ads/$provider': {
+      id: '/baki/stage/admin/settings/ads/$provider'
+      path: '/$provider'
+      fullPath: '/baki/stage/admin/settings/ads/$provider'
+      preLoaderRoute: typeof BakiStageAdminSettingsAdsProviderRouteImport
+      parentRoute: typeof BakiStageAdminSettingsAdsRoute
+    }
+    '/baki/stage/admin/settings/ai/config': {
+      id: '/baki/stage/admin/settings/ai/config'
+      path: '/config'
+      fullPath: '/baki/stage/admin/settings/ai/config'
+      preLoaderRoute: typeof BakiStageAdminSettingsAiConfigRouteImport
+      parentRoute: typeof BakiStageAdminSettingsAiRoute
+    }
+    '/baki/stage/admin/settings/ai/prompts': {
+      id: '/baki/stage/admin/settings/ai/prompts'
+      path: '/prompts'
+      fullPath: '/baki/stage/admin/settings/ai/prompts'
+      preLoaderRoute: typeof BakiStageAdminSettingsAiPromptsRouteImport
+      parentRoute: typeof BakiStageAdminSettingsAiRoute
+    }
+    '/baki/stage/admin/settings/app-branding/$section': {
+      id: '/baki/stage/admin/settings/app-branding/$section'
+      path: '/$section'
+      fullPath: '/baki/stage/admin/settings/app-branding/$section'
+      preLoaderRoute: typeof BakiStageAdminSettingsAppBrandingSectionRouteImport
+      parentRoute: typeof BakiStageAdminSettingsAppBrandingRoute
+    }
+    '/baki/stage/admin/settings/app-branding/maintenance': {
+      id: '/baki/stage/admin/settings/app-branding/maintenance'
+      path: '/maintenance'
+      fullPath: '/baki/stage/admin/settings/app-branding/maintenance'
+      preLoaderRoute: typeof BakiStageAdminSettingsAppBrandingMaintenanceRouteImport
+      parentRoute: typeof BakiStageAdminSettingsAppBrandingRoute
+    }
+    '/baki/stage/admin/settings/email/domains': {
+      id: '/baki/stage/admin/settings/email/domains'
+      path: '/domains'
+      fullPath: '/baki/stage/admin/settings/email/domains'
+      preLoaderRoute: typeof BakiStageAdminSettingsEmailDomainsRouteImport
+      parentRoute: typeof BakiStageAdminSettingsEmailRoute
+    }
+    '/baki/stage/admin/settings/email/logs': {
+      id: '/baki/stage/admin/settings/email/logs'
+      path: '/logs'
+      fullPath: '/baki/stage/admin/settings/email/logs'
+      preLoaderRoute: typeof BakiStageAdminSettingsEmailLogsRouteImport
+      parentRoute: typeof BakiStageAdminSettingsEmailRoute
+    }
+    '/baki/stage/admin/settings/email/smtp': {
+      id: '/baki/stage/admin/settings/email/smtp'
+      path: '/smtp'
+      fullPath: '/baki/stage/admin/settings/email/smtp'
+      preLoaderRoute: typeof BakiStageAdminSettingsEmailSmtpRouteImport
+      parentRoute: typeof BakiStageAdminSettingsEmailRoute
+    }
+    '/baki/stage/admin/settings/email/templates': {
+      id: '/baki/stage/admin/settings/email/templates'
+      path: '/templates'
+      fullPath: '/baki/stage/admin/settings/email/templates'
+      preLoaderRoute: typeof BakiStageAdminSettingsEmailTemplatesRouteImport
+      parentRoute: typeof BakiStageAdminSettingsEmailRoute
+    }
   }
 }
 
+interface DashboardRouteRouteChildren {
+  DashboardCheckInRoute: typeof DashboardCheckInRoute
+  DashboardCreateAdRoute: typeof DashboardCreateAdRoute
+  DashboardLeaderboardRoute: typeof DashboardLeaderboardRoute
+  DashboardMyAdsRoute: typeof DashboardMyAdsRoute
+  DashboardNotificationsRoute: typeof DashboardNotificationsRoute
+  DashboardProfileRoute: typeof DashboardProfileRoute
+  DashboardRaidRoute: typeof DashboardRaidRoute
+  DashboardReferralsRoute: typeof DashboardReferralsRoute
+  DashboardSettingsRoute: typeof DashboardSettingsRoute
+  DashboardTasksRoute: typeof DashboardTasksRoute
+  DashboardWallRoute: typeof DashboardWallRoute
+  DashboardWalletRoute: typeof DashboardWalletRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+}
+
+const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
+  DashboardCheckInRoute: DashboardCheckInRoute,
+  DashboardCreateAdRoute: DashboardCreateAdRoute,
+  DashboardLeaderboardRoute: DashboardLeaderboardRoute,
+  DashboardMyAdsRoute: DashboardMyAdsRoute,
+  DashboardNotificationsRoute: DashboardNotificationsRoute,
+  DashboardProfileRoute: DashboardProfileRoute,
+  DashboardRaidRoute: DashboardRaidRoute,
+  DashboardReferralsRoute: DashboardReferralsRoute,
+  DashboardSettingsRoute: DashboardSettingsRoute,
+  DashboardTasksRoute: DashboardTasksRoute,
+  DashboardWallRoute: DashboardWallRoute,
+  DashboardWalletRoute: DashboardWalletRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+}
+
+const DashboardRouteRouteWithChildren = DashboardRouteRoute._addFileChildren(
+  DashboardRouteRouteChildren,
+)
+
+interface BakiStageAdminCommunicationsRouteChildren {
+  BakiStageAdminCommunicationsAnnouncementsRoute: typeof BakiStageAdminCommunicationsAnnouncementsRoute
+  BakiStageAdminCommunicationsBroadcastRoute: typeof BakiStageAdminCommunicationsBroadcastRoute
+  BakiStageAdminCommunicationsEmailCampaignsRoute: typeof BakiStageAdminCommunicationsEmailCampaignsRoute
+}
+
+const BakiStageAdminCommunicationsRouteChildren: BakiStageAdminCommunicationsRouteChildren =
+  {
+    BakiStageAdminCommunicationsAnnouncementsRoute:
+      BakiStageAdminCommunicationsAnnouncementsRoute,
+    BakiStageAdminCommunicationsBroadcastRoute:
+      BakiStageAdminCommunicationsBroadcastRoute,
+    BakiStageAdminCommunicationsEmailCampaignsRoute:
+      BakiStageAdminCommunicationsEmailCampaignsRoute,
+  }
+
+const BakiStageAdminCommunicationsRouteWithChildren =
+  BakiStageAdminCommunicationsRoute._addFileChildren(
+    BakiStageAdminCommunicationsRouteChildren,
+  )
+
+interface BakiStageAdminSettingsAdsRouteChildren {
+  BakiStageAdminSettingsAdsProviderRoute: typeof BakiStageAdminSettingsAdsProviderRoute
+}
+
+const BakiStageAdminSettingsAdsRouteChildren: BakiStageAdminSettingsAdsRouteChildren =
+  {
+    BakiStageAdminSettingsAdsProviderRoute:
+      BakiStageAdminSettingsAdsProviderRoute,
+  }
+
+const BakiStageAdminSettingsAdsRouteWithChildren =
+  BakiStageAdminSettingsAdsRoute._addFileChildren(
+    BakiStageAdminSettingsAdsRouteChildren,
+  )
+
+interface BakiStageAdminSettingsAiRouteChildren {
+  BakiStageAdminSettingsAiConfigRoute: typeof BakiStageAdminSettingsAiConfigRoute
+  BakiStageAdminSettingsAiPromptsRoute: typeof BakiStageAdminSettingsAiPromptsRoute
+}
+
+const BakiStageAdminSettingsAiRouteChildren: BakiStageAdminSettingsAiRouteChildren =
+  {
+    BakiStageAdminSettingsAiConfigRoute: BakiStageAdminSettingsAiConfigRoute,
+    BakiStageAdminSettingsAiPromptsRoute: BakiStageAdminSettingsAiPromptsRoute,
+  }
+
+const BakiStageAdminSettingsAiRouteWithChildren =
+  BakiStageAdminSettingsAiRoute._addFileChildren(
+    BakiStageAdminSettingsAiRouteChildren,
+  )
+
+interface BakiStageAdminSettingsAppBrandingRouteChildren {
+  BakiStageAdminSettingsAppBrandingSectionRoute: typeof BakiStageAdminSettingsAppBrandingSectionRoute
+  BakiStageAdminSettingsAppBrandingMaintenanceRoute: typeof BakiStageAdminSettingsAppBrandingMaintenanceRoute
+}
+
+const BakiStageAdminSettingsAppBrandingRouteChildren: BakiStageAdminSettingsAppBrandingRouteChildren =
+  {
+    BakiStageAdminSettingsAppBrandingSectionRoute:
+      BakiStageAdminSettingsAppBrandingSectionRoute,
+    BakiStageAdminSettingsAppBrandingMaintenanceRoute:
+      BakiStageAdminSettingsAppBrandingMaintenanceRoute,
+  }
+
+const BakiStageAdminSettingsAppBrandingRouteWithChildren =
+  BakiStageAdminSettingsAppBrandingRoute._addFileChildren(
+    BakiStageAdminSettingsAppBrandingRouteChildren,
+  )
+
+interface BakiStageAdminSettingsEmailRouteChildren {
+  BakiStageAdminSettingsEmailDomainsRoute: typeof BakiStageAdminSettingsEmailDomainsRoute
+  BakiStageAdminSettingsEmailLogsRoute: typeof BakiStageAdminSettingsEmailLogsRoute
+  BakiStageAdminSettingsEmailSmtpRoute: typeof BakiStageAdminSettingsEmailSmtpRoute
+  BakiStageAdminSettingsEmailTemplatesRoute: typeof BakiStageAdminSettingsEmailTemplatesRoute
+}
+
+const BakiStageAdminSettingsEmailRouteChildren: BakiStageAdminSettingsEmailRouteChildren =
+  {
+    BakiStageAdminSettingsEmailDomainsRoute:
+      BakiStageAdminSettingsEmailDomainsRoute,
+    BakiStageAdminSettingsEmailLogsRoute: BakiStageAdminSettingsEmailLogsRoute,
+    BakiStageAdminSettingsEmailSmtpRoute: BakiStageAdminSettingsEmailSmtpRoute,
+    BakiStageAdminSettingsEmailTemplatesRoute:
+      BakiStageAdminSettingsEmailTemplatesRoute,
+  }
+
+const BakiStageAdminSettingsEmailRouteWithChildren =
+  BakiStageAdminSettingsEmailRoute._addFileChildren(
+    BakiStageAdminSettingsEmailRouteChildren,
+  )
+
+interface BakiStageAdminSettingsRouteChildren {
+  BakiStageAdminSettings2faRoute: typeof BakiStageAdminSettings2faRoute
+  BakiStageAdminSettingsAdsRoute: typeof BakiStageAdminSettingsAdsRouteWithChildren
+  BakiStageAdminSettingsAiRoute: typeof BakiStageAdminSettingsAiRouteWithChildren
+  BakiStageAdminSettingsAppBrandingRoute: typeof BakiStageAdminSettingsAppBrandingRouteWithChildren
+  BakiStageAdminSettingsBonusRoute: typeof BakiStageAdminSettingsBonusRoute
+  BakiStageAdminSettingsEmailRoute: typeof BakiStageAdminSettingsEmailRouteWithChildren
+  BakiStageAdminSettingsPaystackRoute: typeof BakiStageAdminSettingsPaystackRoute
+  BakiStageAdminSettingsPaystackPricingRoute: typeof BakiStageAdminSettingsPaystackPricingRoute
+  BakiStageAdminSettingsPricingRoute: typeof BakiStageAdminSettingsPricingRoute
+}
+
+const BakiStageAdminSettingsRouteChildren: BakiStageAdminSettingsRouteChildren =
+  {
+    BakiStageAdminSettings2faRoute: BakiStageAdminSettings2faRoute,
+    BakiStageAdminSettingsAdsRoute: BakiStageAdminSettingsAdsRouteWithChildren,
+    BakiStageAdminSettingsAiRoute: BakiStageAdminSettingsAiRouteWithChildren,
+    BakiStageAdminSettingsAppBrandingRoute:
+      BakiStageAdminSettingsAppBrandingRouteWithChildren,
+    BakiStageAdminSettingsBonusRoute: BakiStageAdminSettingsBonusRoute,
+    BakiStageAdminSettingsEmailRoute:
+      BakiStageAdminSettingsEmailRouteWithChildren,
+    BakiStageAdminSettingsPaystackRoute: BakiStageAdminSettingsPaystackRoute,
+    BakiStageAdminSettingsPaystackPricingRoute:
+      BakiStageAdminSettingsPaystackPricingRoute,
+    BakiStageAdminSettingsPricingRoute: BakiStageAdminSettingsPricingRoute,
+  }
+
+const BakiStageAdminSettingsRouteWithChildren =
+  BakiStageAdminSettingsRoute._addFileChildren(
+    BakiStageAdminSettingsRouteChildren,
+  )
+
+interface BakiStageAdminUsersRouteChildren {
+  BakiStageAdminUsersUserIdRoute: typeof BakiStageAdminUsersUserIdRoute
+}
+
+const BakiStageAdminUsersRouteChildren: BakiStageAdminUsersRouteChildren = {
+  BakiStageAdminUsersUserIdRoute: BakiStageAdminUsersUserIdRoute,
+}
+
+const BakiStageAdminUsersRouteWithChildren =
+  BakiStageAdminUsersRoute._addFileChildren(BakiStageAdminUsersRouteChildren)
+
+interface BakiStageAdminRouteRouteChildren {
+  BakiStageAdmin2faRoute: typeof BakiStageAdmin2faRoute
+  BakiStageAdminActivitiesRoute: typeof BakiStageAdminActivitiesRoute
+  BakiStageAdminAdsRoute: typeof BakiStageAdminAdsRoute
+  BakiStageAdminAiConfigRoute: typeof BakiStageAdminAiConfigRoute
+  BakiStageAdminAnalyticsRoute: typeof BakiStageAdminAnalyticsRoute
+  BakiStageAdminAppSettingsRoute: typeof BakiStageAdminAppSettingsRoute
+  BakiStageAdminBonusRoute: typeof BakiStageAdminBonusRoute
+  BakiStageAdminCommunicationsRoute: typeof BakiStageAdminCommunicationsRouteWithChildren
+  BakiStageAdminDbRoute: typeof BakiStageAdminDbRoute
+  BakiStageAdminEmailRoute: typeof BakiStageAdminEmailRoute
+  BakiStageAdminLandingRoute: typeof BakiStageAdminLandingRoute
+  BakiStageAdminLeaderboardRoute: typeof BakiStageAdminLeaderboardRoute
+  BakiStageAdminLiveChatsRoute: typeof BakiStageAdminLiveChatsRoute
+  BakiStageAdminLoginRoute: typeof BakiStageAdminLoginRoute
+  BakiStageAdminModeratorsRoute: typeof BakiStageAdminModeratorsRoute
+  BakiStageAdminPromptsRoute: typeof BakiStageAdminPromptsRoute
+  BakiStageAdminRaidRoute: typeof BakiStageAdminRaidRoute
+  BakiStageAdminSettingsRoute: typeof BakiStageAdminSettingsRouteWithChildren
+  BakiStageAdminSubmissionsRoute: typeof BakiStageAdminSubmissionsRoute
+  BakiStageAdminUsersRoute: typeof BakiStageAdminUsersRouteWithChildren
+  BakiStageAdminVerify2faRoute: typeof BakiStageAdminVerify2faRoute
+  BakiStageAdminVisualEditorRoute: typeof BakiStageAdminVisualEditorRoute
+  BakiStageAdminIndexRoute: typeof BakiStageAdminIndexRoute
+}
+
+const BakiStageAdminRouteRouteChildren: BakiStageAdminRouteRouteChildren = {
+  BakiStageAdmin2faRoute: BakiStageAdmin2faRoute,
+  BakiStageAdminActivitiesRoute: BakiStageAdminActivitiesRoute,
+  BakiStageAdminAdsRoute: BakiStageAdminAdsRoute,
+  BakiStageAdminAiConfigRoute: BakiStageAdminAiConfigRoute,
+  BakiStageAdminAnalyticsRoute: BakiStageAdminAnalyticsRoute,
+  BakiStageAdminAppSettingsRoute: BakiStageAdminAppSettingsRoute,
+  BakiStageAdminBonusRoute: BakiStageAdminBonusRoute,
+  BakiStageAdminCommunicationsRoute:
+    BakiStageAdminCommunicationsRouteWithChildren,
+  BakiStageAdminDbRoute: BakiStageAdminDbRoute,
+  BakiStageAdminEmailRoute: BakiStageAdminEmailRoute,
+  BakiStageAdminLandingRoute: BakiStageAdminLandingRoute,
+  BakiStageAdminLeaderboardRoute: BakiStageAdminLeaderboardRoute,
+  BakiStageAdminLiveChatsRoute: BakiStageAdminLiveChatsRoute,
+  BakiStageAdminLoginRoute: BakiStageAdminLoginRoute,
+  BakiStageAdminModeratorsRoute: BakiStageAdminModeratorsRoute,
+  BakiStageAdminPromptsRoute: BakiStageAdminPromptsRoute,
+  BakiStageAdminRaidRoute: BakiStageAdminRaidRoute,
+  BakiStageAdminSettingsRoute: BakiStageAdminSettingsRouteWithChildren,
+  BakiStageAdminSubmissionsRoute: BakiStageAdminSubmissionsRoute,
+  BakiStageAdminUsersRoute: BakiStageAdminUsersRouteWithChildren,
+  BakiStageAdminVerify2faRoute: BakiStageAdminVerify2faRoute,
+  BakiStageAdminVisualEditorRoute: BakiStageAdminVisualEditorRoute,
+  BakiStageAdminIndexRoute: BakiStageAdminIndexRoute,
+}
+
+const BakiStageAdminRouteRouteWithChildren =
+  BakiStageAdminRouteRoute._addFileChildren(BakiStageAdminRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DashboardRouteRoute: DashboardRouteRouteWithChildren,
+  ContactRoute: ContactRoute,
+  CookiesRoute: CookiesRoute,
+  FaqsRoute: FaqsRoute,
+  LoginRoute: LoginRoute,
+  PaymentCallbackRoute: PaymentCallbackRoute,
+  PrivacyRoute: PrivacyRoute,
+  RegisterRoute: RegisterRoute,
+  TermsRoute: TermsRoute,
+  BakiStageAdminRouteRoute: BakiStageAdminRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
