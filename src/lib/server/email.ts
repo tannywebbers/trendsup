@@ -248,9 +248,9 @@ export async function requireAdmin(request: Request): Promise<{ userId: string }
   if (!token) throw new Error("unauthorized");
 
   const admin = await getAdmin();
-  const { data } = await admin.auth.admin.getUser(token);
+  const { data, error: userError } = await admin.auth.getUser(token);
   const user = data?.user;
-  if (!user) throw new Error("unauthorized");
+  if (userError || !user) throw new Error("unauthorized");
 
   const { data: roles, error } = await admin
     .from("user_roles")
