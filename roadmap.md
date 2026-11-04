@@ -52,6 +52,13 @@ user-uploaded env file; app connects through committed public values in `src/con
       next to username, edit button only in Personal Information, remove TikTok identity card
 - [ ] Blocked input: user must share the TikTok scraper API endpoints (profile + post stats) —
       everything else builds against a server-side scraper adapter with a stub mode until then
+
+## Open items (need the user)
+- [ ] Fix the stored project secret `TRENDUP_SUPABASE_SECRET_KEY` (a truncated value was saved;
+      update it via the secure form to the project's `sb_secret_…` key) — needed so the
+      published app's server routes reach the database
+- [ ] User fills Admin → Email & SMTP with their SMTP/API key and enables it — until then no
+      email (verification codes, reset codes, campaigns) can send
 - [ ] User fills Admin → Email & SMTP with their SMTP/API key and enables it — until then no
       email (verification codes, reset codes, campaigns) can send
 - [ ] User may disable email confirmations in the Supabase dashboard (Authentication →
