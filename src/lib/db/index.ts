@@ -6,6 +6,7 @@
  */
 
 import { supabase } from "@/integrations/supabase/client";
+import { BACKEND_URL, BACKEND_PUBLISHABLE_KEY } from "@/config/backend";
 import { 
   validateSchema, 
   validateAuthTrigger, 
