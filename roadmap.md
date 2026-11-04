@@ -59,11 +59,8 @@ user-uploaded env file; app connects through committed public values in `src/con
       published app's server routes reach the database
 - [ ] User fills Admin → Email & SMTP with their SMTP/API key and enables it — until then no
       email (verification codes, reset codes, campaigns) can send
-- [ ] User fills Admin → Email & SMTP with their SMTP/API key and enables it — until then no
-      email (verification codes, reset codes, campaigns) can send
 - [ ] User may disable email confirmations in the Supabase dashboard (Authentication →
       Providers) since signup verification is done in-app via OTP codes
-- [ ] The truncated part of the user's last message ("now cr…") was never received — ask
 
 ## Notes
 - Deployed on their Supabase: send-verification-email, verify-screenshot, totp-verify,
