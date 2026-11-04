@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict XKaEr2NcR6rFo5FWf1lT1i1rQjsvpS8si5iWvvyiZRowj7j7hAQSOYpe3AwihjE
+\restrict 70hjauQzeZO1HlAkYN79N8AatYJq32a91K2Bet53lLCCfHzj2MMxJd0XvGo8cCm
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.11
@@ -1100,7 +1100,7 @@ CREATE TABLE public.email_verifications (
     expires_at timestamp with time zone NOT NULL,
     verified_at timestamp with time zone,
     created_at timestamp with time zone DEFAULT now() NOT NULL,
-    CONSTRAINT email_verifications_verification_type_check CHECK ((verification_type = ANY (ARRAY['code'::text, 'link'::text])))
+    CONSTRAINT email_verifications_verification_type_check CHECK ((verification_type = ANY (ARRAY['code'::text, 'link'::text, 'password_reset'::text])))
 );
 
 
@@ -4310,5 +4310,5 @@ ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT ALL ON T
 -- PostgreSQL database dump complete
 --
 
-\unrestrict XKaEr2NcR6rFo5FWf1lT1i1rQjsvpS8si5iWvvyiZRowj7j7hAQSOYpe3AwihjE
+\unrestrict 70hjauQzeZO1HlAkYN79N8AatYJq32a91K2Bet53lLCCfHzj2MMxJd0XvGo8cCm
 
