@@ -36,6 +36,7 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
+import { callAppFunction } from "@/lib/app-functions";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { SettingsHeader } from "./components/SettingsList";
