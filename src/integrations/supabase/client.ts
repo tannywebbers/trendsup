@@ -2,12 +2,12 @@
 // SSR: `localStorage` is only touched in the browser.
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
+import { BACKEND_URL, BACKEND_PUBLISHABLE_KEY } from '@/config/backend';
 
-// Fallbacks keep the app from crashing before the Supabase project is
-// connected (Settings → External Supabase sets the real values).
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL ?? "https://placeholder.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY =
-  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? "placeholder-anon-key";
+// The committed backend config keeps the app connected even when the env file
+// is lost; real build-time env values still win.
+const SUPABASE_URL = BACKEND_URL;
+const SUPABASE_PUBLISHABLE_KEY = BACKEND_PUBLISHABLE_KEY;
 
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";
