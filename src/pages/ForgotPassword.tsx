@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
+import { callAppFunction } from "@/lib/app-functions";
 import { useToast } from "@/hooks/use-toast";
 import { z } from "zod";
 
@@ -17,6 +18,9 @@ const emailSchema = z.object({
 // Which panel the reset request came from. Read after the password is reset to
 // send the user back to the right sign-in page.
 export const RESET_INTENT_KEY = "password-reset-intent";
+
+// The email the code-based reset was requested for; /reset-password reads it.
+export const RESET_EMAIL_KEY = "password-reset-email";
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
@@ -38,11 +42,37 @@ export default function ForgotPassword() {
 
     setIsLoading(true);
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/reset-password`,
-      });
-      if (error) throw error;
-      setSent(true);
+      // Preferred path: 6-digit code delivered through the admin-panel SMTP.
+      try {
+        await callAppFunction("/api/public/auth/password-reset-request", { email });
+        sessionStorage.setItem(RESET_EMAIL_KEY, email);
+        navigate("/reset-password");
+        return;
+      } catch (err) {
+        const code = err instanceof Error ? err.message : "";
+        const fallbackReasons = [
+          "email_not_configured",
+          "send_failed",
+          "server_not_configured",
+          "too_many_requests",
+        ];
+        if (!fallbackReasons.includes(code)) throw err;
+        if (code === "too_many_requests") {
+          toast({
+            variant: "destructive",
+            title: "Too many requests",
+            description: "Please wait a little before requesting another code.",
+          });
+          return;
+        }
+        // Email service not configured yet: fall back to the platform link.
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/reset-password`,
+        });
+        if (error) throw error;
+        sessionStorage.removeItem(RESET_EMAIL_KEY);
+        setSent(true);
+      }
     } catch (err: any) {
       toast({
         variant: "destructive",
@@ -81,7 +111,7 @@ export default function ForgotPassword() {
           <CardHeader className="text-center">
             <CardTitle className="text-2xl">Reset your password</CardTitle>
             <CardDescription>
-              Enter your email and we'll send you a link to set a new password.
+              Enter your email and we'll send you a code to set a new password.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -122,7 +152,7 @@ export default function ForgotPassword() {
                     </>
                   ) : (
                     <>
-                      Send reset link
+                      Send reset code
                       <ArrowRight className="w-5 h-5" />
                     </>
                   )}

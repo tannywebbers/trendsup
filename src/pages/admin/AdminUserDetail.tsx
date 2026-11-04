@@ -64,6 +64,7 @@ import {
   TabsTrigger,
 } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
+import { callAppFunction } from "@/lib/app-functions";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 
@@ -312,11 +313,11 @@ export default function AdminUserDetail() {
     }
     setIsProcessing(true);
     try {
-      const { data, error } = await supabase.functions.invoke("admin-reset-password", {
-        body: { userId: profile.user_id, password: newPassword },
+      const data = await callAppFunction("/api/public/admin/reset-password", {
+        userId: profile.user_id,
+        password: newPassword,
       });
-      if (error) throw error;
-      if (data?.error) throw new Error(data.error);
+      if ((data as { error?: string })?.error) throw new Error((data as { error?: string }).error);
       toast({ title: "Password reset", description: "The user can now sign in with the new password." });
       setResetOpen(false);
       setNewPassword("");
