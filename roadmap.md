@@ -35,6 +35,24 @@ user-uploaded env file; app connects through committed public values in `src/con
       admin routes accept a real admin token and reject unauthenticated calls; tests pass
       (`src/test/email-provider.test.ts`), typecheck clean, browser flows checked
 
+## Current batch (Nov 4, later) — engagement system, per `plan-01.md` (approved plan; work goes in this order)
+- [ ] Phase 1 — Dashboard success rate (0 by default, grows with verified raid/p2p engagement,
+      declines on penalties; admin-configurable tiers)
+- [ ] Phase 2 — Check-in bonuses: DB config + client claim + admin section in Points & Bonuses
+      after Welcome Bonus, incl. milestone reward configuration
+- [ ] Phase 3 — Raid overhaul: announcement placeholder removed, Add Post button + modal with
+      countdown-gated submission window, per-user link limit (default 1), edit link while window
+      open, penalize non-participants via scraper verification after raid end, admin raid settings
+- [ ] Phase 4 — Browse content swipe feed: ranked by reward, TikTok stats card, skip = next day,
+      engage modal (AI comment → open post → steps → verify within 2-min window), group-chat
+      link from admin social settings
+- [ ] Phase 5 — Leaderboard: responsive, fix auto-rewarding, leaderboard points vs streak points
+      separation, admin-configured amounts
+- [ ] Phase 6 — Profile: TikTok profile via scraper (avatar 3-day refresh), verification badge
+      next to username, edit button only in Personal Information, remove TikTok identity card
+- [ ] Blocked input: user must share the TikTok scraper API endpoints (profile + post stats) —
+      everything else builds against a server-side scraper adapter with a stub mode until then
+
 ## Open items (need the user)
 - [ ] Fix the stored project secret `TRENDUP_SUPABASE_SECRET_KEY` (a truncated value was saved;
       update it via the secure form to the project's `sb_secret_…` key) — needed so the
@@ -43,7 +61,6 @@ user-uploaded env file; app connects through committed public values in `src/con
       email (verification codes, reset codes, campaigns) can send
 - [ ] User may disable email confirmations in the Supabase dashboard (Authentication →
       Providers) since signup verification is done in-app via OTP codes
-- [ ] The truncated part of the user's last message ("now cr…") was never received — ask
 
 ## Notes
 - Deployed on their Supabase: send-verification-email, verify-screenshot, totp-verify,
