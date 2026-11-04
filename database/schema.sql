@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict FsydWqGuLKC17S2LJNnExQDkXiKAsahHnth7sTwZuQgu8eDeXfNcZcJJ60kgQcm
+\restrict XKaEr2NcR6rFo5FWf1lT1i1rQjsvpS8si5iWvvyiZRowj7j7hAQSOYpe3AwihjE
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.11
@@ -3650,8 +3650,665 @@ ALTER TABLE public.transactions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.user_roles ENABLE ROW LEVEL SECURITY;
 
 --
+-- Name: SCHEMA public; Type: ACL; Schema: -; Owner: -
+--
+
+GRANT USAGE ON SCHEMA public TO postgres;
+GRANT USAGE ON SCHEMA public TO anon;
+GRANT USAGE ON SCHEMA public TO authenticated;
+GRANT USAGE ON SCHEMA public TO service_role;
+
+
+--
+-- Name: FUNCTION credit_purchase_points(_user_id uuid, _points integer, _amount_paid numeric, _reference text); Type: ACL; Schema: public; Owner: -
+--
+
+REVOKE ALL ON FUNCTION public.credit_purchase_points(_user_id uuid, _points integer, _amount_paid numeric, _reference text) FROM PUBLIC;
+GRANT ALL ON FUNCTION public.credit_purchase_points(_user_id uuid, _points integer, _amount_paid numeric, _reference text) TO anon;
+GRANT ALL ON FUNCTION public.credit_purchase_points(_user_id uuid, _points integer, _amount_paid numeric, _reference text) TO authenticated;
+GRANT ALL ON FUNCTION public.credit_purchase_points(_user_id uuid, _points integer, _amount_paid numeric, _reference text) TO service_role;
+
+
+--
+-- Name: FUNCTION end_support_chat(p_ticket_id uuid); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.end_support_chat(p_ticket_id uuid) TO anon;
+GRANT ALL ON FUNCTION public.end_support_chat(p_ticket_id uuid) TO authenticated;
+GRANT ALL ON FUNCTION public.end_support_chat(p_ticket_id uuid) TO service_role;
+
+
+--
+-- Name: FUNCTION end_support_chat(p_ticket_id uuid, p_resolved boolean); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.end_support_chat(p_ticket_id uuid, p_resolved boolean) TO anon;
+GRANT ALL ON FUNCTION public.end_support_chat(p_ticket_id uuid, p_resolved boolean) TO authenticated;
+GRANT ALL ON FUNCTION public.end_support_chat(p_ticket_id uuid, p_resolved boolean) TO service_role;
+
+
+--
+-- Name: FUNCTION ensure_support_ticket(); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.ensure_support_ticket() TO anon;
+GRANT ALL ON FUNCTION public.ensure_support_ticket() TO authenticated;
+GRANT ALL ON FUNCTION public.ensure_support_ticket() TO service_role;
+
+
+--
+-- Name: FUNCTION get_public_branding(); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.get_public_branding() TO anon;
+GRANT ALL ON FUNCTION public.get_public_branding() TO authenticated;
+GRANT ALL ON FUNCTION public.get_public_branding() TO service_role;
+
+
+--
+-- Name: FUNCTION get_support_ticket(p_ticket_id uuid); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.get_support_ticket(p_ticket_id uuid) TO anon;
+GRANT ALL ON FUNCTION public.get_support_ticket(p_ticket_id uuid) TO authenticated;
+GRANT ALL ON FUNCTION public.get_support_ticket(p_ticket_id uuid) TO service_role;
+
+
+--
+-- Name: FUNCTION handle_new_user(); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.handle_new_user() TO anon;
+GRANT ALL ON FUNCTION public.handle_new_user() TO authenticated;
+GRANT ALL ON FUNCTION public.handle_new_user() TO service_role;
+
+
+--
+-- Name: FUNCTION has_role(_user_id uuid, _role public.app_role); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.has_role(_user_id uuid, _role public.app_role) TO anon;
+GRANT ALL ON FUNCTION public.has_role(_user_id uuid, _role public.app_role) TO authenticated;
+GRANT ALL ON FUNCTION public.has_role(_user_id uuid, _role public.app_role) TO service_role;
+
+
+--
+-- Name: FUNCTION lc_staff(uid uuid); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.lc_staff(uid uuid) TO anon;
+GRANT ALL ON FUNCTION public.lc_staff(uid uuid) TO authenticated;
+GRANT ALL ON FUNCTION public.lc_staff(uid uuid) TO service_role;
+
+
+--
+-- Name: FUNCTION lc_touch_updated_at(); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.lc_touch_updated_at() TO anon;
+GRANT ALL ON FUNCTION public.lc_touch_updated_at() TO authenticated;
+GRANT ALL ON FUNCTION public.lc_touch_updated_at() TO service_role;
+
+
+--
+-- Name: FUNCTION list_support_tickets(p_status text, p_search text, p_limit integer, p_offset integer); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.list_support_tickets(p_status text, p_search text, p_limit integer, p_offset integer) TO anon;
+GRANT ALL ON FUNCTION public.list_support_tickets(p_status text, p_search text, p_limit integer, p_offset integer) TO authenticated;
+GRANT ALL ON FUNCTION public.list_support_tickets(p_status text, p_search text, p_limit integer, p_offset integer) TO service_role;
+
+
+--
+-- Name: FUNCTION mark_support_ticket_read(p_ticket_id uuid); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.mark_support_ticket_read(p_ticket_id uuid) TO anon;
+GRANT ALL ON FUNCTION public.mark_support_ticket_read(p_ticket_id uuid) TO authenticated;
+GRANT ALL ON FUNCTION public.mark_support_ticket_read(p_ticket_id uuid) TO service_role;
+
+
+--
+-- Name: FUNCTION my_chat_summary(); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.my_chat_summary() TO anon;
+GRANT ALL ON FUNCTION public.my_chat_summary() TO authenticated;
+GRANT ALL ON FUNCTION public.my_chat_summary() TO service_role;
+
+
+--
+-- Name: FUNCTION open_support_chat(); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.open_support_chat() TO anon;
+GRANT ALL ON FUNCTION public.open_support_chat() TO authenticated;
+GRANT ALL ON FUNCTION public.open_support_chat() TO service_role;
+
+
+--
+-- Name: FUNCTION open_support_ticket(p_ticket_id uuid); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.open_support_ticket(p_ticket_id uuid) TO anon;
+GRANT ALL ON FUNCTION public.open_support_ticket(p_ticket_id uuid) TO authenticated;
+GRANT ALL ON FUNCTION public.open_support_ticket(p_ticket_id uuid) TO service_role;
+
+
+--
+-- Name: FUNCTION record_email_open(delivery_id uuid); Type: ACL; Schema: public; Owner: -
+--
+
+REVOKE ALL ON FUNCTION public.record_email_open(delivery_id uuid) FROM PUBLIC;
+GRANT ALL ON FUNCTION public.record_email_open(delivery_id uuid) TO anon;
+GRANT ALL ON FUNCTION public.record_email_open(delivery_id uuid) TO authenticated;
+GRANT ALL ON FUNCTION public.record_email_open(delivery_id uuid) TO service_role;
+
+
+--
+-- Name: FUNCTION reply_support_ticket(p_ticket_id uuid, p_message text, p_is_staff boolean); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.reply_support_ticket(p_ticket_id uuid, p_message text, p_is_staff boolean) TO anon;
+GRANT ALL ON FUNCTION public.reply_support_ticket(p_ticket_id uuid, p_message text, p_is_staff boolean) TO authenticated;
+GRANT ALL ON FUNCTION public.reply_support_ticket(p_ticket_id uuid, p_message text, p_is_staff boolean) TO service_role;
+
+
+--
+-- Name: FUNCTION reply_support_ticket(p_ticket_id uuid, p_body text, p_attachment jsonb); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.reply_support_ticket(p_ticket_id uuid, p_body text, p_attachment jsonb) TO anon;
+GRANT ALL ON FUNCTION public.reply_support_ticket(p_ticket_id uuid, p_body text, p_attachment jsonb) TO authenticated;
+GRANT ALL ON FUNCTION public.reply_support_ticket(p_ticket_id uuid, p_body text, p_attachment jsonb) TO service_role;
+
+
+--
+-- Name: FUNCTION rls_auto_enable(); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.rls_auto_enable() TO anon;
+GRANT ALL ON FUNCTION public.rls_auto_enable() TO authenticated;
+GRANT ALL ON FUNCTION public.rls_auto_enable() TO service_role;
+
+
+--
+-- Name: FUNCTION set_support_ticket_status(p_ticket_id uuid, p_status text); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.set_support_ticket_status(p_ticket_id uuid, p_status text) TO anon;
+GRANT ALL ON FUNCTION public.set_support_ticket_status(p_ticket_id uuid, p_status text) TO authenticated;
+GRANT ALL ON FUNCTION public.set_support_ticket_status(p_ticket_id uuid, p_status text) TO service_role;
+
+
+--
+-- Name: FUNCTION update_app_settings_timestamp(); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.update_app_settings_timestamp() TO anon;
+GRANT ALL ON FUNCTION public.update_app_settings_timestamp() TO authenticated;
+GRANT ALL ON FUNCTION public.update_app_settings_timestamp() TO service_role;
+
+
+--
+-- Name: FUNCTION update_landing_content_timestamp(); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.update_landing_content_timestamp() TO anon;
+GRANT ALL ON FUNCTION public.update_landing_content_timestamp() TO authenticated;
+GRANT ALL ON FUNCTION public.update_landing_content_timestamp() TO service_role;
+
+
+--
+-- Name: FUNCTION update_updated_at_column(); Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON FUNCTION public.update_updated_at_column() TO anon;
+GRANT ALL ON FUNCTION public.update_updated_at_column() TO authenticated;
+GRANT ALL ON FUNCTION public.update_updated_at_column() TO service_role;
+
+
+--
+-- Name: TABLE ad_settings; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.ad_settings TO anon;
+GRANT ALL ON TABLE public.ad_settings TO authenticated;
+GRANT ALL ON TABLE public.ad_settings TO service_role;
+
+
+--
+-- Name: TABLE admin_login_attempts; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.admin_login_attempts TO anon;
+GRANT ALL ON TABLE public.admin_login_attempts TO authenticated;
+GRANT ALL ON TABLE public.admin_login_attempts TO service_role;
+
+
+--
+-- Name: TABLE admin_totp_secrets; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.admin_totp_secrets TO anon;
+GRANT ALL ON TABLE public.admin_totp_secrets TO authenticated;
+GRANT ALL ON TABLE public.admin_totp_secrets TO service_role;
+
+
+--
+-- Name: TABLE ads; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.ads TO anon;
+GRANT ALL ON TABLE public.ads TO authenticated;
+GRANT ALL ON TABLE public.ads TO service_role;
+
+
+--
+-- Name: TABLE ai_config; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.ai_config TO anon;
+GRANT ALL ON TABLE public.ai_config TO authenticated;
+GRANT ALL ON TABLE public.ai_config TO service_role;
+
+
+--
+-- Name: TABLE ai_prompts; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.ai_prompts TO anon;
+GRANT ALL ON TABLE public.ai_prompts TO authenticated;
+GRANT ALL ON TABLE public.ai_prompts TO service_role;
+
+
+--
+-- Name: TABLE allowed_email_domains; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.allowed_email_domains TO anon;
+GRANT ALL ON TABLE public.allowed_email_domains TO authenticated;
+GRANT ALL ON TABLE public.allowed_email_domains TO service_role;
+
+
+--
+-- Name: TABLE announcements; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.announcements TO anon;
+GRANT ALL ON TABLE public.announcements TO authenticated;
+GRANT ALL ON TABLE public.announcements TO service_role;
+
+
+--
+-- Name: TABLE app_settings; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.app_settings TO anon;
+GRANT ALL ON TABLE public.app_settings TO authenticated;
+GRANT ALL ON TABLE public.app_settings TO service_role;
+
+
+--
+-- Name: TABLE chat_messages; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.chat_messages TO anon;
+GRANT ALL ON TABLE public.chat_messages TO authenticated;
+GRANT ALL ON TABLE public.chat_messages TO service_role;
+
+
+--
+-- Name: TABLE chat_sessions; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.chat_sessions TO anon;
+GRANT ALL ON TABLE public.chat_sessions TO authenticated;
+GRANT ALL ON TABLE public.chat_sessions TO service_role;
+
+
+--
+-- Name: TABLE checkin_milestone_awards; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.checkin_milestone_awards TO anon;
+GRANT ALL ON TABLE public.checkin_milestone_awards TO authenticated;
+GRANT ALL ON TABLE public.checkin_milestone_awards TO service_role;
+
+
+--
+-- Name: TABLE checkin_milestones; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.checkin_milestones TO anon;
+GRANT ALL ON TABLE public.checkin_milestones TO authenticated;
+GRANT ALL ON TABLE public.checkin_milestones TO service_role;
+
+
+--
+-- Name: TABLE daily_checkins; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.daily_checkins TO anon;
+GRANT ALL ON TABLE public.daily_checkins TO authenticated;
+GRANT ALL ON TABLE public.daily_checkins TO service_role;
+
+
+--
+-- Name: TABLE email_campaigns; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.email_campaigns TO anon;
+GRANT ALL ON TABLE public.email_campaigns TO authenticated;
+GRANT ALL ON TABLE public.email_campaigns TO service_role;
+
+
+--
+-- Name: TABLE email_deliveries; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.email_deliveries TO anon;
+GRANT ALL ON TABLE public.email_deliveries TO authenticated;
+GRANT ALL ON TABLE public.email_deliveries TO service_role;
+
+
+--
+-- Name: TABLE email_templates; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.email_templates TO anon;
+GRANT ALL ON TABLE public.email_templates TO authenticated;
+GRANT ALL ON TABLE public.email_templates TO service_role;
+
+
+--
+-- Name: TABLE email_verifications; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.email_verifications TO anon;
+GRANT ALL ON TABLE public.email_verifications TO authenticated;
+GRANT ALL ON TABLE public.email_verifications TO service_role;
+
+
+--
+-- Name: TABLE follow_verifications; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.follow_verifications TO anon;
+GRANT ALL ON TABLE public.follow_verifications TO authenticated;
+GRANT ALL ON TABLE public.follow_verifications TO service_role;
+
+
+--
+-- Name: TABLE generated_comments; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.generated_comments TO anon;
+GRANT ALL ON TABLE public.generated_comments TO authenticated;
+GRANT ALL ON TABLE public.generated_comments TO service_role;
+
+
+--
+-- Name: TABLE landing_content; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.landing_content TO anon;
+GRANT ALL ON TABLE public.landing_content TO authenticated;
+GRANT ALL ON TABLE public.landing_content TO service_role;
+
+
+--
+-- Name: TABLE leaderboard_awards; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.leaderboard_awards TO anon;
+GRANT ALL ON TABLE public.leaderboard_awards TO authenticated;
+GRANT ALL ON TABLE public.leaderboard_awards TO service_role;
+
+
+--
+-- Name: TABLE leaderboard_rewards; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.leaderboard_rewards TO anon;
+GRANT ALL ON TABLE public.leaderboard_rewards TO authenticated;
+GRANT ALL ON TABLE public.leaderboard_rewards TO service_role;
+
+
+--
+-- Name: TABLE moderator_activity_logs; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.moderator_activity_logs TO anon;
+GRANT ALL ON TABLE public.moderator_activity_logs TO authenticated;
+GRANT ALL ON TABLE public.moderator_activity_logs TO service_role;
+
+
+--
+-- Name: TABLE moderator_permissions; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.moderator_permissions TO anon;
+GRANT ALL ON TABLE public.moderator_permissions TO authenticated;
+GRANT ALL ON TABLE public.moderator_permissions TO service_role;
+
+
+--
+-- Name: TABLE notification_preferences; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.notification_preferences TO anon;
+GRANT ALL ON TABLE public.notification_preferences TO authenticated;
+GRANT ALL ON TABLE public.notification_preferences TO service_role;
+
+
+--
+-- Name: TABLE notifications; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.notifications TO anon;
+GRANT ALL ON TABLE public.notifications TO authenticated;
+GRANT ALL ON TABLE public.notifications TO service_role;
+
+
+--
+-- Name: TABLE platform_settings; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.platform_settings TO anon;
+GRANT ALL ON TABLE public.platform_settings TO authenticated;
+GRANT ALL ON TABLE public.platform_settings TO service_role;
+
+
+--
+-- Name: TABLE post_boosts; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.post_boosts TO anon;
+GRANT ALL ON TABLE public.post_boosts TO authenticated;
+GRANT ALL ON TABLE public.post_boosts TO service_role;
+
+
+--
+-- Name: TABLE profiles; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.profiles TO anon;
+GRANT ALL ON TABLE public.profiles TO authenticated;
+GRANT ALL ON TABLE public.profiles TO service_role;
+
+
+--
+-- Name: TABLE raid_participations; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.raid_participations TO anon;
+GRANT ALL ON TABLE public.raid_participations TO authenticated;
+GRANT ALL ON TABLE public.raid_participations TO service_role;
+
+
+--
+-- Name: TABLE raid_posts; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.raid_posts TO anon;
+GRANT ALL ON TABLE public.raid_posts TO authenticated;
+GRANT ALL ON TABLE public.raid_posts TO service_role;
+
+
+--
+-- Name: TABLE raid_sessions; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.raid_sessions TO anon;
+GRANT ALL ON TABLE public.raid_sessions TO authenticated;
+GRANT ALL ON TABLE public.raid_sessions TO service_role;
+
+
+--
+-- Name: TABLE referral_commissions; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.referral_commissions TO anon;
+GRANT ALL ON TABLE public.referral_commissions TO authenticated;
+GRANT ALL ON TABLE public.referral_commissions TO service_role;
+
+
+--
+-- Name: TABLE referrals; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.referrals TO anon;
+GRANT ALL ON TABLE public.referrals TO authenticated;
+GRANT ALL ON TABLE public.referrals TO service_role;
+
+
+--
+-- Name: TABLE sliding_banners; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.sliding_banners TO anon;
+GRANT ALL ON TABLE public.sliding_banners TO authenticated;
+GRANT ALL ON TABLE public.sliding_banners TO service_role;
+
+
+--
+-- Name: TABLE smtp_config; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.smtp_config TO anon;
+GRANT ALL ON TABLE public.smtp_config TO authenticated;
+GRANT ALL ON TABLE public.smtp_config TO service_role;
+
+
+--
+-- Name: TABLE support_messages; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.support_messages TO anon;
+GRANT ALL ON TABLE public.support_messages TO authenticated;
+GRANT ALL ON TABLE public.support_messages TO service_role;
+
+
+--
+-- Name: TABLE support_tickets; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.support_tickets TO anon;
+GRANT ALL ON TABLE public.support_tickets TO authenticated;
+GRANT ALL ON TABLE public.support_tickets TO service_role;
+
+
+--
+-- Name: TABLE task_submissions; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.task_submissions TO anon;
+GRANT ALL ON TABLE public.task_submissions TO authenticated;
+GRANT ALL ON TABLE public.task_submissions TO service_role;
+
+
+--
+-- Name: TABLE transactions; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.transactions TO anon;
+GRANT ALL ON TABLE public.transactions TO authenticated;
+GRANT ALL ON TABLE public.transactions TO service_role;
+
+
+--
+-- Name: TABLE user_roles; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.user_roles TO anon;
+GRANT ALL ON TABLE public.user_roles TO authenticated;
+GRANT ALL ON TABLE public.user_roles TO service_role;
+
+
+--
+-- Name: DEFAULT PRIVILEGES FOR SEQUENCES; Type: DEFAULT ACL; Schema: public; Owner: -
+--
+
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT ALL ON SEQUENCES TO postgres;
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT ALL ON SEQUENCES TO anon;
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT ALL ON SEQUENCES TO authenticated;
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT ALL ON SEQUENCES TO service_role;
+
+
+--
+-- Name: DEFAULT PRIVILEGES FOR SEQUENCES; Type: DEFAULT ACL; Schema: public; Owner: -
+--
+
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT ALL ON SEQUENCES TO postgres;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT ALL ON SEQUENCES TO anon;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT ALL ON SEQUENCES TO authenticated;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT ALL ON SEQUENCES TO service_role;
+
+
+--
+-- Name: DEFAULT PRIVILEGES FOR FUNCTIONS; Type: DEFAULT ACL; Schema: public; Owner: -
+--
+
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT ALL ON FUNCTIONS TO postgres;
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT ALL ON FUNCTIONS TO anon;
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT ALL ON FUNCTIONS TO authenticated;
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT ALL ON FUNCTIONS TO service_role;
+
+
+--
+-- Name: DEFAULT PRIVILEGES FOR FUNCTIONS; Type: DEFAULT ACL; Schema: public; Owner: -
+--
+
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT ALL ON FUNCTIONS TO postgres;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT ALL ON FUNCTIONS TO anon;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT ALL ON FUNCTIONS TO authenticated;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT ALL ON FUNCTIONS TO service_role;
+
+
+--
+-- Name: DEFAULT PRIVILEGES FOR TABLES; Type: DEFAULT ACL; Schema: public; Owner: -
+--
+
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT ALL ON TABLES TO postgres;
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT ALL ON TABLES TO anon;
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT ALL ON TABLES TO authenticated;
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT ALL ON TABLES TO service_role;
+
+
+--
+-- Name: DEFAULT PRIVILEGES FOR TABLES; Type: DEFAULT ACL; Schema: public; Owner: -
+--
+
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT ALL ON TABLES TO postgres;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT ALL ON TABLES TO anon;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT ALL ON TABLES TO authenticated;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public GRANT ALL ON TABLES TO service_role;
+
+
+--
 -- PostgreSQL database dump complete
 --
 
-\unrestrict FsydWqGuLKC17S2LJNnExQDkXiKAsahHnth7sTwZuQgu8eDeXfNcZcJJ60kgQcm
+\unrestrict XKaEr2NcR6rFo5FWf1lT1i1rQjsvpS8si5iWvvyiZRowj7j7hAQSOYpe3AwihjE
 
