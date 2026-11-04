@@ -36,7 +36,7 @@ export interface SendResult {
   error?: string;
 }
 
-type AdminClient = SupabaseClient<never, "public", never>;
+type AdminClient = SupabaseClient<any, "public", any>;
 
 async function getAdmin(): Promise<AdminClient> {
   const { getSupabaseAdmin } = await import("@/integrations/supabase/client.server");

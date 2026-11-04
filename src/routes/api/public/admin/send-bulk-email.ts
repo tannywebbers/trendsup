@@ -20,7 +20,7 @@ interface AuthUserLike {
 
 /** Fetch all auth users (paged). */
 async function listAllUsers(
-  admin: SupabaseClient<never, "public", never>
+  admin: SupabaseClient<any, "public", any>
 ): Promise<AuthUserLike[]> {
   const users: AuthUserLike[] = [];
   let page = 1;
