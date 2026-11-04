@@ -44,26 +44,25 @@ export default function ResetPassword() {
   const { toast } = useToast();
 
   useEffect(() => {
-    if (!isCodeMode) {
-      let cancelled = false;
-      const attempts = [0, 500, 1000, 2000, 4000];
-      (async () => {
-        for (const delay of attempts) {
-          await new Promise((r) => setTimeout(r, delay));
-          if (cancelled) return;
-          const { data } = await supabase.auth.getUser();
-          if (data?.user) {
-            setHasSession(true);
-            setChecking(false);
-            return;
-          }
+    if (isCodeMode) return;
+    let cancelled = false;
+    const attempts = [0, 500, 1000, 2000, 4000];
+    (async () => {
+      for (const delay of attempts) {
+        await new Promise((r) => setTimeout(r, delay));
+        if (cancelled) return;
+        const { data } = await supabase.auth.getUser();
+        if (data?.user) {
+          setHasSession(true);
+          setChecking(false);
+          return;
         }
-        if (!cancelled) setChecking(false);
-      })();
-      return () => {
-        cancelled = true;
-      };
-    }
+      }
+      if (!cancelled) setChecking(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [isCodeMode]);
 
   const navigateAfterReset = () => {

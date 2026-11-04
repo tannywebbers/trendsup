@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   requireAdmin,
   getEnabledSmtpConfig,
@@ -19,23 +20,14 @@ interface AuthUserLike {
 
 /** Fetch all auth users (paged). */
 async function listAllUsers(
-  admin: never
+  admin: SupabaseClient<never, "public", never>
 ): Promise<AuthUserLike[]> {
   const users: AuthUserLike[] = [];
   let page = 1;
   for (let i = 0; i < 100; i++) {
-    const { data, error } = await (admin as unknown as {
-      auth: {
-        admin: {
-          listUsers: (p: { page: number; perPage: number }) => Promise<{
-            data: { users: AuthUserLike[] } | null;
-            error: unknown;
-          }>;
-        };
-      };
-    }).auth.admin.listUsers({ page, perPage: 200 });
+    const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 200 });
     if (error) throw new Error("user_lookup_failed");
-    const batch = data?.users ?? [];
+    const batch = (data?.users ?? []) as unknown as AuthUserLike[];
     users.push(...batch);
     if (batch.length < 200) break;
     page += 1;

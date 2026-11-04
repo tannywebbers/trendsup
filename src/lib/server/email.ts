@@ -10,6 +10,7 @@
  * createServerFn). It reads env only inside function bodies and loads the
  * admin client lazily.
  */
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 export interface SmtpConfigRow {
   id: string;
@@ -35,31 +36,23 @@ export interface SendResult {
   error?: string;
 }
 
-type AdminClient = Awaited<ReturnType<typeof getAdmin>>;
+type AdminClient = SupabaseClient<never, "public", never>;
 
-async function getAdmin(): Promise<NonNullable<unknown>> {
+async function getAdmin(): Promise<AdminClient> {
   const { getSupabaseAdmin } = await import("@/integrations/supabase/client.server");
-  return getSupabaseAdmin();
+  return getSupabaseAdmin() as unknown as AdminClient;
 }
 
 /** The enabled smtp_config row, or null when email is not configured. */
 export async function getEnabledSmtpConfig(): Promise<SmtpConfigRow | null> {
-  const admin = (await getAdmin()) as never as {
-    from: (t: string) => {
-      select: () => {
-        eq: () => {
-          maybeSingle: () => Promise<{ data: SmtpConfigRow | null; error: unknown }>;
-        };
-      };
-    };
-  };
+  const admin = await getAdmin();
   const { data, error } = await admin
     .from("smtp_config")
-    .select()
+    .select("*")
     .eq("is_enabled", true)
     .maybeSingle();
   if (error) throw new Error("smtp_config_read_failed");
-  return data ?? null;
+  return (data as SmtpConfigRow | null) ?? null;
 }
 
 export function detectProvider(cfg: SmtpConfigRow): "brevo" | "sendgrid" | "resend" | "mailgun" {
@@ -68,10 +61,11 @@ export function detectProvider(cfg: SmtpConfigRow): "brevo" | "sendgrid" | "rese
   if (key.startsWith("SG.")) return "sendgrid";
   if (key.startsWith("re_")) return "resend";
   if (key.startsWith("key-")) return "mailgun";
-  if ((cfg.host ?? "").includes("brevo") || (cfg.host ?? "").includes("sendinblue")) return "brevo";
-  if ((cfg.host ?? "").includes("sendgrid")) return "sendgrid";
-  if ((cfg.host ?? "").includes("resend")) return "resend";
-  if ((cfg.host ?? "").includes("mailgun")) return "mailgun";
+  const host = (cfg.host ?? "").toLowerCase();
+  if (host.includes("brevo") || host.includes("sendinblue")) return "brevo";
+  if (host.includes("sendgrid")) return "sendgrid";
+  if (host.includes("resend")) return "resend";
+  if (host.includes("mailgun")) return "mailgun";
   return "brevo"; // the admin panel historically stores a Brevo API key
 }
 
@@ -89,10 +83,7 @@ async function postJson(url: string, headers: Record<string, string>, body: unkn
 }
 
 /** Send one email through the configured provider. */
-export async function sendEmail(
-  cfg: SmtpConfigRow,
-  payload: SendPayload
-): Promise<SendResult> {
+export async function sendEmail(cfg: SmtpConfigRow, payload: SendPayload): Promise<SendResult> {
   const provider = detectProvider(cfg);
   const apiKey = cfg.smtp_password ?? "";
   const fromEmail = cfg.from_email ?? "";
@@ -187,29 +178,17 @@ export async function renderTemplate(
   key: string,
   vars: Record<string, string>
 ): Promise<{ subject: string; html: string } | null> {
-  const admin = (await getAdmin()) as never as {
-    from: (t: string) => {
-      select: () => {
-        eq: () => {
-          eq: () => {
-            maybeSingle: () => Promise<{
-              data: { subject: string; body_html: string } | null;
-              error: unknown;
-            }>;
-          };
-        };
-      };
-    };
-  };
+  const admin = await getAdmin();
   const { data } = await admin
     .from("email_templates")
-    .select()
+    .select("subject,body_html")
     .eq("key", key)
     .eq("is_active", true)
     .maybeSingle();
   if (!data) return null;
-  let subject = data.subject ?? "";
-  let html = data.body_html ?? "";
+  const row = data as unknown as { subject: string; body_html: string };
+  let subject = row.subject ?? "";
+  let html = row.body_html ?? "";
   for (const [k, v] of Object.entries(vars)) {
     const token = new RegExp(`\\{\\{\\s*${k}\\s*\\}\\}`, "gi");
     subject = subject.replace(token, v);
@@ -227,9 +206,7 @@ export async function logDelivery(entry: {
   error?: string | null;
 }): Promise<void> {
   try {
-    const admin = (await getAdmin()) as never as {
-      from: (t: string) => { insert: (v: unknown) => Promise<{ error: unknown }> };
-    };
+    const admin = await getAdmin();
     await admin.from("email_deliveries").insert({
       to: entry.to,
       subject: entry.subject,
@@ -270,30 +247,18 @@ export async function requireAdmin(request: Request): Promise<{ userId: string }
   const token = authHeader.replace(/^Bearer\s+/i, "").trim();
   if (!token) throw new Error("unauthorized");
 
-  const admin = (await getAdmin()) as never as {
-    auth: {
-      admin: {
-        getUser: (t: string) => Promise<{ data: { user: { id: string } | null } | null }>;
-      };
-    };
-    from: (t: string) => {
-      select: () => {
-        eq: () => {
-          limit: () => Promise<{ data: Array<{ role: string }> | null; error: unknown }>;
-        };
-      };
-    };
-  };
+  const admin = await getAdmin();
   const { data } = await admin.auth.admin.getUser(token);
   const user = data?.user;
   if (!user) throw new Error("unauthorized");
 
-  const { data: roles } = await admin
+  const { data: roles, error } = await admin
     .from("user_roles")
-    .select()
+    .select("role")
     .eq("user_id", user.id)
     .limit(1);
-  const isAdmin = (roles ?? []).some((r) => r.role === "admin");
+  if (error) throw new Error("forbidden");
+  const isAdmin = (roles ?? []).some((r: { role: string }) => r.role === "admin");
   if (!isAdmin) throw new Error("forbidden");
   return { userId: user.id };
 }
