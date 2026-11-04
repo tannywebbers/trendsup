@@ -123,14 +123,13 @@ export default function AdminEmailCampaigns() {
     if (!confirm(`Send "${campaign.title}" to users now? This emails everyone in the selected audience.`)) return;
     setIsSendingId(campaign.id);
     try {
-      const { data, error } = await supabase.functions.invoke("send-bulk-email", {
-        body: { campaignId: campaign.id },
+      const data = await callAppFunction("/api/public/admin/send-bulk-email", {
+        campaignId: campaign.id,
       });
-      if (error) throw error;
-      if (data?.error) throw new Error(data.error);
+      if ((data as { error?: string })?.error) throw new Error((data as { error?: string }).error);
       toast({
         title: "Campaign sent",
-        description: `Delivered to ${data?.sent ?? 0} users (${data?.failed ?? 0} failed).`,
+        description: `Delivered to ${(data as { sent?: number })?.sent ?? 0} users (${(data as { failed?: number })?.failed ?? 0} failed).`,
       });
       fetchCampaigns();
     } catch (error) {

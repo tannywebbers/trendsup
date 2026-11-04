@@ -35,6 +35,10 @@ import { Route as DashboardTasksRouteImport } from './routes/dashboard/tasks'
 import { Route as DashboardWallRouteImport } from './routes/dashboard/wall'
 import { Route as DashboardWalletRouteImport } from './routes/dashboard/wallet'
 import { Route as BakiStageAdminRouteRouteImport } from './routes/baki/stage/admin/route'
+import { Route as ApiPublicAdminResetPasswordRouteImport } from './routes/api/public/admin/reset-password'
+import { Route as ApiPublicAdminSendBulkEmailRouteImport } from './routes/api/public/admin/send-bulk-email'
+import { Route as ApiPublicAuthPasswordResetConfirmRouteImport } from './routes/api/public/auth/password-reset-confirm'
+import { Route as ApiPublicAuthPasswordResetRequestRouteImport } from './routes/api/public/auth/password-reset-request'
 import { Route as BakiStageAdminIndexRouteImport } from './routes/baki/stage/admin/index'
 import { Route as BakiStageAdmin2faRouteImport } from './routes/baki/stage/admin/2fa'
 import { Route as BakiStageAdminActivitiesRouteImport } from './routes/baki/stage/admin/activities'
@@ -211,6 +215,30 @@ const BakiStageAdminRouteRoute = BakiStageAdminRouteRouteImport.update({
   path: '/baki/stage/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAdminResetPasswordRoute =
+  ApiPublicAdminResetPasswordRouteImport.update({
+    id: '/api/public/admin/reset-password',
+    path: '/api/public/admin/reset-password',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicAdminSendBulkEmailRoute =
+  ApiPublicAdminSendBulkEmailRouteImport.update({
+    id: '/api/public/admin/send-bulk-email',
+    path: '/api/public/admin/send-bulk-email',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicAuthPasswordResetConfirmRoute =
+  ApiPublicAuthPasswordResetConfirmRouteImport.update({
+    id: '/api/public/auth/password-reset-confirm',
+    path: '/api/public/auth/password-reset-confirm',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicAuthPasswordResetRequestRoute =
+  ApiPublicAuthPasswordResetRequestRouteImport.update({
+    id: '/api/public/auth/password-reset-request',
+    path: '/api/public/auth/password-reset-request',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BakiStageAdminIndexRoute = BakiStageAdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -493,6 +521,10 @@ export interface FileRoutesByFullPath {
   '/dashboard/wallet': typeof DashboardWalletRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/baki/stage/admin': typeof BakiStageAdminRouteRouteWithChildren
+  '/api/public/admin/reset-password': typeof ApiPublicAdminResetPasswordRoute
+  '/api/public/admin/send-bulk-email': typeof ApiPublicAdminSendBulkEmailRoute
+  '/api/public/auth/password-reset-confirm': typeof ApiPublicAuthPasswordResetConfirmRoute
+  '/api/public/auth/password-reset-request': typeof ApiPublicAuthPasswordResetRequestRoute
   '/baki/stage/admin/2fa': typeof BakiStageAdmin2faRoute
   '/baki/stage/admin/activities': typeof BakiStageAdminActivitiesRoute
   '/baki/stage/admin/ads': typeof BakiStageAdminAdsRoute
@@ -564,6 +596,10 @@ export interface FileRoutesByTo {
   '/dashboard/wall': typeof DashboardWallRoute
   '/dashboard/wallet': typeof DashboardWalletRoute
   '/dashboard': typeof DashboardIndexRoute
+  '/api/public/admin/reset-password': typeof ApiPublicAdminResetPasswordRoute
+  '/api/public/admin/send-bulk-email': typeof ApiPublicAdminSendBulkEmailRoute
+  '/api/public/auth/password-reset-confirm': typeof ApiPublicAuthPasswordResetConfirmRoute
+  '/api/public/auth/password-reset-request': typeof ApiPublicAuthPasswordResetRequestRoute
   '/baki/stage/admin/2fa': typeof BakiStageAdmin2faRoute
   '/baki/stage/admin/activities': typeof BakiStageAdminActivitiesRoute
   '/baki/stage/admin/ads': typeof BakiStageAdminAdsRoute
@@ -638,6 +674,10 @@ export interface FileRoutesById {
   '/dashboard/wallet': typeof DashboardWalletRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/baki/stage/admin': typeof BakiStageAdminRouteRouteWithChildren
+  '/api/public/admin/reset-password': typeof ApiPublicAdminResetPasswordRoute
+  '/api/public/admin/send-bulk-email': typeof ApiPublicAdminSendBulkEmailRoute
+  '/api/public/auth/password-reset-confirm': typeof ApiPublicAuthPasswordResetConfirmRoute
+  '/api/public/auth/password-reset-request': typeof ApiPublicAuthPasswordResetRequestRoute
   '/baki/stage/admin/2fa': typeof BakiStageAdmin2faRoute
   '/baki/stage/admin/activities': typeof BakiStageAdminActivitiesRoute
   '/baki/stage/admin/ads': typeof BakiStageAdminAdsRoute
@@ -713,6 +753,10 @@ export interface FileRouteTypes {
     | '/dashboard/wallet'
     | '/dashboard/'
     | '/baki/stage/admin'
+    | '/api/public/admin/reset-password'
+    | '/api/public/admin/send-bulk-email'
+    | '/api/public/auth/password-reset-confirm'
+    | '/api/public/auth/password-reset-request'
     | '/baki/stage/admin/2fa'
     | '/baki/stage/admin/activities'
     | '/baki/stage/admin/ads'
@@ -784,6 +828,10 @@ export interface FileRouteTypes {
     | '/dashboard/wall'
     | '/dashboard/wallet'
     | '/dashboard'
+    | '/api/public/admin/reset-password'
+    | '/api/public/admin/send-bulk-email'
+    | '/api/public/auth/password-reset-confirm'
+    | '/api/public/auth/password-reset-request'
     | '/baki/stage/admin/2fa'
     | '/baki/stage/admin/activities'
     | '/baki/stage/admin/ads'
@@ -857,6 +905,10 @@ export interface FileRouteTypes {
     | '/dashboard/wallet'
     | '/dashboard/'
     | '/baki/stage/admin'
+    | '/api/public/admin/reset-password'
+    | '/api/public/admin/send-bulk-email'
+    | '/api/public/auth/password-reset-confirm'
+    | '/api/public/auth/password-reset-request'
     | '/baki/stage/admin/2fa'
     | '/baki/stage/admin/activities'
     | '/baki/stage/admin/ads'
@@ -918,6 +970,10 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   TermsRoute: typeof TermsRoute
   BakiStageAdminRouteRoute: typeof BakiStageAdminRouteRouteWithChildren
+  ApiPublicAdminResetPasswordRoute: typeof ApiPublicAdminResetPasswordRoute
+  ApiPublicAdminSendBulkEmailRoute: typeof ApiPublicAdminSendBulkEmailRoute
+  ApiPublicAuthPasswordResetConfirmRoute: typeof ApiPublicAuthPasswordResetConfirmRoute
+  ApiPublicAuthPasswordResetRequestRoute: typeof ApiPublicAuthPasswordResetRequestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1102,6 +1158,34 @@ declare module '@tanstack/react-router' {
       path: '/baki/stage/admin'
       fullPath: '/baki/stage/admin'
       preLoaderRoute: typeof BakiStageAdminRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/admin/reset-password': {
+      id: '/api/public/admin/reset-password'
+      path: '/api/public/admin/reset-password'
+      fullPath: '/api/public/admin/reset-password'
+      preLoaderRoute: typeof ApiPublicAdminResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/admin/send-bulk-email': {
+      id: '/api/public/admin/send-bulk-email'
+      path: '/api/public/admin/send-bulk-email'
+      fullPath: '/api/public/admin/send-bulk-email'
+      preLoaderRoute: typeof ApiPublicAdminSendBulkEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/auth/password-reset-confirm': {
+      id: '/api/public/auth/password-reset-confirm'
+      path: '/api/public/auth/password-reset-confirm'
+      fullPath: '/api/public/auth/password-reset-confirm'
+      preLoaderRoute: typeof ApiPublicAuthPasswordResetConfirmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/auth/password-reset-request': {
+      id: '/api/public/auth/password-reset-request'
+      path: '/api/public/auth/password-reset-request'
+      fullPath: '/api/public/auth/password-reset-request'
+      preLoaderRoute: typeof ApiPublicAuthPasswordResetRequestRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/baki/stage/admin/': {
@@ -1664,6 +1748,12 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   TermsRoute: TermsRoute,
   BakiStageAdminRouteRoute: BakiStageAdminRouteRouteWithChildren,
+  ApiPublicAdminResetPasswordRoute: ApiPublicAdminResetPasswordRoute,
+  ApiPublicAdminSendBulkEmailRoute: ApiPublicAdminSendBulkEmailRoute,
+  ApiPublicAuthPasswordResetConfirmRoute:
+    ApiPublicAuthPasswordResetConfirmRoute,
+  ApiPublicAuthPasswordResetRequestRoute:
+    ApiPublicAuthPasswordResetRequestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
