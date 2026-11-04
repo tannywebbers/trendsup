@@ -5,8 +5,10 @@ import { createClient } from "@supabase/supabase-js";
 
 export function getSupabaseAdmin() {
   const url = process.env["SUPABASE_URL"] ?? process.env["VITE_SUPABASE_URL"];
+  // Prefer the opaque secret key (sb_secret_…); the legacy JWT service key
+  // from the uploaded env file is stale.
   const key =
-    process.env["SUPABASE_SERVICE_ROLE_KEY"] ?? process.env["SUPABASE_SECRET_KEY"];
+    process.env["SUPABASE_SECRET_KEY"] ?? process.env["SUPABASE_SERVICE_ROLE_KEY"];
   if (!url || !key) {
     throw new Error("server_not_configured");
   }

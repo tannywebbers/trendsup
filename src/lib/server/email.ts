@@ -51,7 +51,7 @@ export async function getEnabledSmtpConfig(): Promise<SmtpConfigRow | null> {
     .select("*")
     .eq("is_enabled", true)
     .maybeSingle();
-  if (error) throw new Error("smtp_config_read_failed:" + JSON.stringify(error).slice(0, 400));
+  if (error) throw new Error("smtp_config_read_failed");
   return (data as SmtpConfigRow | null) ?? null;
 }
 
