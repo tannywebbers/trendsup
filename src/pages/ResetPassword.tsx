@@ -18,13 +18,12 @@ import { RESET_INTENT_KEY, RESET_EMAIL_KEY } from "./ForgotPassword";
 //    in the URL hash; the Supabase client consumes it automatically, so poll a
 //    few times before giving up.
 export default function ResetPassword() {
-  const [resetEmail] = useState(() => {
-    try {
-      return sessionStorage.getItem(RESET_EMAIL_KEY) || "";
-    } catch {
-      return "";
-    }
-  });
+  // Read the stored email after mount — reading it in the initializer would
+  // hydration-mismatch (the server render has no sessionStorage).
+  const [resetEmail, setResetEmail] = useState("");
+  useEffect(() => {
+    setResetEmail(sessionStorage.getItem(RESET_EMAIL_KEY) || "");
+  }, []);
   const isCodeMode = !!resetEmail;
 
   const [code, setCode] = useState("");
@@ -36,7 +35,7 @@ export default function ResetPassword() {
     password?: string;
     confirmPassword?: string;
   }>({});
-  const [checking, setChecking] = useState(!isCodeMode);
+  const [checking, setChecking] = useState(true);
   const [hasSession, setHasSession] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [done, setDone] = useState(false);

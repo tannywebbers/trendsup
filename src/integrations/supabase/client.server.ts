@@ -8,12 +8,12 @@ export function getSupabaseAdmin() {
     process.env["TRENDUP_SUPABASE_URL"] ??
     process.env["SUPABASE_URL"] ??
     process.env["VITE_SUPABASE_URL"];
-  // Prefer the opaque secret key (sb_secret_…); the legacy JWT service key
-  // from the uploaded env file is stale.
+  // Prefer a locally provided service key; fall back to the stored opaque
+  // secret key (sb_secret_…) used in the published app.
   const key =
-    process.env["TRENDUP_SUPABASE_SECRET_KEY"] ??
     process.env["SUPABASE_SECRET_KEY"] ??
-    process.env["SUPABASE_SERVICE_ROLE_KEY"];
+    process.env["SUPABASE_SERVICE_ROLE_KEY"] ??
+    process.env["TRENDUP_SUPABASE_SECRET_KEY"];
   if (!url || !key) {
     throw new Error("server_not_configured");
   }

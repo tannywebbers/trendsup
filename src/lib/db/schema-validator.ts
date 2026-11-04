@@ -12,6 +12,7 @@
  */
 
 import { supabase } from "@/integrations/supabase/client";
+import { BACKEND_URL, BACKEND_PUBLISHABLE_KEY } from "@/config/backend";
 
 // Required tables for the application (in dependency order)
 const REQUIRED_TABLES = [
@@ -120,11 +121,11 @@ async function getSchemaVersion(): Promise<string | null> {
   try {
     // Use raw fetch to avoid type issues with dynamic table
     const response = await fetch(
-      `${import.meta.env.VITE_SUPABASE_URL}/rest/v1/schema_version?select=version&order=applied_at.desc&limit=1`,
+      `${BACKEND_URL}/rest/v1/schema_version?select=version&order=applied_at.desc&limit=1`,
       {
         headers: {
-          'apikey': import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+          'apikey': BACKEND_PUBLISHABLE_KEY,
+          'Authorization': `Bearer ${BACKEND_PUBLISHABLE_KEY}`,
         },
       }
     );

@@ -6,6 +6,7 @@
  */
 
 import { supabase } from "@/integrations/supabase/client";
+import { BACKEND_URL, BACKEND_PUBLISHABLE_KEY } from "@/config/backend";
 import { 
   validateSchema, 
   validateAuthTrigger, 
@@ -72,13 +73,13 @@ async function testConnection(): Promise<boolean> {
  */
 function logEnvironmentStatus() {
   dbLog('info', 'Checking environment configuration...');
-  
-  const hasUrl = !!import.meta.env.VITE_SUPABASE_URL;
-  const hasKey = !!import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-  
+
+  const hasUrl = !!(import.meta.env.VITE_SUPABASE_URL || BACKEND_URL);
+  const hasKey = !!(import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || BACKEND_PUBLISHABLE_KEY);
+
   if (hasUrl && hasKey) {
     dbLog('info', '✓ Environment variables configured');
-    dbLog('info', `  SUPABASE_URL: ${import.meta.env.VITE_SUPABASE_URL?.substring(0, 30)}...`);
+    dbLog('info', `  SUPABASE_URL: ${BACKEND_URL.substring(0, 30)}...`);
   } else {
     if (!hasUrl) dbLog('error', 'Missing VITE_SUPABASE_URL');
     if (!hasKey) dbLog('error', 'Missing VITE_SUPABASE_PUBLISHABLE_KEY');
