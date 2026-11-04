@@ -30,3 +30,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Env files (secrets never get committed)
+.env
+.env.*
