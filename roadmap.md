@@ -35,6 +35,14 @@ user-uploaded env file; app connects through committed public values in `src/con
       admin routes accept a real admin token and reject unauthenticated calls; tests pass
       (`src/test/email-provider.test.ts`), typecheck clean, browser flows checked
 
+## Current batch (Nov 5) — database layer for all 6 phases (plan-01.md), WAT timezone
+- [ ] DB: single migration with all Phase 1-6 schema (success rate, check-in RPC, raid
+      verification, feed tables + RPCs, leaderboard points + awards, TikTok profile columns)
+- [ ] DB: regenerate `database/schema.sql` after the migration
+- [ ] DB: exercise every new RPC at the database level (claim/idempotency/window/verify),
+      then clean up test rows
+- [ ] Then app code phase by phase (Phase 1 onward), each with its own test
+
 ## Current batch (Nov 4, later) — engagement system, per `plan-01.md` (approved plan; work goes in this order)
 - [ ] Phase 1 — Dashboard success rate (0 by default, grows with verified raid/p2p engagement,
       declines on penalties; admin-configurable tiers)
