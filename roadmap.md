@@ -35,12 +35,16 @@ user-uploaded env file; app connects through committed public values in `src/con
       admin routes accept a real admin token and reject unauthenticated calls; tests pass
       (`src/test/email-provider.test.ts`), typecheck clean, browser flows checked
 
-## Current batch (Nov 5) — database layer for all 6 phases (plan-01.md), WAT timezone
-- [ ] DB: single migration with all Phase 1-6 schema (success rate, check-in RPC, raid
-      verification, feed tables + RPCs, leaderboard points + awards, TikTok profile columns)
-- [ ] DB: regenerate `database/schema.sql` after the migration
-- [ ] DB: exercise every new RPC at the database level (claim/idempotency/window/verify),
-      then clean up test rows
+## Current batch (Nov 6) — continue approved database layer and wire scraper config
+- [ ] Confirm external database connection is available; preserve the existing project (do not
+      enable a new backend)
+- [ ] Apply the approved Phase 1–6 schema and RPCs directly to the existing database, with
+      explicit grants and owner/admin RLS for every new table
+- [ ] Regenerate `database/schema.sql` immediately after the schema change
+- [ ] Exercise new RPCs and idempotency at database level, then remove test rows
+- [ ] Record the scraper API base URL in server-side configuration; uploaded docs provide endpoint
+      paths but only a placeholder deployment host, so the real host is pending from the user
+- [ ] Continue app code phase-by-phase only after database checks pass
 - [ ] Then app code phase by phase (Phase 1 onward), each with its own test
 
 ## Current batch (Nov 4, later) — engagement system, per `plan-01.md` (approved plan; work goes in this order)
