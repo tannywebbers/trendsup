@@ -35,19 +35,22 @@ user-uploaded env file; app connects through committed public values in `src/con
       admin routes accept a real admin token and reject unauthenticated calls; tests pass
       (`src/test/email-provider.test.ts`), typecheck clean, browser flows checked
 
-## Current batch (Nov 6) — continue approved database layer and wire scraper config
-- [ ] Confirm external database connection is available; preserve the existing project (do not
-      enable a new backend)
-- [ ] Apply the approved Phase 1–6 schema and RPCs directly to the existing database, with
-      explicit grants and owner/admin RLS for every new table
-- [ ] Regenerate `database/schema.sql` immediately after the schema change
+## Current batch — approved engagement database setup and scraper configuration
+- [ ] Obtain approved read/change access to the user's existing external database; do not enable a
+      replacement backend
+- [ ] Reconcile the approved Phase 1–6 schema/RPC requirements against the live schema, then apply
+      the database changes with explicit grants and owner/admin RLS
+- [ ] Regenerate `database/schema.sql` immediately after the schema changes
 - [ ] Exercise new RPCs and idempotency at database level, then remove test rows
-- [ ] Record the scraper API base URL in server-side configuration; uploaded docs provide endpoint
-      paths but only a placeholder deployment host, so the real host is pending from the user
-- [ ] Continue app code phase-by-phase only after database checks pass
-- [ ] Then app code phase by phase (Phase 1 onward), each with its own test
+- [ ] Add the documented TikTok scraper endpoints to the server-side adapter and put its base URL
+      in admin-editable configuration; the uploaded README gives endpoint paths but only a
+      placeholder deployment host, so the actual host remains pending
+- [ ] Keep scraper authentication in secure server-side secret storage, never in a committed or
+      client-readable `.env` value
+- [ ] Continue app code phase-by-phase only after database checks pass; test each phase before
+      moving to the next
 
-## Current batch (Nov 4, later) — engagement system, per `plan-01.md` (approved plan; work goes in this order)
+## Approved engagement phases, per `plan-01.md` (work goes in this order)
 - [ ] Phase 1 — Dashboard success rate (0 by default, grows with verified raid/p2p engagement,
       declines on penalties; admin-configurable tiers)
 - [ ] Phase 2 — Check-in bonuses: DB config + client claim + admin section in Points & Bonuses
@@ -62,8 +65,10 @@ user-uploaded env file; app connects through committed public values in `src/con
       separation, admin-configured amounts
 - [ ] Phase 6 — Profile: TikTok profile via scraper (avatar 3-day refresh), verification badge
       next to username, edit button only in Personal Information, remove TikTok identity card
-- [ ] Blocked input: user must share the TikTok scraper API endpoints (profile + post stats) —
-      everything else builds against a server-side scraper adapter with a stub mode until then
+- [x] API documentation supplied: `POST /tiktok/video/stats`, `POST /tiktok/user/profile`, and
+      `POST /tiktok/comments`; calls require `X-API-Key` and `X-Scraper-Type: tiktok`
+- [ ] Blocked input: actual deployed scraper base URL and API key; continue with a server-side
+      adapter and stub mode until the host/key are securely configured
 
 ## Open items (need the user)
 - [ ] Fix the stored project secret `TRENDUP_SUPABASE_SECRET_KEY` (a truncated value was saved;
