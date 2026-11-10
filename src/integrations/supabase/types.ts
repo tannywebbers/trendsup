@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.1"
+    PostgrestVersion: "14.17"
   }
   public: {
     Tables: {
@@ -22,6 +22,7 @@ export type Database = {
           id: string
           is_enabled: boolean | null
           placement: string | null
+          provider: string
           updated_at: string
         }
         Insert: {
@@ -31,6 +32,7 @@ export type Database = {
           id?: string
           is_enabled?: boolean | null
           placement?: string | null
+          provider?: string
           updated_at?: string
         }
         Update: {
@@ -40,6 +42,7 @@ export type Database = {
           id?: string
           is_enabled?: boolean | null
           placement?: string | null
+          provider?: string
           updated_at?: string
         }
         Relationships: []
@@ -242,6 +245,57 @@ export type Database = {
         }
         Relationships: []
       }
+      announcements: {
+        Row: {
+          audience: string
+          created_at: string
+          created_by: string | null
+          ends_at: string | null
+          id: string
+          message: string
+          recipient_count: number
+          sent_at: string | null
+          show_in_dashboard: boolean
+          starts_at: string | null
+          status: string
+          title: string
+          type: string
+          updated_at: string
+        }
+        Insert: {
+          audience?: string
+          created_at?: string
+          created_by?: string | null
+          ends_at?: string | null
+          id?: string
+          message: string
+          recipient_count?: number
+          sent_at?: string | null
+          show_in_dashboard?: boolean
+          starts_at?: string | null
+          status?: string
+          title: string
+          type?: string
+          updated_at?: string
+        }
+        Update: {
+          audience?: string
+          created_at?: string
+          created_by?: string | null
+          ends_at?: string | null
+          id?: string
+          message?: string
+          recipient_count?: number
+          sent_at?: string | null
+          show_in_dashboard?: boolean
+          starts_at?: string | null
+          status?: string
+          title?: string
+          type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       app_settings: {
         Row: {
           accent_color: string | null
@@ -252,6 +306,7 @@ export type Database = {
           created_at: string
           favicon_url: string | null
           id: string
+          live_chat_welcome: string | null
           logo_url: string | null
           meta_description: string | null
           meta_title: string | null
@@ -275,6 +330,7 @@ export type Database = {
           created_at?: string
           favicon_url?: string | null
           id?: string
+          live_chat_welcome?: string | null
           logo_url?: string | null
           meta_description?: string | null
           meta_title?: string | null
@@ -298,6 +354,7 @@ export type Database = {
           created_at?: string
           favicon_url?: string | null
           id?: string
+          live_chat_welcome?: string | null
           logo_url?: string | null
           meta_description?: string | null
           meta_title?: string | null
@@ -374,6 +431,234 @@ export type Database = {
           subject?: string | null
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      checkin_milestone_awards: {
+        Row: {
+          checkin_date: string
+          checkin_id: string | null
+          created_at: string
+          cycle_start_date: string
+          id: string
+          idempotency_key: string
+          milestone_id: string | null
+          reward_amount: number
+          streak_length: number
+          transaction_id: string | null
+          user_id: string
+        }
+        Insert: {
+          checkin_date: string
+          checkin_id?: string | null
+          created_at?: string
+          cycle_start_date: string
+          id?: string
+          idempotency_key: string
+          milestone_id?: string | null
+          reward_amount: number
+          streak_length: number
+          transaction_id?: string | null
+          user_id: string
+        }
+        Update: {
+          checkin_date?: string
+          checkin_id?: string | null
+          created_at?: string
+          cycle_start_date?: string
+          id?: string
+          idempotency_key?: string
+          milestone_id?: string | null
+          reward_amount?: number
+          streak_length?: number
+          transaction_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "checkin_milestone_awards_checkin_id_fkey"
+            columns: ["checkin_id"]
+            isOneToOne: false
+            referencedRelation: "daily_checkins"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "checkin_milestone_awards_milestone_id_fkey"
+            columns: ["milestone_id"]
+            isOneToOne: false
+            referencedRelation: "checkin_milestones"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      checkin_milestones: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          reward_amount: number
+          streak_length: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          reward_amount: number
+          streak_length: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          reward_amount?: number
+          streak_length?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      daily_checkins: {
+        Row: {
+          checkin_date: string
+          created_at: string
+          id: string
+          reward_amount: number
+          reward_credited: boolean
+          streak_length: number
+          transaction_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          checkin_date?: string
+          created_at?: string
+          id?: string
+          reward_amount?: number
+          reward_credited?: boolean
+          streak_length?: number
+          transaction_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          checkin_date?: string
+          created_at?: string
+          id?: string
+          reward_amount?: number
+          reward_credited?: boolean
+          streak_length?: number
+          transaction_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      email_campaigns: {
+        Row: {
+          audience: string
+          body_html: string
+          created_at: string
+          created_by: string | null
+          id: string
+          last_error: string | null
+          recipient_count: number
+          sent_at: string | null
+          status: string
+          subject: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          audience?: string
+          body_html: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          last_error?: string | null
+          recipient_count?: number
+          sent_at?: string | null
+          status?: string
+          subject: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          audience?: string
+          body_html?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          last_error?: string | null
+          recipient_count?: number
+          sent_at?: string | null
+          status?: string
+          subject?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      email_deliveries: {
+        Row: {
+          created_at: string
+          error: string | null
+          id: string
+          idempotency_key: string | null
+          opened_at: string | null
+          status: string
+          subject: string
+          template_key: string | null
+          to: string
+        }
+        Insert: {
+          created_at?: string
+          error?: string | null
+          id?: string
+          idempotency_key?: string | null
+          opened_at?: string | null
+          status?: string
+          subject?: string
+          template_key?: string | null
+          to: string
+        }
+        Update: {
+          created_at?: string
+          error?: string | null
+          id?: string
+          idempotency_key?: string | null
+          opened_at?: string | null
+          status?: string
+          subject?: string
+          template_key?: string | null
+          to?: string
+        }
+        Relationships: []
+      }
+      email_templates: {
+        Row: {
+          body_html: string
+          created_at: string
+          is_active: boolean
+          key: string
+          subject: string
+          updated_at: string
+        }
+        Insert: {
+          body_html?: string
+          created_at?: string
+          is_active?: boolean
+          key: string
+          subject?: string
+          updated_at?: string
+        }
+        Update: {
+          body_html?: string
+          created_at?: string
+          is_active?: boolean
+          key?: string
+          subject?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -549,6 +834,66 @@ export type Database = {
         }
         Relationships: []
       }
+      leaderboard_awards: {
+        Row: {
+          awarded_at: string
+          id: string
+          idempotency_key: string
+          period: string
+          period_start: string
+          rank: number
+          reward_points: number
+          user_id: string
+        }
+        Insert: {
+          awarded_at?: string
+          id?: string
+          idempotency_key: string
+          period: string
+          period_start: string
+          rank: number
+          reward_points?: number
+          user_id: string
+        }
+        Update: {
+          awarded_at?: string
+          id?: string
+          idempotency_key?: string
+          period?: string
+          period_start?: string
+          rank?: number
+          reward_points?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      leaderboard_rewards: {
+        Row: {
+          id: string
+          is_active: boolean
+          period: string
+          rank: number
+          reward_points: number
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          is_active?: boolean
+          period: string
+          rank: number
+          reward_points?: number
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          is_active?: boolean
+          period?: string
+          rank?: number
+          reward_points?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       moderator_activity_logs: {
         Row: {
           action: string
@@ -627,6 +972,27 @@ export type Database = {
         }
         Relationships: []
       }
+      notification_preferences: {
+        Row: {
+          email: Json
+          in_app: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          email?: Json
+          in_app?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          email?: Json
+          in_app?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       notifications: {
         Row: {
           created_at: string
@@ -680,6 +1046,53 @@ export type Database = {
           value?: Json
         }
         Relationships: []
+      }
+      post_boosts: {
+        Row: {
+          ad_id: string
+          created_at: string
+          creator_id: string
+          expires_at: string | null
+          id: string
+          multiplier: number
+          plan_days: number
+          price: number
+          starts_at: string
+          status: string
+        }
+        Insert: {
+          ad_id: string
+          created_at?: string
+          creator_id: string
+          expires_at?: string | null
+          id?: string
+          multiplier?: number
+          plan_days: number
+          price?: number
+          starts_at?: string
+          status?: string
+        }
+        Update: {
+          ad_id?: string
+          created_at?: string
+          creator_id?: string
+          expires_at?: string | null
+          id?: string
+          multiplier?: number
+          plan_days?: number
+          price?: number
+          starts_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "post_boosts_ad_id_fkey"
+            columns: ["ad_id"]
+            isOneToOne: false
+            referencedRelation: "ads"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
@@ -745,6 +1158,125 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      raid_participations: {
+        Row: {
+          completed_at: string | null
+          id: string
+          joined_at: string
+          points_awarded: number
+          session_id: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          id?: string
+          joined_at?: string
+          points_awarded?: number
+          session_id: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          id?: string
+          joined_at?: string
+          points_awarded?: number
+          session_id?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "raid_participations_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "raid_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      raid_posts: {
+        Row: {
+          created_at: string
+          id: string
+          post_date: string
+          post_url: string
+          status: string
+          updated_at: string
+          user_id: string
+          viewed_at: string | null
+          viewed_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          post_date?: string
+          post_url: string
+          status?: string
+          updated_at?: string
+          user_id: string
+          viewed_at?: string | null
+          viewed_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          post_date?: string
+          post_url?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+          viewed_at?: string | null
+          viewed_by?: string | null
+        }
+        Relationships: []
+      }
+      raid_sessions: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          is_active: boolean
+          post_window_end: string | null
+          post_window_start: string | null
+          raid_end: string | null
+          raid_link: string | null
+          raid_start: string | null
+          reminder_buffer_minutes: number
+          reminder_every_minutes: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          post_window_end?: string | null
+          post_window_start?: string | null
+          raid_end?: string | null
+          raid_link?: string | null
+          raid_start?: string | null
+          reminder_buffer_minutes?: number
+          reminder_every_minutes?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          post_window_end?: string | null
+          post_window_start?: string | null
+          raid_end?: string | null
+          raid_link?: string | null
+          raid_start?: string | null
+          reminder_buffer_minutes?: number
+          reminder_every_minutes?: number
+          updated_at?: string
+        }
+        Relationships: []
       }
       referral_commissions: {
         Row: {
@@ -837,6 +1369,30 @@ export type Database = {
           },
         ]
       }
+      sliding_banners: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          is_active: boolean
+          message: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          message: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          message?: string
+        }
+        Relationships: []
+      }
       smtp_config: {
         Row: {
           created_at: string
@@ -876,6 +1432,98 @@ export type Database = {
           smtp_password?: string | null
           updated_at?: string
           username?: string
+        }
+        Relationships: []
+      }
+      support_messages: {
+        Row: {
+          attachment_name: string | null
+          attachment_path: string | null
+          attachment_size: number | null
+          attachment_type: string | null
+          body: string
+          created_at: string
+          id: string
+          is_staff: boolean
+          message: string | null
+          ticket_id: string
+          user_id: string | null
+        }
+        Insert: {
+          attachment_name?: string | null
+          attachment_path?: string | null
+          attachment_size?: number | null
+          attachment_type?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          is_staff?: boolean
+          message?: string | null
+          ticket_id: string
+          user_id?: string | null
+        }
+        Update: {
+          attachment_name?: string | null
+          attachment_path?: string | null
+          attachment_size?: number | null
+          attachment_type?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          is_staff?: boolean
+          message?: string | null
+          ticket_id?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_messages_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "support_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      support_tickets: {
+        Row: {
+          assigned_to: string | null
+          created_at: string
+          id: string
+          read_at: string | null
+          staff_read_at: string | null
+          status: string
+          subject: string | null
+          ticket_id: string | null
+          updated_at: string
+          user_id: string
+          user_read_at: string | null
+        }
+        Insert: {
+          assigned_to?: string | null
+          created_at?: string
+          id?: string
+          read_at?: string | null
+          staff_read_at?: string | null
+          status?: string
+          subject?: string | null
+          ticket_id?: string | null
+          updated_at?: string
+          user_id: string
+          user_read_at?: string | null
+        }
+        Update: {
+          assigned_to?: string | null
+          created_at?: string
+          id?: string
+          read_at?: string | null
+          staff_read_at?: string | null
+          status?: string
+          subject?: string | null
+          ticket_id?: string | null
+          updated_at?: string
+          user_id?: string
+          user_read_at?: string | null
         }
         Relationships: []
       }
@@ -988,6 +1636,15 @@ export type Database = {
         }
         Returns: Json
       }
+      end_support_chat:
+        | { Args: { p_ticket_id: string }; Returns: Json }
+        | {
+            Args: { p_resolved?: boolean; p_ticket_id: string }
+            Returns: undefined
+          }
+      ensure_support_ticket: { Args: never; Returns: Json }
+      get_public_branding: { Args: never; Returns: Json }
+      get_support_ticket: { Args: { p_ticket_id: string }; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -995,9 +1652,51 @@ export type Database = {
         }
         Returns: boolean
       }
+      lc_staff: { Args: { uid?: string }; Returns: boolean }
+      list_support_tickets: {
+        Args: {
+          p_limit?: number
+          p_offset?: number
+          p_search?: string
+          p_status?: string
+        }
+        Returns: Json
+      }
+      mark_support_ticket_read: {
+        Args: { p_ticket_id: string }
+        Returns: undefined
+      }
+      my_chat_summary: { Args: never; Returns: Json }
+      open_support_chat: { Args: never; Returns: Json }
+      open_support_ticket: { Args: { p_ticket_id: string }; Returns: undefined }
+      record_email_open: { Args: { delivery_id: string }; Returns: undefined }
+      reply_support_ticket:
+        | {
+            Args: { p_attachment?: Json; p_body?: string; p_ticket_id: string }
+            Returns: undefined
+          }
+        | {
+            Args: {
+              p_is_staff: boolean
+              p_message: string
+              p_ticket_id: string
+            }
+            Returns: Json
+          }
+      set_support_ticket_status: {
+        Args: { p_status: string; p_ticket_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
-      app_role: "admin" | "moderator" | "user"
+      app_role:
+        | "admin"
+        | "moderator"
+        | "user"
+        | "owner"
+        | "administrator"
+        | "support"
+        | "finance"
       task_status: "pending" | "approved" | "rejected" | "needs_review"
       task_type:
         | "like"
@@ -1022,12 +1721,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1051,11 +1750,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1076,11 +1775,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1101,11 +1800,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1118,11 +1817,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1134,7 +1833,15 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "moderator", "user"],
+      app_role: [
+        "admin",
+        "moderator",
+        "user",
+        "owner",
+        "administrator",
+        "support",
+        "finance",
+      ],
       task_status: ["pending", "approved", "rejected", "needs_review"],
       task_type: [
         "like",
