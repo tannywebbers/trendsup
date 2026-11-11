@@ -36,7 +36,10 @@ user-uploaded env file; app connects through committed public values in `src/con
       (`src/test/email-provider.test.ts`), typecheck clean, browser flows checked
 
 ## Current batch — approved Plan 01 (in progress)
-- [ ] Confirm live database access and inspect actual schema constraints before writing SQL
+- [x] Confirm live database read access and inspect the live engagement tables, constraints, and RLS policies
+- [ ] Finalize one database-first migration for all six phases, using existing tables where possible
+- [ ] Apply the database changes and verify security and core RPC behavior
+- [ ] Refresh `database/schema.sql` from the connected database
 - [ ] Apply and verify Phase 1 database changes; refresh `database/schema.sql`
 - [ ] Implement and test Phase 1 UI/behavior
 - [ ] Apply and verify Phase 2 database changes; refresh `database/schema.sql`
