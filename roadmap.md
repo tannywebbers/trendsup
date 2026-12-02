@@ -37,24 +37,18 @@ user-uploaded env file; app connects through committed public values in `src/con
 
 ## Current batch — approved Plan 01 (in progress)
 - [x] Confirm live database read access and inspect the live engagement tables, constraints, and RLS policies
-- [ ] Finalize one database-first migration for all six phases, using existing tables where possible
-- [ ] Apply the database changes and verify security and core RPC behavior
-- [ ] Refresh `database/schema.sql` from the connected database
-- [ ] Apply and verify Phase 1 database changes; refresh `database/schema.sql`
-- [ ] Implement and test Phase 1 UI/behavior
-- [ ] Apply and verify Phase 2 database changes; refresh `database/schema.sql`
-- [ ] Implement and test Phase 2 UI/behavior
-- [ ] Apply and verify Phase 3 database changes; refresh `database/schema.sql`
-- [ ] Implement and test Phase 3 UI/behavior
-- [ ] Apply and verify Phase 4 database changes; refresh `database/schema.sql`
-- [ ] Implement and test Phase 4 UI/behavior
-- [ ] Apply and verify Phase 5 database changes; refresh `database/schema.sql`
-- [ ] Implement and test Phase 5 UI/behavior
-- [ ] Apply and verify Phase 6 database changes; refresh `database/schema.sql`
-- [ ] Implement and test Phase 6 UI/behavior
+- [ ] Consolidate the approved phases' schema needs into one database-first migration, reusing existing tables where safe
+- [ ] Apply the migration and verify RLS, RPCs, idempotency, and existing-data compatibility
+- [ ] Regenerate `database/schema.sql` from the connected database
+- [ ] Implement and test Phase 1 — persisted success rate and dashboard/admin display
+- [ ] Implement and test Phase 2 — check-in claim, rewards, and admin configuration
+- [ ] Implement and test Phase 3 — raid post window, edit, penalties/rewards, and admin controls
+- [ ] Implement and test Phase 4 — swipe feed, skip persistence, engagement verification, and social link
+- [ ] Implement and test Phase 5 — responsive leaderboard and idempotent rewards/currency separation
+- [ ] Implement and test Phase 6 — scraper-backed TikTok profile cache, verification badge, and profile editing placement
 - [ ] Add server-only scraper adapter for the documented endpoints; localhost is the temporary
       base URL, with stub mode when the service is unavailable and credentials kept server-side
-- [ ] Run typecheck, relevant tests, browser checks, and confirm schema snapshot is current
+- [ ] Run typecheck, relevant tests, signed-in browser checks, and confirm schema snapshot is current
 
 ## Approved engagement phases, per `plan-01.md` (work goes in this order)
 - [ ] Phase 1 — Dashboard success rate (0 by default, grows with verified raid/p2p engagement,
