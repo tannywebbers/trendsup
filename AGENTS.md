@@ -35,10 +35,10 @@ A change is not done because it compiles — it is done when its test passes.
 
 ## 3. Database first
 Create or change the database (tables, functions, triggers, policies) BEFORE
-writing the app code that uses it. Apply changes directly to the connected
-database (psql from the sandbox). Do not leave `.sql` files in the repository,
-and do not create local `supabase/` or `migrations/` folders — the connected
-project is the source of truth.
+writing the app code that uses it. Apply schema changes with the connected
+Supabase database migration tool; do not apply them with direct psql or leave
+local migration SQL files in the repository. The connected database is the
+source of truth.
 
 ## 4. Keep the schema snapshot current
 After EVERY database migration, regenerate `database/schema.sql` (tables,

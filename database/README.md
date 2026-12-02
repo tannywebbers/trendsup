@@ -5,8 +5,9 @@ dumped directly from it: tables, functions, triggers, RLS policies, and grants.
 
 ## Rule
 
-**After every database change, regenerate this snapshot.** From a shell with
-`psql`/`pg_dump` credentials:
+**After every database migration, regenerate this snapshot.** Apply schema changes
+through the connected Supabase database migration tool, then dump the live schema
+from a shell that has the database connection credentials:
 
 ```bash
 export PGHOST="db.<project-ref>.supabase.co" PGPORT=5432 PGUSER=postgres \
@@ -20,7 +21,7 @@ Or ask the AI assistant to update it — this is part of every migration task.
 
 1. Database first: create/alter tables, functions, triggers, and policies
    before writing the app code that uses them.
-2. Apply changes directly to the connected database (no `.sql` files may be
-   left in the repository), then refresh this snapshot.
+2. Apply changes through the connected Supabase migration tool (no local
+   migration SQL files may be left in the repository), then refresh this snapshot.
 3. Verify every change by exercising it at the database level before testing
    the UI.
