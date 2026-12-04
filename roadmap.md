@@ -36,6 +36,9 @@ user-uploaded env file; app connects through committed public values in `src/con
       (`src/test/email-provider.test.ts`), typecheck clean, browser flows checked
 
 ## Current batch — approved Plan 01 (in progress)
+- [ ] Complete the approved Plan 01 database and app work, with tests for each phase
+- [ ] Publish to the connected Git repository after work is verified; publishing from this
+      workspace is controlled through Lovable Project Settings → Git, not shell git commands
 - [x] Confirm live database read access and inspect the live engagement tables, constraints, and RLS policies
 - [ ] Consolidate the approved phases' schema needs into one database-first migration, reusing existing tables where safe
 - [ ] Apply the migration and verify RLS, RPCs, idempotency, and existing-data compatibility
