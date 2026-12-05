@@ -14,7 +14,6 @@ interface Milestone {
 }
 
 interface CheckinStatus {
-  success: boolean;
   checked_today: boolean;
   reward: number;
   current_streak: number;
@@ -25,11 +24,53 @@ interface CheckinStatus {
 }
 
 const STREAK_SYMBOL = "🔥";
+const DEFAULT_DAILY_REWARD = 10;
 
 function dayKey(daysAgo: number): string {
   const d = new Date();
   d.setUTCDate(d.getUTCDate() - daysAgo);
   return d.toISOString().slice(0, 10);
+}
+
+function computeStreak(dates: string[]): { current: number; longest: number } {
+  if (dates.length === 0) return { current: 0, longest: 0 };
+  const sorted = [...dates].sort().reverse();
+  let current = 0;
+  let longest = 0;
+  let temp = 0;
+  let prev: string | null = null;
+  const today = new Date().toISOString().slice(0, 10);
+
+  for (const d of sorted) {
+    if (prev === null) {
+      const dObj = new Date(d + "T00:00:00Z");
+      const todayObj = new Date(today + "T00:00:00Z");
+      const diffDays = Math.round((todayObj.getTime() - dObj.getTime()) / 86400000);
+      if (diffDays === 0 || diffDays === 1) {
+        current = 1;
+        temp = 1;
+      } else {
+        current = 0;
+        temp = 0;
+      }
+    } else {
+      const prevObj = new Date(prev + "T00:00:00Z");
+      const dObj = new Date(d + "T00:00:00Z");
+      const diffDays = Math.round((prevObj.getTime() - dObj.getTime()) / 86400000);
+      if (diffDays === 1) {
+        temp += 1;
+        if (current === 0) current = temp;
+      } else if (diffDays === 0) {
+        // same day, skip
+      } else {
+        temp = 0;
+        if (current === 0) current = 0;
+      }
+    }
+    longest = Math.max(longest, temp);
+    prev = d;
+  }
+  return { current: current || 0, longest };
 }
 
 export default function CheckIn() {
@@ -41,15 +82,52 @@ export default function CheckIn() {
 
   const fetchStatus = async () => {
     if (!user) return;
-    const { data, error } = await (supabase.rpc as any)("get_my_checkin_status", {
-      _user_id: user.id,
-    });
-    if (error) {
+    try {
+      setIsLoading(true);
+
+      const today = new Date().toISOString().slice(0, 10);
+
+      const [checkinsRes, milestonesRes, transactionsRes] = await Promise.all([
+        supabase
+          .from("daily_checkins")
+          .select("checkin_date, streak_length, reward_amount")
+          .eq("user_id", user.id)
+          .order("checkin_date", { ascending: false }),
+        supabase
+          .from("checkin_milestones")
+          .select("streak_length, reward_amount, is_active")
+          .eq("is_active", true)
+          .order("streak_length", { ascending: true }),
+        supabase
+          .from("transactions")
+          .select("amount")
+          .eq("user_id", user.id)
+          .eq("type", "checkin"),
+      ]);
+
+      const checkins = checkinsRes.data || [];
+      const milestones = (milestonesRes.data || []) as Milestone[];
+      const checkedDates = checkins.map((c: any) => c.checkin_date);
+      const checkedToday = checkedDates.includes(today);
+
+      const { current: currentStreak, longest: longestStreak } = computeStreak(checkedDates);
+
+      const totalReward = (transactionsRes.data || []).reduce((sum: number, t: any) => sum + (t.amount || 0), 0);
+
+      setStatus({
+        checked_today: checkedToday,
+        reward: DEFAULT_DAILY_REWARD,
+        current_streak: currentStreak,
+        longest_streak: longestStreak,
+        checkin_count: checkins.length,
+        milestones,
+        recent_dates: checkedDates,
+      });
+    } catch (error) {
       console.error("checkin status error:", error);
-    } else if (data) {
-      setStatus(data as CheckinStatus);
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
   useEffect(() => {
@@ -61,19 +139,114 @@ export default function CheckIn() {
     if (!user) return;
     setClaiming(true);
     try {
-      const { data, error } = await (supabase.rpc as any)("claim_daily_checkin", {
-        _user_id: user.id,
-      });
-      if (error || !data?.success) {
-        console.error("claim error:", error || data);
+      const today = new Date().toISOString().slice(0, 10);
+
+      // Check if already checked in today
+      const { data: existing } = await supabase
+        .from("daily_checkins")
+        .select("id")
+        .eq("user_id", user.id)
+        .eq("checkin_date", today)
+        .maybeSingle();
+
+      if (existing) {
+        await fetchStatus();
         return;
       }
-      const res = data as { reward: number; milestone_reward: number | null; already_checked: boolean };
-      await refreshProfile();
-      if (!res.already_checked) {
-        setLastReward({ reward: res.reward, milestone: res.milestone_reward ?? null });
+
+      // Compute new streak
+      const { data: checkins } = await supabase
+        .from("daily_checkins")
+        .select("checkin_date")
+        .eq("user_id", user.id)
+        .order("checkin_date", { ascending: false });
+
+      const dates = (checkins || []).map((c: any) => c.checkin_date);
+      dates.push(today);
+      const { current: newStreak } = computeStreak(dates);
+
+      // Insert checkin record
+      const { data: checkinRes, error: checkinErr } = await supabase
+        .from("daily_checkins")
+        .insert({
+          user_id: user.id,
+          checkin_date: today,
+          streak_length: newStreak,
+          reward_amount: DEFAULT_DAILY_REWARD,
+          reward_credited: false,
+        })
+        .select()
+        .single();
+
+      if (checkinErr) throw checkinErr;
+
+      // Credit points via transaction
+      const { error: txErr } = await supabase
+        .from("transactions")
+        .insert({
+          user_id: user.id,
+          amount: DEFAULT_DAILY_REWARD,
+          type: "checkin",
+          description: `Daily check-in reward (${newStreak}-day streak)`,
+          created_at: new Date().toISOString(),
+        });
+
+      if (txErr) throw txErr;
+
+      // Mark reward as credited
+      await supabase
+        .from("daily_checkins")
+        .update({ reward_credited: true })
+        .eq("id", checkinRes.id);
+
+      // Update profile tik_points
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("tik_points")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+      if (profile) {
+        await supabase
+          .from("profiles")
+          .update({ tik_points: (profile.tik_points || 0) + DEFAULT_DAILY_REWARD })
+          .eq("user_id", user.id);
       }
+
+      // Check for milestone
+      const { data: milestones } = await supabase
+        .from("checkin_milestones")
+        .select("streak_length, reward_amount")
+        .eq("is_active", true)
+        .lte("streak_length", newStreak)
+        .order("streak_length", { ascending: true });
+
+      const milestoneReward = milestones?.[milestones.length - 1]?.reward_amount || null;
+
+      if (milestoneReward) {
+        const { error: mErr } = await supabase
+          .from("transactions")
+          .insert({
+            user_id: user.id,
+            amount: milestoneReward,
+            type: "checkin_milestone",
+            description: `Check-in milestone: ${newStreak}-day streak`,
+            created_at: new Date().toISOString(),
+          });
+
+        if (!mErr && profile) {
+          await supabase
+            .from("profiles")
+            .update({ tik_points: (profile.tik_points || 0) + milestoneReward })
+            .eq("user_id", user.id);
+        }
+      }
+
+      await refreshProfile();
+      setLastReward({ reward: DEFAULT_DAILY_REWARD, milestone: milestoneReward });
       await fetchStatus();
+    } catch (error) {
+      console.error("claim error:", error);
     } finally {
       setClaiming(false);
     }
@@ -88,7 +261,7 @@ export default function CheckIn() {
   }
 
   const checkedToday = !!status?.checked_today;
-  const dailyReward = status?.reward || 10;
+  const dailyReward = status?.reward || DEFAULT_DAILY_REWARD;
   const activeMilestones = (status?.milestones || []).filter((m) => m.is_active).sort((a, b) => a.streak_length - b.streak_length);
   const nextStreak = checkedToday ? (status?.current_streak || 0) : (status?.current_streak || 0) + 1;
   const nextMilestone = activeMilestones.find((m) => m.streak_length >= nextStreak) ?? null;
@@ -209,26 +382,29 @@ export default function CheckIn() {
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {statCards.map((s, i) => (
-          <motion.div
-            key={s.label}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.1 }}
-          >
-            <Card variant="interactive">
-              <CardContent className="p-5 flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <s.icon className="w-5 h-5 text-primary" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xl font-bold truncate">{s.value}</div>
-                  <div className="text-sm text-muted-foreground truncate">{s.label}</div>
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
-        ))}
+        {statCards.map((s, i) => {
+          const Icon = s.icon;
+          return (
+            <motion.div
+              key={s.label}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.1 }}
+            >
+              <Card variant="interactive">
+                <CardContent className="p-5 flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5 text-primary" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xl font-bold truncate">{s.value}</div>
+                    <div className="text-sm text-muted-foreground truncate">{s.label}</div>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          )
+        })}
       </div>
 
       {/* Milestones */}
