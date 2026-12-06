@@ -14,7 +14,8 @@ import {
   MessageSquare,
   Mail,
   Upload,
-  Building2
+  Building2,
+  ArrowLeft
 } from "lucide-react";
 import { 
   FaFacebook, 
@@ -31,6 +32,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useNavigate } from "@/lib/rr-compat";
 
 interface SocialLinks {
   facebook: string;
@@ -108,6 +110,7 @@ export default function AdminAppSettings({ initialTab = "branding" }: { initialT
   const logoFileInputRef = useRef<HTMLInputElement>(null);
   const faviconFileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchSettings();
@@ -314,6 +317,9 @@ export default function AdminAppSettings({ initialTab = "branding" }: { initialT
 
   return (
     <div className="space-y-6 max-w-4xl">
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/settings")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Settings
+      </Button>
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-semibold">App Settings</h1>

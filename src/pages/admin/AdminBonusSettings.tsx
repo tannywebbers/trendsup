@@ -6,7 +6,8 @@ import {
   Loader2,
   Percent,
   Coins,
-  Info
+  Info,
+  ArrowLeft
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,6 +16,7 @@ import { Switch } from "@/components/ui/switch";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useNavigate } from "@/lib/rr-compat";
 
 interface BonusSettings {
   welcome_bonus: number;
@@ -38,6 +40,7 @@ export default function AdminBonusSettings() {
     totalCommissionPaid: 0,
   });
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchSettings();
@@ -128,6 +131,9 @@ export default function AdminBonusSettings() {
 
   return (
     <div className="space-y-6 max-w-3xl">
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/settings")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Settings
+      </Button>
       <div>
         <h1 className="text-2xl font-semibold">Bonus & Referral Settings</h1>
         <p className="text-sm text-muted-foreground mt-1">
