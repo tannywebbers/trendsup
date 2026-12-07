@@ -131,8 +131,8 @@ export default function AdminBonusSettings() {
 
   return (
     <div className="space-y-6 max-w-3xl">
-      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/settings")} className="mb-2">
-        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Settings
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/settings/paystack-pricing")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Paystack & Pricing
       </Button>
       <div>
         <h1 className="text-2xl font-semibold">Bonus & Referral Settings</h1>

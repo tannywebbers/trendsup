@@ -317,8 +317,8 @@ export default function AdminAppSettings({ initialTab = "branding" }: { initialT
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/settings")} className="mb-2">
-        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Settings
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/settings/app-branding")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to App Settings & Branding
       </Button>
       <div className="flex items-center justify-between">
         <div>
