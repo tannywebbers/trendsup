@@ -10,7 +10,8 @@ import {
   Shield,
   Send,
   AlertCircle,
-  Info
+  Info,
+  ArrowLeft
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useNavigate } from "@/lib/rr-compat";
 
 interface SMTPConfig {
   id: string;
@@ -48,6 +50,7 @@ export default function AdminEmailConfig() {
   const [isTesting, setIsTesting] = useState(false);
   const [testEmail, setTestEmail] = useState("");
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchConfig();
@@ -240,6 +243,9 @@ export default function AdminEmailConfig() {
 
   return (
     <div className="space-y-6">
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/settings/email")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Email & SMTP
+      </Button>
       <div>
         <h1 className="text-2xl font-semibold">Email Configuration</h1>
         <p className="text-sm text-muted-foreground mt-1">

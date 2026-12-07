@@ -5,7 +5,8 @@ import {
   Loader2,
   CheckCircle2,
   Sparkles,
-  Info
+  Info,
+  ArrowLeft
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -13,12 +14,14 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useNavigate } from "@/lib/rr-compat";
 
 export default function AdminAIConfig() {
   const [isLoading, setIsLoading] = useState(true);
   const [isTesting, setIsTesting] = useState(false);
   const [testResult, setTestResult] = useState<"success" | "error" | null>(null);
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   useEffect(() => {
     setIsLoading(false);
@@ -62,6 +65,9 @@ export default function AdminAIConfig() {
 
   return (
     <div className="space-y-6 max-w-3xl">
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/settings/ai")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to AI Settings
+      </Button>
       <div>
         <h1 className="text-2xl font-semibold text-neutral-100">AI Configuration</h1>
         <p className="text-sm text-neutral-500 mt-1">

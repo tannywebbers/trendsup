@@ -9,6 +9,7 @@ import {
   AlertTriangle,
   Smartphone,
   ShieldOff,
+  ArrowLeft,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -43,6 +44,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { QRCodeSVG } from "qrcode.react";
+import { useNavigate } from "@/lib/rr-compat";
 
 export default function Admin2FASettings() {
   const [isEnabled, setIsEnabled] = useState(false);
@@ -58,6 +60,7 @@ export default function Admin2FASettings() {
   } | null>(null);
   const [verifyCode, setVerifyCode] = useState("");
   const [disableCode, setDisableCode] = useState("");
+  const navigate = useNavigate();
   const [isVerifying, setIsVerifying] = useState(false);
   const [isDisabling, setIsDisabling] = useState(false);
   const [copiedSecret, setCopiedSecret] = useState(false);
@@ -189,6 +192,9 @@ export default function Admin2FASettings() {
 
   return (
     <div className="space-y-6">
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/settings")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Settings
+      </Button>
       <div>
         <h1 className="text-2xl font-semibold text-foreground">Two-Factor Authentication</h1>
         <p className="text-sm text-muted-foreground">

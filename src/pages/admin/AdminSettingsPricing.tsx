@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Coins, Rocket, Plus, Save, Loader2, BadgeDollarSign } from "lucide-react";
+import { Coins, Rocket, Plus, Save, Loader2, BadgeDollarSign, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -7,6 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useNavigate } from "@/lib/rr-compat";
 
 interface PricingSettings {
   points_amount: number;
@@ -34,6 +35,7 @@ export default function AdminSettingsPricing() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchData();
@@ -123,6 +125,9 @@ export default function AdminSettingsPricing() {
 
   return (
     <div className="space-y-6 max-w-3xl">
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/settings/paystack-pricing")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Paystack & Pricing
+      </Button>
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-semibold">Pricing Settings</h1>

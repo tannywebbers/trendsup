@@ -1,15 +1,18 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useRouterState } from "@tanstack/react-router";
 import AdminSettingsAI from "@/pages/admin/AdminSettingsAI";
 
 export const Route = createFileRoute("/baki/stage/admin/settings/ai")({
-  component: AdminSettingsAIWithOutlet,
+  component: AdminSettingsAIConditional,
 });
 
-function AdminSettingsAIWithOutlet() {
+function AdminSettingsAIConditional() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isIndex = pathname === "/baki/stage/admin/settings/ai";
+
   return (
     <>
-      <AdminSettingsAI />
-      <Outlet />
+      {isIndex && <AdminSettingsAI />}
+      {!isIndex && <Outlet />}
     </>
   );
 }

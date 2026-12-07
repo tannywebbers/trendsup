@@ -7,7 +7,8 @@ import {
   Check,
   X,
   Plus,
-  Trash2
+  Trash2,
+  ArrowLeft
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,6 +34,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useNavigate } from "@/lib/rr-compat";
 
 interface AIPrompt {
   id: string;
@@ -78,6 +80,7 @@ export default function AdminPrompts() {
   });
   const [isSaving, setIsSaving] = useState(false);
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchPrompts();
@@ -219,6 +222,9 @@ export default function AdminPrompts() {
 
   return (
     <div className="space-y-6">
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/settings/ai")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to AI Settings
+      </Button>
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-neutral-100">AI Verification Prompts</h1>

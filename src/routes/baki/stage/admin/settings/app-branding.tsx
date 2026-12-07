@@ -1,15 +1,18 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useRouterState } from "@tanstack/react-router";
 import AdminSettingsAppBranding from "@/pages/admin/AdminSettingsAppBranding";
 
 export const Route = createFileRoute("/baki/stage/admin/settings/app-branding")({
-  component: AdminSettingsAppBrandingWithOutlet,
+  component: AdminSettingsAppBrandingConditional,
 });
 
-function AdminSettingsAppBrandingWithOutlet() {
+function AdminSettingsAppBrandingConditional() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isIndex = pathname === "/baki/stage/admin/settings/app-branding";
+
   return (
     <>
-      <AdminSettingsAppBranding />
-      <Outlet />
+      {isIndex && <AdminSettingsAppBranding />}
+      {!isIndex && <Outlet />}
     </>
   );
 }

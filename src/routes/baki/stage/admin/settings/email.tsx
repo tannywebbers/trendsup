@@ -1,15 +1,18 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useRouterState } from "@tanstack/react-router";
 import AdminEmailMenu from "@/pages/admin/AdminEmailMenu";
 
 export const Route = createFileRoute("/baki/stage/admin/settings/email")({
-  component: AdminEmailMenuWithOutlet,
+  component: AdminEmailMenuConditional,
 });
 
-function AdminEmailMenuWithOutlet() {
+function AdminEmailMenuConditional() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isIndex = pathname === "/baki/stage/admin/settings/email";
+
   return (
     <>
-      <AdminEmailMenu />
-      <Outlet />
+      {isIndex && <AdminEmailMenu />}
+      {!isIndex && <Outlet />}
     </>
   );
 }
