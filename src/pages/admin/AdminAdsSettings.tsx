@@ -1,5 +1,7 @@
-import { Megaphone, Check } from "lucide-react";
-import { SettingsHeader, SettingsList } from "./components/SettingsList";
+import { Megaphone, Check, ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { SettingsList } from "./components/SettingsList";
+import { useNavigate } from "@/lib/rr-compat";
 
 const PROVIDERS = [
   {
@@ -21,13 +23,16 @@ const PROVIDERS = [
 ];
 
 export default function AdminAdsSettings() {
+  const navigate = useNavigate();
   return (
     <div className="space-y-6">
-      <SettingsHeader
-        title="Ads & Monetization"
-        description="Choose an ad provider to configure placements"
-        backHref="/baki/stage/admin/settings"
-      />
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/settings")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Settings
+      </Button>
+      <div>
+        <h1 className="text-2xl font-semibold">Ads & Monetization</h1>
+        <p className="text-sm text-muted-foreground mt-1">Choose an ad provider to configure placements</p>
+      </div>
       <div className="p-4 rounded-lg bg-muted/50 border border-border flex items-start gap-2">
         <Check className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
         <p className="text-sm text-muted-foreground">

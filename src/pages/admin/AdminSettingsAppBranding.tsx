@@ -1,5 +1,7 @@
-import { Palette, Globe, Smartphone, Share2, Timer } from "lucide-react";
-import { SettingsHeader, SettingsList } from "./components/SettingsList";
+import { Palette, Globe, Smartphone, Share2, Timer, ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { SettingsList } from "./components/SettingsList";
+import { useNavigate } from "@/lib/rr-compat";
 
 const ITEMS = [
   { label: "Branding", description: "App name, logo, favicon, colors and PWA icon", href: "/baki/stage/admin/settings/app-branding/branding", icon: Palette },
@@ -10,13 +12,16 @@ const ITEMS = [
 ];
 
 export default function AdminSettingsAppBranding() {
+  const navigate = useNavigate();
   return (
     <div className="space-y-6">
-      <SettingsHeader
-        title="App Settings & Branding"
-        description="Pick a section to edit"
-        backHref="/baki/stage/admin/settings"
-      />
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/settings")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Settings
+      </Button>
+      <div>
+        <h1 className="text-2xl font-semibold">App Settings & Branding</h1>
+        <p className="text-sm text-muted-foreground mt-1">Pick a section to edit</p>
+      </div>
       <SettingsList items={ITEMS} />
     </div>
   );

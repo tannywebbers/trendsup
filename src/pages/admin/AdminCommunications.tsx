@@ -1,5 +1,7 @@
-import { Radio, Megaphone, Mail } from "lucide-react";
-import { SettingsHeader, SettingsList } from "./components/SettingsList";
+import { Radio, Megaphone, Mail, ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { SettingsList } from "./components/SettingsList";
+import { useNavigate } from "@/lib/rr-compat";
 
 const ITEMS = [
   { label: "Broadcast", description: "Send a single message to every user on the platform", href: "/baki/stage/admin/communications/broadcast", icon: Radio },
@@ -8,13 +10,16 @@ const ITEMS = [
 ];
 
 export default function AdminCommunications() {
+  const navigate = useNavigate();
   return (
     <div className="space-y-6">
-      <SettingsHeader
-        title="Communications"
-        description="Broadcast messages, announcements and email campaigns"
-        backHref="/baki/stage/admin"
-      />
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Admin
+      </Button>
+      <div>
+        <h1 className="text-2xl font-semibold">Communications</h1>
+        <p className="text-sm text-muted-foreground mt-1">Broadcast messages, announcements and email campaigns</p>
+      </div>
       <SettingsList items={ITEMS} />
     </div>
   );
