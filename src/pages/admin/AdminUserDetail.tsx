@@ -342,12 +342,10 @@ export default function AdminUserDetail() {
 
   return (
     <div className="space-y-6">
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/users")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Users
+      </Button>
       <div className="flex items-center gap-3">
-        <Button variant="ghost" size="icon" asChild onClick={() => navigate("/baki/stage/admin/users")}>
-          <span className="inline-flex">
-            <ArrowLeft className="w-5 h-5" />
-          </span>
-        </Button>
         <h1 className="text-2xl font-semibold text-foreground">User Profile</h1>
         {profile.is_banned ? (
           <Badge variant="destructive" className="gap-1"><XCircle className="w-3 h-3" /> Banned</Badge>

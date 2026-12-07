@@ -1,6 +1,6 @@
-import { Link } from "@/lib/rr-compat";
 import { ArrowLeft, Palette, Globe, Smartphone, Share2, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "@/lib/rr-compat";
 
 const SECTIONS = [
   {
@@ -36,12 +36,13 @@ const SECTIONS = [
 export default function AdminSettingsBranding() {
   return (
     <div className="space-y-6 max-w-2xl">
+      <Button variant="outline" size="sm" asChild className="mb-2">
+        <Link to="/baki/stage/admin/settings">
+          <ArrowLeft className="w-4 h-4 mr-2" /> Back to Settings
+        </Link>
+      </Button>
+
       <div className="flex items-center gap-3">
-        <Button variant="ghost" size="icon" asChild>
-          <Link to="/baki/stage/admin/settings">
-            <ArrowLeft className="w-5 h-5" />
-          </Link>
-        </Button>
         <div>
           <h1 className="text-2xl font-semibold">App Settings & Branding</h1>
           <p className="text-sm text-muted-foreground mt-1">Choose a section to edit</p>
@@ -52,7 +53,7 @@ export default function AdminSettingsBranding() {
         {SECTIONS.map((section) => (
           <Link
             key={section.key}
-            to={`/baki/stage/admin/settings/branding/${section.key}`}
+            to={`/baki/stage/admin/settings/app-branding/${section.key}`}
             className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/40 transition-colors"
           >
             <div className={`w-11 h-11 rounded-lg bg-muted flex items-center justify-center ${section.color}`}>
