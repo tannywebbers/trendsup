@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Radio, Send, Loader2, CheckCircle2 } from "lucide-react";
+import { Radio, Send, Loader2, CheckCircle2, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,7 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
-import { SettingsHeader } from "./components/SettingsList";
+import { useNavigate } from "@/lib/rr-compat";
 
 type NotificationType = "announcement" | "warning" | "info" | "promotion" | "admin_credit" | "admin_debit";
 
@@ -30,6 +30,7 @@ const AUDIENCE_LABELS: Record<Audience, string> = {
 
 export default function AdminBroadcast() {
   const { toast } = useToast();
+  const navigate = useNavigate();
   const { userRole } = useAuth();
 
   const [title, setTitle] = useState("");
@@ -91,11 +92,9 @@ export default function AdminBroadcast() {
 
   return (
     <div className="space-y-6 max-w-3xl">
-      <SettingsHeader
-        title="Broadcast"
-        description="Send one message to everyone on the platform"
-        backHref="/baki/stage/admin/communications"
-      />
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/communications")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Communications
+      </Button>
 
       {lastResult && (
         <div className="flex items-center gap-3 p-4 rounded-xl bg-green-500/10 border border-green-500/30">

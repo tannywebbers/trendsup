@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Timer, Save, Loader2, Eye } from "lucide-react";
+import { Timer, Save, Loader2, Eye, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { SettingsHeader } from "./components/SettingsList";
+import { useNavigate } from "@/lib/rr-compat";
 
 interface MaintenanceSettings {
   enabled: boolean;
@@ -33,6 +33,7 @@ export default function AdminMaintenanceSettings() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchData();
@@ -119,11 +120,9 @@ export default function AdminMaintenanceSettings() {
 
   return (
     <div className="space-y-6 max-w-3xl">
-      <SettingsHeader
-        title="Maintenance Mode"
-        description="Put the site offline with a scheduled reopen and custom message"
-        backHref="/baki/stage/admin/settings/app-branding"
-      />
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/settings/app-branding")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to App Settings & Branding
+      </Button>
 
       <Card>
         <CardHeader>

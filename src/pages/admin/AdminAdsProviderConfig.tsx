@@ -13,6 +13,7 @@ import {
   ExternalLink,
   Megaphone,
   Link2,
+  ArrowLeft
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -30,7 +31,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { SettingsHeader } from "./components/SettingsList";
+import { useNavigate } from "@/lib/rr-compat";
 
 interface AdSetting {
   id: string;
@@ -105,6 +106,7 @@ export default function AdminAdsProviderConfig() {
   const [isSaving, setIsSaving] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchAdSettings();
@@ -172,11 +174,9 @@ export default function AdminAdsProviderConfig() {
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <SettingsHeader
-        title={info.name}
-        description="Configure your placements, codes and where they show"
-        backHref="/baki/stage/admin/settings/ads"
-      />
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/settings/ads")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Ads & Monetization
+      </Button>
 
       {/* Instructions */}
       <div className="p-4 rounded-lg bg-yellow-500/10 border border-yellow-500/20">

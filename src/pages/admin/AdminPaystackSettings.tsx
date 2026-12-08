@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Banknote, Save, Loader2, Eye, EyeOff, Info } from "lucide-react";
+import { Banknote, Save, Loader2, Eye, EyeOff, Info, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { SettingsHeader } from "./components/SettingsList";
+import { useNavigate } from "@/lib/rr-compat";
 
 interface PaystackSettings {
   public_key: string;
@@ -28,6 +28,7 @@ export default function AdminPaystackSettings() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchSettings();
@@ -92,12 +93,9 @@ export default function AdminPaystackSettings() {
 
   return (
     <div className="space-y-6 max-w-2xl">
-      <SettingsHeader
-        title="Paystack Payments"
-        description="Configure the Paystack payment gateway for points purchases"
-        backHref="/baki/stage/admin/settings/paystack-pricing"
-      />
-
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/settings/paystack-pricing")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Paystack & Pricing
+      </Button>
       <Card>
         <CardHeader>
           <div className="flex items-center gap-3">

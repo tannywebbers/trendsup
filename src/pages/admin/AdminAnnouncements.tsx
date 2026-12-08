@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Megaphone, Plus, Send, Trash2, Loader2, Eye, Clock, CheckCircle2 } from "lucide-react";
+import { Megaphone, Plus, Send, Trash2, Loader2, Eye, Clock, CheckCircle2, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -40,7 +40,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
-import { SettingsHeader } from "./components/SettingsList";
+import { useNavigate } from "@/lib/rr-compat";
 
 interface Announcement {
   id: string;
@@ -66,6 +66,7 @@ const ANNOUNCEMENT_CARD = {
 
 export default function AdminAnnouncements() {
   const { toast } = useToast();
+  const navigate = useNavigate();
   const { user } = useAuth();
 
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
@@ -211,11 +212,9 @@ export default function AdminAnnouncements() {
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <SettingsHeader
-        title="Announcements"
-        description="Create, schedule and send platform announcements to your users"
-        backHref="/baki/stage/admin/communications"
-      />
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/communications")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Communications
+      </Button>
 
       <div className="flex justify-end">
         <Button onClick={() => { resetForm(); setShowCompose(true); }} className="gap-2">

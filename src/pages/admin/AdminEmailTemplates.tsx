@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Save, Loader2, RotateCcw, Mail, Eye, EyeOff } from "lucide-react";
+import { Save, Loader2, RotateCcw, Mail, Eye, EyeOff, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { SettingsHeader } from "./components/SettingsList";
+import { useNavigate } from "@/lib/rr-compat";
 
 interface EmailTemplate {
   id?: string;
@@ -152,6 +152,7 @@ export default function AdminEmailTemplates() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchTemplates();
@@ -251,11 +252,9 @@ export default function AdminEmailTemplates() {
 
   return (
     <div className="space-y-6">
-      <SettingsHeader
-        title="Email Templates"
-        description="Edit the subject and body of every email TrendUp sends"
-        backHref="/baki/stage/admin/settings/email"
-      />
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/settings/email")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Email & SMTP
+      </Button>
 
       <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
         {/* Template list */}

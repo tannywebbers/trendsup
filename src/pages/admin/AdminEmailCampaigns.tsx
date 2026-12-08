@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Mail, Plus, Send, Trash2, Loader2, Clock, CheckCircle2, XCircle } from "lucide-react";
+import { Mail, Plus, Send, Trash2, Loader2, Clock, CheckCircle2, XCircle, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -39,7 +39,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { callAppFunction } from "@/lib/app-functions";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
-import { SettingsHeader } from "./components/SettingsList";
+import { useNavigate } from "@/lib/rr-compat";
 
 interface Campaign {
   id: string;
@@ -56,6 +56,7 @@ interface Campaign {
 
 export default function AdminEmailCampaigns() {
   const { toast } = useToast();
+  const navigate = useNavigate();
   const { user } = useAuth();
 
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
@@ -164,11 +165,9 @@ export default function AdminEmailCampaigns() {
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <SettingsHeader
-        title="Email Campaigns"
-        description="Compose, preview and send email campaigns to users"
-        backHref="/baki/stage/admin/communications"
-      />
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/communications")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Communications
+      </Button>
 
       <div className="flex justify-end">
         <Button onClick={() => setShowCompose(true)} className="gap-2">

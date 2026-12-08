@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { Loader2, Mail, Eye, RefreshCw, XCircle, CheckCircle2, Clock, Inbox } from "lucide-react";
+import { Loader2, Mail, Eye, RefreshCw, XCircle, CheckCircle2, Clock, Inbox, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -12,7 +12,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { SettingsHeader } from "./components/SettingsList";
+import { useNavigate } from "@/lib/rr-compat";
 
 interface EmailDelivery {
   id: string;
@@ -47,6 +47,7 @@ export default function AdminEmailLogs() {
   const [hasMore, setHasMore] = useState(false);
   const [limit, setLimit] = useState(50);
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   const fetchLogs = useCallback(async () => {
     setIsLoading(true);
@@ -74,11 +75,9 @@ export default function AdminEmailLogs() {
 
   return (
     <div className="space-y-6">
-      <SettingsHeader
-        title="Email Delivery Logs"
-        description="Every email sent by the app, with status and open tracking"
-        backHref="/baki/stage/admin/settings/email"
-      />
+      <Button variant="outline" size="sm" onClick={() => navigate("/baki/stage/admin/settings/email")} className="mb-2">
+        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Email & SMTP
+      </Button>
 
       <Card>
         <CardHeader className="pb-3">
