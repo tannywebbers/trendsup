@@ -1,7 +1,7 @@
 import { ArrowLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { useNavigate } from "@/lib/rr-compat";
+import { Link, useNavigate } from "@/lib/rr-compat";
 
 export interface SettingsListItem {
   label: string;
@@ -41,16 +41,11 @@ export function SettingsHeader({
 }
 
 function ItemCard({ item }: { item: SettingsListItem }) {
-  const navigate = useNavigate();
   const Icon = item.icon;
-  const handleClick = () => {
-    navigate(item.href);
-  };
   return (
-    <div
-      onClick={handleClick}
-      className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/40 transition-colors cursor-pointer"
-      role="button"
+    <Link
+      to={item.href}
+      className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/40 transition-colors"
     >
       {Icon ? (
         <div className="w-11 h-11 rounded-lg bg-muted flex items-center justify-center shrink-0 text-primary">
@@ -69,7 +64,7 @@ function ItemCard({ item }: { item: SettingsListItem }) {
         {item.description && <p className="text-sm text-muted-foreground line-clamp-1">{item.description}</p>}
       </div>
       <ChevronRight className="w-5 h-5 text-muted-foreground shrink-0" />
-    </div>
+    </Link>
   );
 }
 
