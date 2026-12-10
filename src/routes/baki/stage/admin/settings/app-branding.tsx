@@ -1,6 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import AdminSettingsAppBranding from "@/pages/admin/AdminSettingsAppBranding";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/baki/stage/admin/settings/app-branding")({
-  component: AdminSettingsAppBranding,
+  component: () => <Outlet />,
 });

@@ -1,6 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import AdminEmailMenu from "@/pages/admin/AdminEmailMenu";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/baki/stage/admin/settings/email")({
-  component: AdminEmailMenu,
+  component: () => <Outlet />,
 });

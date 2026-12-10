@@ -62,9 +62,11 @@ import { Route as BakiStageAdminSubmissionsRouteImport } from './routes/baki/sta
 import { Route as BakiStageAdminUsersRouteImport } from './routes/baki/stage/admin/users'
 import { Route as BakiStageAdminVerify2faRouteImport } from './routes/baki/stage/admin/verify-2fa'
 import { Route as BakiStageAdminVisualEditorRouteImport } from './routes/baki/stage/admin/visual-editor'
+import { Route as BakiStageAdminCommunicationsIndexRouteImport } from './routes/baki/stage/admin/communications/index'
 import { Route as BakiStageAdminCommunicationsAnnouncementsRouteImport } from './routes/baki/stage/admin/communications/announcements'
 import { Route as BakiStageAdminCommunicationsBroadcastRouteImport } from './routes/baki/stage/admin/communications/broadcast'
 import { Route as BakiStageAdminCommunicationsEmailCampaignsRouteImport } from './routes/baki/stage/admin/communications/email-campaigns'
+import { Route as BakiStageAdminSettingsIndexRouteImport } from './routes/baki/stage/admin/settings/index'
 import { Route as BakiStageAdminSettings2faRouteImport } from './routes/baki/stage/admin/settings/2fa'
 import { Route as BakiStageAdminSettingsAdsRouteImport } from './routes/baki/stage/admin/settings/ads'
 import { Route as BakiStageAdminSettingsAiRouteImport } from './routes/baki/stage/admin/settings/ai'
@@ -74,16 +76,22 @@ import { Route as BakiStageAdminSettingsEmailRouteImport } from './routes/baki/s
 import { Route as BakiStageAdminSettingsPaystackRouteImport } from './routes/baki/stage/admin/settings/paystack'
 import { Route as BakiStageAdminSettingsPaystackPricingRouteImport } from './routes/baki/stage/admin/settings/paystack-pricing'
 import { Route as BakiStageAdminSettingsPricingRouteImport } from './routes/baki/stage/admin/settings/pricing'
+import { Route as BakiStageAdminUsersIndexRouteImport } from './routes/baki/stage/admin/users/index'
 import { Route as BakiStageAdminUsersUserIdRouteImport } from './routes/baki/stage/admin/users/$userId'
+import { Route as BakiStageAdminSettingsAdsIndexRouteImport } from './routes/baki/stage/admin/settings/ads/index'
 import { Route as BakiStageAdminSettingsAdsProviderRouteImport } from './routes/baki/stage/admin/settings/ads/$provider'
+import { Route as BakiStageAdminSettingsAiIndexRouteImport } from './routes/baki/stage/admin/settings/ai/index'
 import { Route as BakiStageAdminSettingsAiConfigRouteImport } from './routes/baki/stage/admin/settings/ai/config'
 import { Route as BakiStageAdminSettingsAiPromptsRouteImport } from './routes/baki/stage/admin/settings/ai/prompts'
+import { Route as BakiStageAdminSettingsAppBrandingIndexRouteImport } from './routes/baki/stage/admin/settings/app-branding/index'
 import { Route as BakiStageAdminSettingsAppBrandingSectionRouteImport } from './routes/baki/stage/admin/settings/app-branding/$section'
 import { Route as BakiStageAdminSettingsAppBrandingMaintenanceRouteImport } from './routes/baki/stage/admin/settings/app-branding/maintenance'
+import { Route as BakiStageAdminSettingsEmailIndexRouteImport } from './routes/baki/stage/admin/settings/email/index'
 import { Route as BakiStageAdminSettingsEmailDomainsRouteImport } from './routes/baki/stage/admin/settings/email/domains'
 import { Route as BakiStageAdminSettingsEmailLogsRouteImport } from './routes/baki/stage/admin/settings/email/logs'
 import { Route as BakiStageAdminSettingsEmailSmtpRouteImport } from './routes/baki/stage/admin/settings/email/smtp'
 import { Route as BakiStageAdminSettingsEmailTemplatesRouteImport } from './routes/baki/stage/admin/settings/email/templates'
+import { Route as BakiStageAdminSettingsPaystackPricingIndexRouteImport } from './routes/baki/stage/admin/settings/paystack-pricing/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -361,6 +369,12 @@ const BakiStageAdminVisualEditorRoute =
     path: '/visual-editor',
     getParentRoute: () => BakiStageAdminRouteRoute,
   } as any)
+const BakiStageAdminCommunicationsIndexRoute =
+  BakiStageAdminCommunicationsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => BakiStageAdminCommunicationsRoute,
+  } as any)
 const BakiStageAdminCommunicationsAnnouncementsRoute =
   BakiStageAdminCommunicationsAnnouncementsRouteImport.update({
     id: '/announcements',
@@ -378,6 +392,12 @@ const BakiStageAdminCommunicationsEmailCampaignsRoute =
     id: '/email-campaigns',
     path: '/email-campaigns',
     getParentRoute: () => BakiStageAdminCommunicationsRoute,
+  } as any)
+const BakiStageAdminSettingsIndexRoute =
+  BakiStageAdminSettingsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => BakiStageAdminSettingsRoute,
   } as any)
 const BakiStageAdminSettings2faRoute =
   BakiStageAdminSettings2faRouteImport.update({
@@ -433,17 +453,35 @@ const BakiStageAdminSettingsPricingRoute =
     path: '/pricing',
     getParentRoute: () => BakiStageAdminSettingsRoute,
   } as any)
+const BakiStageAdminUsersIndexRoute =
+  BakiStageAdminUsersIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => BakiStageAdminUsersRoute,
+  } as any)
 const BakiStageAdminUsersUserIdRoute =
   BakiStageAdminUsersUserIdRouteImport.update({
     id: '/$userId',
     path: '/$userId',
     getParentRoute: () => BakiStageAdminUsersRoute,
   } as any)
+const BakiStageAdminSettingsAdsIndexRoute =
+  BakiStageAdminSettingsAdsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => BakiStageAdminSettingsAdsRoute,
+  } as any)
 const BakiStageAdminSettingsAdsProviderRoute =
   BakiStageAdminSettingsAdsProviderRouteImport.update({
     id: '/$provider',
     path: '/$provider',
     getParentRoute: () => BakiStageAdminSettingsAdsRoute,
+  } as any)
+const BakiStageAdminSettingsAiIndexRoute =
+  BakiStageAdminSettingsAiIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => BakiStageAdminSettingsAiRoute,
   } as any)
 const BakiStageAdminSettingsAiConfigRoute =
   BakiStageAdminSettingsAiConfigRouteImport.update({
@@ -457,6 +495,12 @@ const BakiStageAdminSettingsAiPromptsRoute =
     path: '/prompts',
     getParentRoute: () => BakiStageAdminSettingsAiRoute,
   } as any)
+const BakiStageAdminSettingsAppBrandingIndexRoute =
+  BakiStageAdminSettingsAppBrandingIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => BakiStageAdminSettingsAppBrandingRoute,
+  } as any)
 const BakiStageAdminSettingsAppBrandingSectionRoute =
   BakiStageAdminSettingsAppBrandingSectionRouteImport.update({
     id: '/$section',
@@ -468,6 +512,12 @@ const BakiStageAdminSettingsAppBrandingMaintenanceRoute =
     id: '/maintenance',
     path: '/maintenance',
     getParentRoute: () => BakiStageAdminSettingsAppBrandingRoute,
+  } as any)
+const BakiStageAdminSettingsEmailIndexRoute =
+  BakiStageAdminSettingsEmailIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => BakiStageAdminSettingsEmailRoute,
   } as any)
 const BakiStageAdminSettingsEmailDomainsRoute =
   BakiStageAdminSettingsEmailDomainsRouteImport.update({
@@ -492,6 +542,12 @@ const BakiStageAdminSettingsEmailTemplatesRoute =
     id: '/templates',
     path: '/templates',
     getParentRoute: () => BakiStageAdminSettingsEmailRoute,
+  } as any)
+const BakiStageAdminSettingsPaystackPricingIndexRoute =
+  BakiStageAdminSettingsPaystackPricingIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => BakiStageAdminSettingsPaystackPricingRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -558,9 +614,12 @@ export interface FileRoutesByFullPath {
   '/baki/stage/admin/settings/bonus': typeof BakiStageAdminSettingsBonusRoute
   '/baki/stage/admin/settings/email': typeof BakiStageAdminSettingsEmailRouteWithChildren
   '/baki/stage/admin/settings/paystack': typeof BakiStageAdminSettingsPaystackRoute
-  '/baki/stage/admin/settings/paystack-pricing': typeof BakiStageAdminSettingsPaystackPricingRoute
+  '/baki/stage/admin/settings/paystack-pricing': typeof BakiStageAdminSettingsPaystackPricingRouteWithChildren
   '/baki/stage/admin/settings/pricing': typeof BakiStageAdminSettingsPricingRoute
   '/baki/stage/admin/users/$userId': typeof BakiStageAdminUsersUserIdRoute
+  '/baki/stage/admin/communications/': typeof BakiStageAdminCommunicationsIndexRoute
+  '/baki/stage/admin/settings/': typeof BakiStageAdminSettingsIndexRoute
+  '/baki/stage/admin/users/': typeof BakiStageAdminUsersIndexRoute
   '/baki/stage/admin/settings/ads/$provider': typeof BakiStageAdminSettingsAdsProviderRoute
   '/baki/stage/admin/settings/ai/config': typeof BakiStageAdminSettingsAiConfigRoute
   '/baki/stage/admin/settings/ai/prompts': typeof BakiStageAdminSettingsAiPromptsRoute
@@ -570,6 +629,11 @@ export interface FileRoutesByFullPath {
   '/baki/stage/admin/settings/email/logs': typeof BakiStageAdminSettingsEmailLogsRoute
   '/baki/stage/admin/settings/email/smtp': typeof BakiStageAdminSettingsEmailSmtpRoute
   '/baki/stage/admin/settings/email/templates': typeof BakiStageAdminSettingsEmailTemplatesRoute
+  '/baki/stage/admin/settings/ads/': typeof BakiStageAdminSettingsAdsIndexRoute
+  '/baki/stage/admin/settings/ai/': typeof BakiStageAdminSettingsAiIndexRoute
+  '/baki/stage/admin/settings/app-branding/': typeof BakiStageAdminSettingsAppBrandingIndexRoute
+  '/baki/stage/admin/settings/email/': typeof BakiStageAdminSettingsEmailIndexRoute
+  '/baki/stage/admin/settings/paystack-pricing/': typeof BakiStageAdminSettingsPaystackPricingIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -607,7 +671,6 @@ export interface FileRoutesByTo {
   '/baki/stage/admin/analytics': typeof BakiStageAdminAnalyticsRoute
   '/baki/stage/admin/app-settings': typeof BakiStageAdminAppSettingsRoute
   '/baki/stage/admin/bonus': typeof BakiStageAdminBonusRoute
-  '/baki/stage/admin/communications': typeof BakiStageAdminCommunicationsRouteWithChildren
   '/baki/stage/admin/db': typeof BakiStageAdminDbRoute
   '/baki/stage/admin/email': typeof BakiStageAdminEmailRoute
   '/baki/stage/admin/landing': typeof BakiStageAdminLandingRoute
@@ -617,9 +680,7 @@ export interface FileRoutesByTo {
   '/baki/stage/admin/moderators': typeof BakiStageAdminModeratorsRoute
   '/baki/stage/admin/prompts': typeof BakiStageAdminPromptsRoute
   '/baki/stage/admin/raid': typeof BakiStageAdminRaidRoute
-  '/baki/stage/admin/settings': typeof BakiStageAdminSettingsRouteWithChildren
   '/baki/stage/admin/submissions': typeof BakiStageAdminSubmissionsRoute
-  '/baki/stage/admin/users': typeof BakiStageAdminUsersRouteWithChildren
   '/baki/stage/admin/verify-2fa': typeof BakiStageAdminVerify2faRoute
   '/baki/stage/admin/visual-editor': typeof BakiStageAdminVisualEditorRoute
   '/baki/stage/admin': typeof BakiStageAdminIndexRoute
@@ -627,15 +688,13 @@ export interface FileRoutesByTo {
   '/baki/stage/admin/communications/broadcast': typeof BakiStageAdminCommunicationsBroadcastRoute
   '/baki/stage/admin/communications/email-campaigns': typeof BakiStageAdminCommunicationsEmailCampaignsRoute
   '/baki/stage/admin/settings/2fa': typeof BakiStageAdminSettings2faRoute
-  '/baki/stage/admin/settings/ads': typeof BakiStageAdminSettingsAdsRouteWithChildren
-  '/baki/stage/admin/settings/ai': typeof BakiStageAdminSettingsAiRouteWithChildren
-  '/baki/stage/admin/settings/app-branding': typeof BakiStageAdminSettingsAppBrandingRouteWithChildren
   '/baki/stage/admin/settings/bonus': typeof BakiStageAdminSettingsBonusRoute
-  '/baki/stage/admin/settings/email': typeof BakiStageAdminSettingsEmailRouteWithChildren
   '/baki/stage/admin/settings/paystack': typeof BakiStageAdminSettingsPaystackRoute
-  '/baki/stage/admin/settings/paystack-pricing': typeof BakiStageAdminSettingsPaystackPricingRoute
   '/baki/stage/admin/settings/pricing': typeof BakiStageAdminSettingsPricingRoute
   '/baki/stage/admin/users/$userId': typeof BakiStageAdminUsersUserIdRoute
+  '/baki/stage/admin/communications': typeof BakiStageAdminCommunicationsIndexRoute
+  '/baki/stage/admin/settings': typeof BakiStageAdminSettingsIndexRoute
+  '/baki/stage/admin/users': typeof BakiStageAdminUsersIndexRoute
   '/baki/stage/admin/settings/ads/$provider': typeof BakiStageAdminSettingsAdsProviderRoute
   '/baki/stage/admin/settings/ai/config': typeof BakiStageAdminSettingsAiConfigRoute
   '/baki/stage/admin/settings/ai/prompts': typeof BakiStageAdminSettingsAiPromptsRoute
@@ -645,6 +704,11 @@ export interface FileRoutesByTo {
   '/baki/stage/admin/settings/email/logs': typeof BakiStageAdminSettingsEmailLogsRoute
   '/baki/stage/admin/settings/email/smtp': typeof BakiStageAdminSettingsEmailSmtpRoute
   '/baki/stage/admin/settings/email/templates': typeof BakiStageAdminSettingsEmailTemplatesRoute
+  '/baki/stage/admin/settings/ads': typeof BakiStageAdminSettingsAdsIndexRoute
+  '/baki/stage/admin/settings/ai': typeof BakiStageAdminSettingsAiIndexRoute
+  '/baki/stage/admin/settings/app-branding': typeof BakiStageAdminSettingsAppBrandingIndexRoute
+  '/baki/stage/admin/settings/email': typeof BakiStageAdminSettingsEmailIndexRoute
+  '/baki/stage/admin/settings/paystack-pricing': typeof BakiStageAdminSettingsPaystackPricingIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -711,9 +775,12 @@ export interface FileRoutesById {
   '/baki/stage/admin/settings/bonus': typeof BakiStageAdminSettingsBonusRoute
   '/baki/stage/admin/settings/email': typeof BakiStageAdminSettingsEmailRouteWithChildren
   '/baki/stage/admin/settings/paystack': typeof BakiStageAdminSettingsPaystackRoute
-  '/baki/stage/admin/settings/paystack-pricing': typeof BakiStageAdminSettingsPaystackPricingRoute
+  '/baki/stage/admin/settings/paystack-pricing': typeof BakiStageAdminSettingsPaystackPricingRouteWithChildren
   '/baki/stage/admin/settings/pricing': typeof BakiStageAdminSettingsPricingRoute
   '/baki/stage/admin/users/$userId': typeof BakiStageAdminUsersUserIdRoute
+  '/baki/stage/admin/communications/': typeof BakiStageAdminCommunicationsIndexRoute
+  '/baki/stage/admin/settings/': typeof BakiStageAdminSettingsIndexRoute
+  '/baki/stage/admin/users/': typeof BakiStageAdminUsersIndexRoute
   '/baki/stage/admin/settings/ads/$provider': typeof BakiStageAdminSettingsAdsProviderRoute
   '/baki/stage/admin/settings/ai/config': typeof BakiStageAdminSettingsAiConfigRoute
   '/baki/stage/admin/settings/ai/prompts': typeof BakiStageAdminSettingsAiPromptsRoute
@@ -723,6 +790,11 @@ export interface FileRoutesById {
   '/baki/stage/admin/settings/email/logs': typeof BakiStageAdminSettingsEmailLogsRoute
   '/baki/stage/admin/settings/email/smtp': typeof BakiStageAdminSettingsEmailSmtpRoute
   '/baki/stage/admin/settings/email/templates': typeof BakiStageAdminSettingsEmailTemplatesRoute
+  '/baki/stage/admin/settings/ads/': typeof BakiStageAdminSettingsAdsIndexRoute
+  '/baki/stage/admin/settings/ai/': typeof BakiStageAdminSettingsAiIndexRoute
+  '/baki/stage/admin/settings/app-branding/': typeof BakiStageAdminSettingsAppBrandingIndexRoute
+  '/baki/stage/admin/settings/email/': typeof BakiStageAdminSettingsEmailIndexRoute
+  '/baki/stage/admin/settings/paystack-pricing/': typeof BakiStageAdminSettingsPaystackPricingIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -793,6 +865,9 @@ export interface FileRouteTypes {
     | '/baki/stage/admin/settings/paystack-pricing'
     | '/baki/stage/admin/settings/pricing'
     | '/baki/stage/admin/users/$userId'
+    | '/baki/stage/admin/communications/'
+    | '/baki/stage/admin/settings/'
+    | '/baki/stage/admin/users/'
     | '/baki/stage/admin/settings/ads/$provider'
     | '/baki/stage/admin/settings/ai/config'
     | '/baki/stage/admin/settings/ai/prompts'
@@ -802,6 +877,11 @@ export interface FileRouteTypes {
     | '/baki/stage/admin/settings/email/logs'
     | '/baki/stage/admin/settings/email/smtp'
     | '/baki/stage/admin/settings/email/templates'
+    | '/baki/stage/admin/settings/ads/'
+    | '/baki/stage/admin/settings/ai/'
+    | '/baki/stage/admin/settings/app-branding/'
+    | '/baki/stage/admin/settings/email/'
+    | '/baki/stage/admin/settings/paystack-pricing/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -839,7 +919,6 @@ export interface FileRouteTypes {
     | '/baki/stage/admin/analytics'
     | '/baki/stage/admin/app-settings'
     | '/baki/stage/admin/bonus'
-    | '/baki/stage/admin/communications'
     | '/baki/stage/admin/db'
     | '/baki/stage/admin/email'
     | '/baki/stage/admin/landing'
@@ -849,9 +928,7 @@ export interface FileRouteTypes {
     | '/baki/stage/admin/moderators'
     | '/baki/stage/admin/prompts'
     | '/baki/stage/admin/raid'
-    | '/baki/stage/admin/settings'
     | '/baki/stage/admin/submissions'
-    | '/baki/stage/admin/users'
     | '/baki/stage/admin/verify-2fa'
     | '/baki/stage/admin/visual-editor'
     | '/baki/stage/admin'
@@ -859,15 +936,13 @@ export interface FileRouteTypes {
     | '/baki/stage/admin/communications/broadcast'
     | '/baki/stage/admin/communications/email-campaigns'
     | '/baki/stage/admin/settings/2fa'
-    | '/baki/stage/admin/settings/ads'
-    | '/baki/stage/admin/settings/ai'
-    | '/baki/stage/admin/settings/app-branding'
     | '/baki/stage/admin/settings/bonus'
-    | '/baki/stage/admin/settings/email'
     | '/baki/stage/admin/settings/paystack'
-    | '/baki/stage/admin/settings/paystack-pricing'
     | '/baki/stage/admin/settings/pricing'
     | '/baki/stage/admin/users/$userId'
+    | '/baki/stage/admin/communications'
+    | '/baki/stage/admin/settings'
+    | '/baki/stage/admin/users'
     | '/baki/stage/admin/settings/ads/$provider'
     | '/baki/stage/admin/settings/ai/config'
     | '/baki/stage/admin/settings/ai/prompts'
@@ -877,6 +952,11 @@ export interface FileRouteTypes {
     | '/baki/stage/admin/settings/email/logs'
     | '/baki/stage/admin/settings/email/smtp'
     | '/baki/stage/admin/settings/email/templates'
+    | '/baki/stage/admin/settings/ads'
+    | '/baki/stage/admin/settings/ai'
+    | '/baki/stage/admin/settings/app-branding'
+    | '/baki/stage/admin/settings/email'
+    | '/baki/stage/admin/settings/paystack-pricing'
   id:
     | '__root__'
     | '/'
@@ -945,6 +1025,9 @@ export interface FileRouteTypes {
     | '/baki/stage/admin/settings/paystack-pricing'
     | '/baki/stage/admin/settings/pricing'
     | '/baki/stage/admin/users/$userId'
+    | '/baki/stage/admin/communications/'
+    | '/baki/stage/admin/settings/'
+    | '/baki/stage/admin/users/'
     | '/baki/stage/admin/settings/ads/$provider'
     | '/baki/stage/admin/settings/ai/config'
     | '/baki/stage/admin/settings/ai/prompts'
@@ -954,6 +1037,11 @@ export interface FileRouteTypes {
     | '/baki/stage/admin/settings/email/logs'
     | '/baki/stage/admin/settings/email/smtp'
     | '/baki/stage/admin/settings/email/templates'
+    | '/baki/stage/admin/settings/ads/'
+    | '/baki/stage/admin/settings/ai/'
+    | '/baki/stage/admin/settings/app-branding/'
+    | '/baki/stage/admin/settings/email/'
+    | '/baki/stage/admin/settings/paystack-pricing/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1349,6 +1437,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BakiStageAdminVisualEditorRouteImport
       parentRoute: typeof BakiStageAdminRouteRoute
     }
+    '/baki/stage/admin/communications/': {
+      id: '/baki/stage/admin/communications/'
+      path: '/'
+      fullPath: '/baki/stage/admin/communications/'
+      preLoaderRoute: typeof BakiStageAdminCommunicationsIndexRouteImport
+      parentRoute: typeof BakiStageAdminCommunicationsRoute
+    }
     '/baki/stage/admin/communications/announcements': {
       id: '/baki/stage/admin/communications/announcements'
       path: '/announcements'
@@ -1369,6 +1464,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/baki/stage/admin/communications/email-campaigns'
       preLoaderRoute: typeof BakiStageAdminCommunicationsEmailCampaignsRouteImport
       parentRoute: typeof BakiStageAdminCommunicationsRoute
+    }
+    '/baki/stage/admin/settings/': {
+      id: '/baki/stage/admin/settings/'
+      path: '/'
+      fullPath: '/baki/stage/admin/settings/'
+      preLoaderRoute: typeof BakiStageAdminSettingsIndexRouteImport
+      parentRoute: typeof BakiStageAdminSettingsRoute
     }
     '/baki/stage/admin/settings/2fa': {
       id: '/baki/stage/admin/settings/2fa'
@@ -1433,6 +1535,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BakiStageAdminSettingsPricingRouteImport
       parentRoute: typeof BakiStageAdminSettingsRoute
     }
+    '/baki/stage/admin/users/': {
+      id: '/baki/stage/admin/users/'
+      path: '/'
+      fullPath: '/baki/stage/admin/users/'
+      preLoaderRoute: typeof BakiStageAdminUsersIndexRouteImport
+      parentRoute: typeof BakiStageAdminUsersRoute
+    }
     '/baki/stage/admin/users/$userId': {
       id: '/baki/stage/admin/users/$userId'
       path: '/$userId'
@@ -1440,12 +1549,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BakiStageAdminUsersUserIdRouteImport
       parentRoute: typeof BakiStageAdminUsersRoute
     }
+    '/baki/stage/admin/settings/ads/': {
+      id: '/baki/stage/admin/settings/ads/'
+      path: '/'
+      fullPath: '/baki/stage/admin/settings/ads/'
+      preLoaderRoute: typeof BakiStageAdminSettingsAdsIndexRouteImport
+      parentRoute: typeof BakiStageAdminSettingsAdsRoute
+    }
     '/baki/stage/admin/settings/ads/$provider': {
       id: '/baki/stage/admin/settings/ads/$provider'
       path: '/$provider'
       fullPath: '/baki/stage/admin/settings/ads/$provider'
       preLoaderRoute: typeof BakiStageAdminSettingsAdsProviderRouteImport
       parentRoute: typeof BakiStageAdminSettingsAdsRoute
+    }
+    '/baki/stage/admin/settings/ai/': {
+      id: '/baki/stage/admin/settings/ai/'
+      path: '/'
+      fullPath: '/baki/stage/admin/settings/ai/'
+      preLoaderRoute: typeof BakiStageAdminSettingsAiIndexRouteImport
+      parentRoute: typeof BakiStageAdminSettingsAiRoute
     }
     '/baki/stage/admin/settings/ai/config': {
       id: '/baki/stage/admin/settings/ai/config'
@@ -1461,6 +1584,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BakiStageAdminSettingsAiPromptsRouteImport
       parentRoute: typeof BakiStageAdminSettingsAiRoute
     }
+    '/baki/stage/admin/settings/app-branding/': {
+      id: '/baki/stage/admin/settings/app-branding/'
+      path: '/'
+      fullPath: '/baki/stage/admin/settings/app-branding/'
+      preLoaderRoute: typeof BakiStageAdminSettingsAppBrandingIndexRouteImport
+      parentRoute: typeof BakiStageAdminSettingsAppBrandingRoute
+    }
     '/baki/stage/admin/settings/app-branding/$section': {
       id: '/baki/stage/admin/settings/app-branding/$section'
       path: '/$section'
@@ -1474,6 +1604,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/baki/stage/admin/settings/app-branding/maintenance'
       preLoaderRoute: typeof BakiStageAdminSettingsAppBrandingMaintenanceRouteImport
       parentRoute: typeof BakiStageAdminSettingsAppBrandingRoute
+    }
+    '/baki/stage/admin/settings/email/': {
+      id: '/baki/stage/admin/settings/email/'
+      path: '/'
+      fullPath: '/baki/stage/admin/settings/email/'
+      preLoaderRoute: typeof BakiStageAdminSettingsEmailIndexRouteImport
+      parentRoute: typeof BakiStageAdminSettingsEmailRoute
     }
     '/baki/stage/admin/settings/email/domains': {
       id: '/baki/stage/admin/settings/email/domains'
@@ -1502,6 +1639,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/baki/stage/admin/settings/email/templates'
       preLoaderRoute: typeof BakiStageAdminSettingsEmailTemplatesRouteImport
       parentRoute: typeof BakiStageAdminSettingsEmailRoute
+    }
+    '/baki/stage/admin/settings/paystack-pricing/': {
+      id: '/baki/stage/admin/settings/paystack-pricing/'
+      path: '/'
+      fullPath: '/baki/stage/admin/settings/paystack-pricing/'
+      preLoaderRoute: typeof BakiStageAdminSettingsPaystackPricingIndexRouteImport
+      parentRoute: typeof BakiStageAdminSettingsPaystackPricingRoute
     }
   }
 }
@@ -1546,6 +1690,7 @@ interface BakiStageAdminCommunicationsRouteChildren {
   BakiStageAdminCommunicationsAnnouncementsRoute: typeof BakiStageAdminCommunicationsAnnouncementsRoute
   BakiStageAdminCommunicationsBroadcastRoute: typeof BakiStageAdminCommunicationsBroadcastRoute
   BakiStageAdminCommunicationsEmailCampaignsRoute: typeof BakiStageAdminCommunicationsEmailCampaignsRoute
+  BakiStageAdminCommunicationsIndexRoute: typeof BakiStageAdminCommunicationsIndexRoute
 }
 
 const BakiStageAdminCommunicationsRouteChildren: BakiStageAdminCommunicationsRouteChildren =
@@ -1556,6 +1701,8 @@ const BakiStageAdminCommunicationsRouteChildren: BakiStageAdminCommunicationsRou
       BakiStageAdminCommunicationsBroadcastRoute,
     BakiStageAdminCommunicationsEmailCampaignsRoute:
       BakiStageAdminCommunicationsEmailCampaignsRoute,
+    BakiStageAdminCommunicationsIndexRoute:
+      BakiStageAdminCommunicationsIndexRoute,
   }
 
 const BakiStageAdminCommunicationsRouteWithChildren =
@@ -1565,12 +1712,14 @@ const BakiStageAdminCommunicationsRouteWithChildren =
 
 interface BakiStageAdminSettingsAdsRouteChildren {
   BakiStageAdminSettingsAdsProviderRoute: typeof BakiStageAdminSettingsAdsProviderRoute
+  BakiStageAdminSettingsAdsIndexRoute: typeof BakiStageAdminSettingsAdsIndexRoute
 }
 
 const BakiStageAdminSettingsAdsRouteChildren: BakiStageAdminSettingsAdsRouteChildren =
   {
     BakiStageAdminSettingsAdsProviderRoute:
       BakiStageAdminSettingsAdsProviderRoute,
+    BakiStageAdminSettingsAdsIndexRoute: BakiStageAdminSettingsAdsIndexRoute,
   }
 
 const BakiStageAdminSettingsAdsRouteWithChildren =
@@ -1581,12 +1730,14 @@ const BakiStageAdminSettingsAdsRouteWithChildren =
 interface BakiStageAdminSettingsAiRouteChildren {
   BakiStageAdminSettingsAiConfigRoute: typeof BakiStageAdminSettingsAiConfigRoute
   BakiStageAdminSettingsAiPromptsRoute: typeof BakiStageAdminSettingsAiPromptsRoute
+  BakiStageAdminSettingsAiIndexRoute: typeof BakiStageAdminSettingsAiIndexRoute
 }
 
 const BakiStageAdminSettingsAiRouteChildren: BakiStageAdminSettingsAiRouteChildren =
   {
     BakiStageAdminSettingsAiConfigRoute: BakiStageAdminSettingsAiConfigRoute,
     BakiStageAdminSettingsAiPromptsRoute: BakiStageAdminSettingsAiPromptsRoute,
+    BakiStageAdminSettingsAiIndexRoute: BakiStageAdminSettingsAiIndexRoute,
   }
 
 const BakiStageAdminSettingsAiRouteWithChildren =
@@ -1597,6 +1748,7 @@ const BakiStageAdminSettingsAiRouteWithChildren =
 interface BakiStageAdminSettingsAppBrandingRouteChildren {
   BakiStageAdminSettingsAppBrandingSectionRoute: typeof BakiStageAdminSettingsAppBrandingSectionRoute
   BakiStageAdminSettingsAppBrandingMaintenanceRoute: typeof BakiStageAdminSettingsAppBrandingMaintenanceRoute
+  BakiStageAdminSettingsAppBrandingIndexRoute: typeof BakiStageAdminSettingsAppBrandingIndexRoute
 }
 
 const BakiStageAdminSettingsAppBrandingRouteChildren: BakiStageAdminSettingsAppBrandingRouteChildren =
@@ -1605,6 +1757,8 @@ const BakiStageAdminSettingsAppBrandingRouteChildren: BakiStageAdminSettingsAppB
       BakiStageAdminSettingsAppBrandingSectionRoute,
     BakiStageAdminSettingsAppBrandingMaintenanceRoute:
       BakiStageAdminSettingsAppBrandingMaintenanceRoute,
+    BakiStageAdminSettingsAppBrandingIndexRoute:
+      BakiStageAdminSettingsAppBrandingIndexRoute,
   }
 
 const BakiStageAdminSettingsAppBrandingRouteWithChildren =
@@ -1617,6 +1771,7 @@ interface BakiStageAdminSettingsEmailRouteChildren {
   BakiStageAdminSettingsEmailLogsRoute: typeof BakiStageAdminSettingsEmailLogsRoute
   BakiStageAdminSettingsEmailSmtpRoute: typeof BakiStageAdminSettingsEmailSmtpRoute
   BakiStageAdminSettingsEmailTemplatesRoute: typeof BakiStageAdminSettingsEmailTemplatesRoute
+  BakiStageAdminSettingsEmailIndexRoute: typeof BakiStageAdminSettingsEmailIndexRoute
 }
 
 const BakiStageAdminSettingsEmailRouteChildren: BakiStageAdminSettingsEmailRouteChildren =
@@ -1627,11 +1782,28 @@ const BakiStageAdminSettingsEmailRouteChildren: BakiStageAdminSettingsEmailRoute
     BakiStageAdminSettingsEmailSmtpRoute: BakiStageAdminSettingsEmailSmtpRoute,
     BakiStageAdminSettingsEmailTemplatesRoute:
       BakiStageAdminSettingsEmailTemplatesRoute,
+    BakiStageAdminSettingsEmailIndexRoute:
+      BakiStageAdminSettingsEmailIndexRoute,
   }
 
 const BakiStageAdminSettingsEmailRouteWithChildren =
   BakiStageAdminSettingsEmailRoute._addFileChildren(
     BakiStageAdminSettingsEmailRouteChildren,
+  )
+
+interface BakiStageAdminSettingsPaystackPricingRouteChildren {
+  BakiStageAdminSettingsPaystackPricingIndexRoute: typeof BakiStageAdminSettingsPaystackPricingIndexRoute
+}
+
+const BakiStageAdminSettingsPaystackPricingRouteChildren: BakiStageAdminSettingsPaystackPricingRouteChildren =
+  {
+    BakiStageAdminSettingsPaystackPricingIndexRoute:
+      BakiStageAdminSettingsPaystackPricingIndexRoute,
+  }
+
+const BakiStageAdminSettingsPaystackPricingRouteWithChildren =
+  BakiStageAdminSettingsPaystackPricingRoute._addFileChildren(
+    BakiStageAdminSettingsPaystackPricingRouteChildren,
   )
 
 interface BakiStageAdminSettingsRouteChildren {
@@ -1642,8 +1814,9 @@ interface BakiStageAdminSettingsRouteChildren {
   BakiStageAdminSettingsBonusRoute: typeof BakiStageAdminSettingsBonusRoute
   BakiStageAdminSettingsEmailRoute: typeof BakiStageAdminSettingsEmailRouteWithChildren
   BakiStageAdminSettingsPaystackRoute: typeof BakiStageAdminSettingsPaystackRoute
-  BakiStageAdminSettingsPaystackPricingRoute: typeof BakiStageAdminSettingsPaystackPricingRoute
+  BakiStageAdminSettingsPaystackPricingRoute: typeof BakiStageAdminSettingsPaystackPricingRouteWithChildren
   BakiStageAdminSettingsPricingRoute: typeof BakiStageAdminSettingsPricingRoute
+  BakiStageAdminSettingsIndexRoute: typeof BakiStageAdminSettingsIndexRoute
 }
 
 const BakiStageAdminSettingsRouteChildren: BakiStageAdminSettingsRouteChildren =
@@ -1658,8 +1831,9 @@ const BakiStageAdminSettingsRouteChildren: BakiStageAdminSettingsRouteChildren =
       BakiStageAdminSettingsEmailRouteWithChildren,
     BakiStageAdminSettingsPaystackRoute: BakiStageAdminSettingsPaystackRoute,
     BakiStageAdminSettingsPaystackPricingRoute:
-      BakiStageAdminSettingsPaystackPricingRoute,
+      BakiStageAdminSettingsPaystackPricingRouteWithChildren,
     BakiStageAdminSettingsPricingRoute: BakiStageAdminSettingsPricingRoute,
+    BakiStageAdminSettingsIndexRoute: BakiStageAdminSettingsIndexRoute,
   }
 
 const BakiStageAdminSettingsRouteWithChildren =
@@ -1669,10 +1843,12 @@ const BakiStageAdminSettingsRouteWithChildren =
 
 interface BakiStageAdminUsersRouteChildren {
   BakiStageAdminUsersUserIdRoute: typeof BakiStageAdminUsersUserIdRoute
+  BakiStageAdminUsersIndexRoute: typeof BakiStageAdminUsersIndexRoute
 }
 
 const BakiStageAdminUsersRouteChildren: BakiStageAdminUsersRouteChildren = {
   BakiStageAdminUsersUserIdRoute: BakiStageAdminUsersUserIdRoute,
+  BakiStageAdminUsersIndexRoute: BakiStageAdminUsersIndexRoute,
 }
 
 const BakiStageAdminUsersRouteWithChildren =

@@ -1,6 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import AdminCommunications from "@/pages/admin/AdminCommunications";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/baki/stage/admin/communications")({
-  component: AdminCommunications,
+  component: () => <Outlet />,
 });

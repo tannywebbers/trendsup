@@ -1,6 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import AdminSettingsAI from "@/pages/admin/AdminSettingsAI";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/baki/stage/admin/settings/ai")({
-  component: AdminSettingsAI,
+  component: () => <Outlet />,
 });
