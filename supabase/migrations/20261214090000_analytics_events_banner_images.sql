@@ -70,5 +70,5 @@ alter table public.sliding_banners
 alter table public.sliding_banners
   add constraint sliding_banners_content_check check (
     (image_url is not null and length(image_url) > 0)
-    or (message is not null and length(both from trim(message)) > 0)
+    or (message is not null and length(btrim(message)) > 0)
   );

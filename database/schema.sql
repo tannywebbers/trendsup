@@ -896,6 +896,26 @@ CREATE TABLE public.allowed_email_domains (
 
 
 --
+-- Name: analytics_events; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.analytics_events (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    event_type text NOT NULL,
+    user_id uuid,
+    path text,
+    ad_type text,
+    provider text,
+    session_id text,
+    referrer text,
+    user_agent text,
+    metadata jsonb DEFAULT '{}'::jsonb NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT analytics_events_event_type_check CHECK ((event_type = ANY (ARRAY['page_view'::text, 'login'::text, 'signup'::text, 'click'::text, 'ad_impression'::text, 'ad_click'::text])))
+);
+
+
+--
 -- Name: announcements; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1402,12 +1422,13 @@ CREATE TABLE public.referrals (
 
 CREATE TABLE public.sliding_banners (
     id uuid DEFAULT gen_random_uuid() NOT NULL,
-    message text NOT NULL,
+    message text,
     is_active boolean DEFAULT true NOT NULL,
     created_by uuid,
     created_at timestamp with time zone DEFAULT now() NOT NULL,
-    CONSTRAINT sliding_banners_message_check CHECK ((length(TRIM(BOTH FROM message)) > 0)),
-    CONSTRAINT sliding_banners_message_nonempty CHECK ((length(TRIM(BOTH FROM message)) > 0))
+    image_url text,
+    link_url text,
+    CONSTRAINT sliding_banners_content_check CHECK ((((image_url IS NOT NULL) AND (length(image_url) > 0)) OR ((message IS NOT NULL) AND (length(btrim(message)) > 0))))
 );
 
 
@@ -1977,6 +1998,14 @@ ALTER TABLE ONLY public.referrals
 
 
 --
+-- Name: analytics_events analytics_events_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.analytics_events
+    ADD CONSTRAINT analytics_events_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: sliding_banners sliding_banners_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2237,6 +2266,34 @@ CREATE INDEX raid_posts_date_idx ON public.raid_posts USING btree (post_date DES
 --
 
 CREATE INDEX raid_sessions_active_idx ON public.raid_sessions USING btree (is_active, created_at DESC);
+
+
+--
+-- Name: analytics_events_ad_type_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX analytics_events_ad_type_idx ON public.analytics_events USING btree (ad_type, created_at DESC);
+
+
+--
+-- Name: analytics_events_created_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX analytics_events_created_idx ON public.analytics_events USING btree (created_at DESC);
+
+
+--
+-- Name: analytics_events_session_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX analytics_events_session_idx ON public.analytics_events USING btree (session_id);
+
+
+--
+-- Name: analytics_events_type_created_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX analytics_events_type_created_idx ON public.analytics_events USING btree (event_type, created_at DESC);
 
 
 --
@@ -2553,6 +2610,14 @@ ALTER TABLE ONLY public.referrals
 
 
 --
+-- Name: analytics_events analytics_events_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.analytics_events
+    ADD CONSTRAINT analytics_events_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL;
+
+
+--
 -- Name: sliding_banners sliding_banners_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2687,6 +2752,20 @@ CREATE POLICY "Admins can manage ad settings" ON public.ad_settings USING (publi
 --
 
 CREATE POLICY "Admins can manage all ads" ON public.ads USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+
+
+--
+-- Name: analytics_events Admins and moderators can read analytics events; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY "Admins and moderators can read analytics events" ON public.analytics_events FOR SELECT TO authenticated USING ((public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'moderator'::public.app_role)));
+
+
+--
+-- Name: analytics_events Anyone can insert analytics events; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY "Anyone can insert analytics events" ON public.analytics_events FOR INSERT TO anon, authenticated WITH CHECK (true);
 
 
 --
@@ -3587,6 +3666,12 @@ ALTER TABLE public.referral_commissions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.referrals ENABLE ROW LEVEL SECURITY;
 
 --
+-- Name: analytics_events; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.analytics_events ENABLE ROW LEVEL SECURITY;
+
+--
 -- Name: sliding_banners; Type: ROW SECURITY; Schema: public; Owner: -
 --
 
@@ -3929,6 +4014,15 @@ GRANT ALL ON TABLE public.ai_prompts TO service_role;
 GRANT ALL ON TABLE public.allowed_email_domains TO anon;
 GRANT ALL ON TABLE public.allowed_email_domains TO authenticated;
 GRANT ALL ON TABLE public.allowed_email_domains TO service_role;
+
+
+--
+-- Name: TABLE analytics_events; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.analytics_events TO anon;
+GRANT ALL ON TABLE public.analytics_events TO authenticated;
+GRANT ALL ON TABLE public.analytics_events TO service_role;
 
 
 --
