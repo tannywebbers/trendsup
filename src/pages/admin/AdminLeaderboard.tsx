@@ -135,7 +135,7 @@ export default function AdminLeaderboard() {
           <Trophy className="w-5 h-5 text-primary" />
           <h1 className="text-2xl font-bold">Leaderboards & Rewards</h1>
         </div>
-        <Button variant="gradient" onClick={() => setAwardOpen(true)} disabled={loading || rewardsMode === "auto"}>
+        <Button variant="gradient" onClick={() => setAwardOpen(true)} disabled={loading || rewardsMode === "auto"} className="w-full sm:w-auto justify-center shrink-0">
           <Award className="w-4 h-4 mr-2" />
           Run Awards Now ({period})
         </Button>
@@ -153,14 +153,15 @@ export default function AdminLeaderboard() {
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
             <Switch
               checked={rewardsMode === "auto"}
               onCheckedChange={(checked) => saveRewardsMode(checked ? "auto" : "manual")}
               disabled={savingMode}
+              className="shrink-0"
             />
-            {savingMode && <Loader2 className="w-4 h-4 animate-spin text-primary" />}
-            <div>
+            {savingMode && <Loader2 className="w-4 h-4 animate-spin text-primary shrink-0" />}
+            <div className="min-w-0">
               <p className="text-sm font-medium">
                 {rewardsMode === "auto" ? "Auto-run rewards" : "Manual awards only"}
               </p>
@@ -178,9 +179,9 @@ export default function AdminLeaderboard() {
       </Card>
 
       <Tabs value={period} onValueChange={(v) => setPeriod(v as Period)}>
-        <TabsList className="grid grid-cols-2 sm:grid-cols-4 max-w-md">
+        <TabsList className="grid grid-cols-2 sm:grid-cols-4 w-full max-w-md h-auto p-1 gap-1">
           {PERIODS.map((p) => (
-            <TabsTrigger key={p} value={p} className="capitalize">{p}</TabsTrigger>
+            <TabsTrigger key={p} value={p} className="capitalize min-h-10 px-2 text-sm">{p}</TabsTrigger>
           ))}
         </TabsList>
 
@@ -193,7 +194,7 @@ export default function AdminLeaderboard() {
                 {rewardsMode === "auto" ? "Rewards are issued automatically at the end of the period." : "Rewards are issued only when you run them manually."}
               </CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="p-3 sm:p-6">
               {loading ? (
                 <div className="flex items-center justify-center py-16">
                   <Loader2 className="w-8 h-8 animate-spin text-primary" />
@@ -201,11 +202,11 @@ export default function AdminLeaderboard() {
               ) : (
                 <div className="space-y-3">
                   {rows[period].sort((a, b) => a.rank - b.rank).map((row) => (
-                    <div key={row.rank} className="flex items-center gap-3 p-3 rounded-xl border border-border bg-muted/20">
-                      <div className="flex items-center gap-2 w-24 shrink-0">
-                        <span className="text-lg">{row.rank === 1 ? "🥇" : row.rank === 2 ? "🥈" : row.rank === 3 ? "🥉" : `#${row.rank}`}</span>
+                    <div key={row.rank} className="flex flex-wrap items-center gap-2 sm:gap-3 p-3 rounded-xl border border-border bg-muted/20">
+                      <div className="flex items-center gap-2 w-12 sm:w-24 shrink-0">
+                        <span className="text-base sm:text-lg">{row.rank === 1 ? "🥇" : row.rank === 2 ? "🥈" : row.rank === 3 ? "🥉" : `#${row.rank}`}</span>
                       </div>
-                      <div className="flex-1 flex items-center gap-2">
+                      <div className="flex-1 min-w-[128px] flex items-center gap-2">
                         <Coins className="w-4 h-4 text-primary shrink-0" />
                         <Input
                           type="number"
@@ -217,11 +218,11 @@ export default function AdminLeaderboard() {
                             );
                             setRows({ ...rows, [period]: updated });
                           }}
-                          className="w-28"
+                          className="w-full max-w-28 min-w-0"
                         />
-                        <span className="text-xs text-muted-foreground">SP</span>
+                        <span className="text-xs text-muted-foreground shrink-0">SP</span>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 shrink-0 ml-auto sm:ml-0">
                         {row.is_active ? <Badge variant="success" className="text-xs">Active</Badge> : <Badge variant="secondary" className="text-xs">Off</Badge>}
                         <Switch
                           checked={row.is_active}
