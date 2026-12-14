@@ -18,6 +18,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { NativeAdCard } from "@/components/ads/NativeAdCard";
+import { SlidingBanners } from "@/components/dashboard/SlidingBanners";
 
 interface Ad {
   id: string;
@@ -171,13 +172,25 @@ export default function TaskBrowser() {
     if (!selected || !user) return;
     setVerifying(true);
     try {
-      const { error } = await supabase.from("task_submissions").insert({
-        user_id: user.id,
-        ad_id: selected.id,
-        status: "pending",
-        screenshot_urls: [],
-      });
+      const { data: submission, error } = await supabase
+        .from("task_submissions")
+        .insert({
+          user_id: user.id,
+          ad_id: selected.id,
+          status: "pending",
+          screenshot_urls: [],
+        })
+        .select("id")
+        .single();
       if (error) throw error;
+      const { error: notifErr } = await supabase.from("notifications").insert({
+        user_id: user.id,
+        type: "info",
+        title: "Submission received",
+        message: `Your submission${selected.video_description ? ` for "${selected.video_description}"` : ""} is pending verification. Points arrive once approved.`,
+        reference_id: submission?.id ?? null,
+      });
+      if (notifErr) console.error("notification error:", notifErr);
       setVerified(true);
       await refreshProfile();
       toast({ title: "Submission received!", description: "Verification is pending. Points arrive once approved." });
@@ -199,6 +212,7 @@ export default function TaskBrowser() {
 
   return (
     <div className="space-y-6">
+      <SlidingBanners />
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>

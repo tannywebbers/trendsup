@@ -85,6 +85,15 @@ export function SubmissionReviewDialog({ submission, onClose, onUpdate }: Submis
           .eq("id", submission.ad_id);
       }
 
+      const { error: notifErr } = await supabase.from("notifications").insert({
+        user_id: submission.user_id,
+        type: "task_approved",
+        title: "Task approved!",
+        message: `Your submission was approved. You earned ${points} SP.`,
+        reference_id: submission.id,
+      });
+      if (notifErr) console.error("notification error:", notifErr);
+
       toast({ title: "Approved", description: `Task approved. ${points} points awarded.` });
       onClose();
       onUpdate();
@@ -106,6 +115,15 @@ export function SubmissionReviewDialog({ submission, onClose, onUpdate }: Submis
           admin_notes: adminNotes || null,
         })
         .eq("id", submission.id);
+
+      const { error: notifErr } = await supabase.from("notifications").insert({
+        user_id: submission.user_id,
+        type: "task_rejected",
+        title: "Task rejected",
+        message: adminNotes || "Your submission was rejected. Please review the requirements and try again.",
+        reference_id: submission.id,
+      });
+      if (notifErr) console.error("notification error:", notifErr);
 
       toast({ title: "Rejected", description: "Task has been rejected." });
       onClose();

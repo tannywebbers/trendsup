@@ -242,6 +242,28 @@ export default function CheckIn() {
         }
       }
 
+      const { error: notifErr } = await supabase.from("notifications").insert([
+        {
+          user_id: user.id,
+          type: "checkin",
+          title: "Check-in successful",
+          message: `You earned ${DEFAULT_DAILY_REWARD} SP for your daily check-in (${newStreak}-day streak).`,
+          reference_id: checkinRes.id,
+        },
+        ...(milestoneReward
+          ? [
+              {
+                user_id: user.id,
+                type: "checkin_milestone",
+                title: "Milestone reached!",
+                message: `${newStreak}-day streak milestone: +${milestoneReward} SP bonus.`,
+                reference_id: checkinRes.id,
+              },
+            ]
+          : []),
+      ]);
+      if (notifErr) console.error("notification error:", notifErr);
+
       await refreshProfile();
       setLastReward({ reward: DEFAULT_DAILY_REWARD, milestone: milestoneReward });
       await fetchStatus();

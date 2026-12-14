@@ -26,7 +26,6 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useAuth } from "@/hooks/use-auth";
 import { NotificationsDropdown } from "./NotificationsDropdown";
-import { SlidingBanners } from "./SlidingBanners";
 import { AdBanner } from "@/components/ads/AdBanner";
 import { AdPopup } from "@/components/ads/AdPopup";
 import { SocialBar } from "@/components/ads/SocialBar";
@@ -236,9 +235,6 @@ export function DashboardLayout() {
 
         {/* Page Content */}
         <main className="flex-1 p-4 lg:p-6 overflow-auto">
-          {/* Sliding raid/announcement banners */}
-          <SlidingBanners />
-
           {/* Top Banner Ad in Dashboard - Leaderboard format */}
           <AdBanner adType="banner_top" className="w-full flex justify-center mb-4" />
           

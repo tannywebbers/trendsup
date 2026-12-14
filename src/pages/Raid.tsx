@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
+import { SlidingBanners } from "@/components/dashboard/SlidingBanners";
 import { toast } from "sonner";
 
 interface RaidState {
@@ -89,6 +90,13 @@ export default function Raid() {
         return;
       }
       toast.success("Post submitted for the raid!");
+      const { error: notifErr } = await supabase.from("notifications").insert({
+        user_id: user.id,
+        type: "raid",
+        title: "Raid post submitted",
+        message: "Your raid post was submitted and is pending review.",
+      });
+      if (notifErr) console.error("notification error:", notifErr);
       setPostUrl("");
       await fetchState();
     } finally {
@@ -103,6 +111,13 @@ export default function Raid() {
       const { data } = await (supabase.rpc as any)("join_raid", { _user_id: user.id });
       if (data?.success) {
         toast.success(data.message || "Joined the raid!");
+        const { error: notifErr } = await supabase.from("notifications").insert({
+          user_id: user.id,
+          type: "raid",
+          title: "Joined the raid",
+          message: "You're in the raid — engage with the collection before it ends.",
+        });
+        if (notifErr) console.error("notification error:", notifErr);
       } else {
         toast.info(data?.message || "You're already in the raid.");
       }
@@ -144,6 +159,7 @@ export default function Raid() {
 
   return (
     <div className="space-y-6 max-w-3xl">
+      <SlidingBanners />
       {!state?.active ? (
         <Card>
           <CardContent className="p-10 text-center">
