@@ -14,8 +14,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { fetchActivities, Activity } from "./lib/reports";
-import AnalyticsPanel from "./components/AnalyticsPanel";
+import { fetchActivities, fetchPricingRate, fetchPlatformStats, getRange, Activity, PlatformStats } from "./lib/reports";
+import { StatCards } from "./components/StatCards";
 
 const ACTIVITY_ICONS: Record<Activity["kind"], any> = {
   submission: MessageSquare,
@@ -55,6 +55,8 @@ function timeAgo(iso: string): string {
 export default function AdminDashboard() {
   const { toast } = useToast();
   const [activities, setActivities] = useState<Activity[]>([]);
+  const [stats, setStats] = useState<PlatformStats | null>(null);
+  const [currency, setCurrency] = useState<"NGN" | "USD">("NGN");
   const [loading, setLoading] = useState(true);
 
   const fetchData = useCallback(async () => {
@@ -68,6 +70,14 @@ export default function AdminDashboard() {
     } catch (error) {
       console.error("Error fetching activities:", error);
       toast({ variant: "destructive", title: "Error", description: "Failed to load activities." });
+    }
+    try {
+      const range = getRange("monthly", "", "");
+      const rate = await fetchPricingRate();
+      const s = await fetchPlatformStats(range.from, range.to, range.prevFrom, range.prevTo, rate);
+      setStats(s);
+    } catch (error) {
+      console.error("Error fetching dashboard stats:", error);
     } finally {
       setLoading(false);
     }
@@ -81,10 +91,15 @@ export default function AdminDashboard() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold">Dashboard</h1>
-        <p className="text-sm text-muted-foreground">Platform overview — pick a period, compare charts or tile cards</p>
+        <p className="text-sm text-muted-foreground">Platform overview for the last 30 days</p>
       </div>
 
-      <AnalyticsPanel />
+      <StatCards
+        stats={stats}
+        currency={currency}
+        onToggleCurrency={() => setCurrency((c) => (c === "NGN" ? "USD" : "NGN"))}
+        periodLabel="Last 30 days"
+      />
 
       {/* Recent Activities */}
       <div className="bg-card border border-border rounded-xl">
