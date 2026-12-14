@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { trackAdImpression } from "@/lib/analytics";
 
 interface AdPopupProps {
   adType: "popup" | "popunder" | "interstitial";
@@ -60,6 +61,7 @@ export function AdPopup({ adType, showOnce = true }: AdPopupProps) {
         });
         
         setHasShown(true);
+        trackAdImpression(adType);
         if (showOnce) {
           sessionStorage.setItem(storageKey, "true");
         }

@@ -54,7 +54,9 @@ interface RaidSession {
 
 interface SlidingBanner {
   id: string;
-  message: string;
+  message: string | null;
+  image_url: string | null;
+  link_url: string | null;
   is_active: boolean;
   created_at: string;
 }
@@ -70,6 +72,33 @@ function postStatusCfg(status: string): { label: string; variant: "secondary" | 
   if (status === "added") return { label: "Added to collection", variant: "success" };
   if (status === "viewed") return { label: "Viewed", variant: "default" };
   return { label: "Pending review", variant: "secondary" };
+}
+
+function compressBannerImage(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const maxWidth = 1600;
+      const scale = img.naturalWidth > maxWidth ? maxWidth / img.naturalWidth : 1;
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.naturalWidth * scale);
+      canvas.height = Math.round(img.naturalHeight * scale);
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        reject(new Error("Could not process the image."));
+        return;
+      }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      resolve(canvas.toDataURL("image/jpeg", 0.82));
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Could not read that image file."));
+    };
+    img.src = url;
+  });
 }
 
 export default function AdminRaid() {
@@ -88,7 +117,10 @@ export default function AdminRaid() {
     reminder_buffer_minutes: 30,
   });
   const [banners, setBanners] = useState<SlidingBanner[]>([]);
-  const [newBanner, setNewBanner] = useState("");
+  const [bannerLink, setBannerLink] = useState("");
+  const [bannerImage, setBannerImage] = useState<string | null>(null);
+  const [bannerImageName, setBannerImageName] = useState("");
+  const [savingBanner, setSavingBanner] = useState(false);
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState<string | null>(null);
   const [savingSession, setSavingSession] = useState(false);
@@ -222,16 +254,52 @@ export default function AdminRaid() {
     await fetchData();
   };
 
-  const addBanner = async () => {
-    const message = newBanner.trim();
-    if (!message) return;
-    const { error } = await (supabase as any).from("sliding_banners").insert({ message, is_active: true });
-    if (error) {
-      toast({ variant: "destructive", title: "Error", description: "Could not add banner." });
+  const onBannerFile = async (file: File | null) => {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      toast({ variant: "destructive", title: "Not an image", description: "Please choose an image file for the banner." });
       return;
     }
-    setNewBanner("");
-    toast({ title: "Added", description: "Sliding banner is now live." });
+    try {
+      const dataUrl = await compressBannerImage(file);
+      setBannerImage(dataUrl);
+      setBannerImageName(file.name);
+    } catch (err: any) {
+      toast({ variant: "destructive", title: "Image error", description: err?.message || "Could not process that image." });
+    }
+  };
+
+  const addBanner = async () => {
+    const link = bannerLink.trim();
+    if (!bannerImage || !link) return;
+    let parsed: URL;
+    try {
+      parsed = new URL(link);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") throw new Error("bad protocol");
+    } catch {
+      toast({ variant: "destructive", title: "Invalid link", description: "Enter a full link starting with https://" });
+      return;
+    }
+    setSavingBanner(true);
+    const { error } = await (supabase as any)
+      .from("sliding_banners")
+      .insert({ image_url: bannerImage, link_url: parsed.toString(), message: null, is_active: true });
+    setSavingBanner(false);
+    if (error) {
+      const missingColumns = /image_url|link_url|column/i.test(error.message || "");
+      toast({
+        variant: "destructive",
+        title: "Could not add banner",
+        description: missingColumns
+          ? "The banner image columns are not in the database yet — apply migration 20261214090000_analytics_events_banner_images.sql in Supabase first."
+          : "Could not add banner.",
+      });
+      return;
+    }
+    setBannerImage(null);
+    setBannerImageName("");
+    setBannerLink("");
+    toast({ title: "Added", description: "Banner image slide is now live. Clicking it opens the link in a new tab." });
     await fetchData();
   };
 
@@ -451,24 +519,45 @@ export default function AdminRaid() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <div className="flex flex-col sm:flex-row gap-2">
-                <Input
-                  placeholder="e.g. Today's raid starts at 6:00 PM — don't miss it!"
-                  value={newBanner}
-                  onChange={(e) => setNewBanner(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault();
-                      addBanner();
-                    }
-                  }}
-                />
-                <Button variant="gradient" onClick={addBanner} disabled={!newBanner.trim()}>
-                  <Plus className="w-4 h-4 mr-1.5" /> Add Banner
-                </Button>
+              <div className="space-y-2">
+                <div className="grid gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+                  <div className="space-y-1.5">
+                    <Label>Banner image (rectangular)</Label>
+                    <Input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => onBannerFile(e.target.files?.[0] ?? null)}
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Click-through link</Label>
+                    <Input
+                      placeholder="https://example.com/promo"
+                      value={bannerLink}
+                      onChange={(e) => setBannerLink(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          addBanner();
+                        }
+                      }}
+                    />
+                  </div>
+                  <Button variant="gradient" onClick={addBanner} disabled={!bannerImage || !bannerLink.trim() || savingBanner}>
+                    {savingBanner ? <Loader2 className="w-4 h-4 mr-1.5 animate-spin" /> : <Plus className="w-4 h-4 mr-1.5" />} Add Banner
+                  </Button>
+                </div>
+                {bannerImage && (
+                  <div className="space-y-1">
+                    <img src={bannerImage} alt="Banner preview" className="w-full max-w-md aspect-[21/9] object-cover rounded-lg border border-border" />
+                    <p className="text-xs text-muted-foreground truncate">
+                      {bannerImageName} — this rectangle is what members see. Clicking it opens the link in a new tab.
+                    </p>
+                  </div>
+                )}
               </div>
               <p className="text-xs text-muted-foreground">
-                Banners slide across the top of every member's dashboard. They stay until you deactivate or remove them.
+                Banners are image-only slides shown across the top of every member's dashboard. Add an image and a link, and the slide opens that link in a new tab when clicked.
               </p>
 
               <div className="space-y-2 pt-1">
@@ -478,15 +567,40 @@ export default function AdminRaid() {
                   </p>
                 ) : (
                   banners.map((banner) => (
-                    <div key={banner.id} className="flex items-center gap-3 p-3 rounded-xl border border-border">
-                      <span className="w-2 h-2 rounded-full shrink-0 bg-gradient-to-r from-primary to-accent" />
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium truncate">{banner.message}</p>
-                        <p className="text-xs text-muted-foreground">
-                          Added {new Date(banner.created_at).toLocaleDateString()}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-3">
+                    <div key={banner.id} className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 rounded-xl border border-border">
+                      {banner.image_url ? (
+                        <>
+                          <img
+                            src={banner.image_url}
+                            alt="Banner slide"
+                            className="w-full sm:w-44 aspect-[21/9] object-cover rounded-lg border border-border shrink-0"
+                          />
+                          <div className="flex-1 min-w-0">
+                            {banner.link_url ? (
+                              <a href={banner.link_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm font-medium text-primary hover:underline truncate">
+                                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                                <span className="truncate">{banner.link_url}</span>
+                              </a>
+                            ) : (
+                              <p className="text-sm font-medium text-muted-foreground">No link set</p>
+                            )}
+                            <p className="text-xs text-muted-foreground mt-0.5">
+                              Image slide · Added {new Date(banner.created_at).toLocaleDateString()}
+                            </p>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <span className="w-2 h-2 rounded-full shrink-0 bg-gradient-to-r from-primary to-accent" />
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm font-medium truncate">{banner.message}</p>
+                            <p className="text-xs text-muted-foreground">
+                              Text banner (legacy) · Added {new Date(banner.created_at).toLocaleDateString()}
+                            </p>
+                          </div>
+                        </>
+                      )}
+                      <div className="flex items-center gap-3 shrink-0">
                         <Switch checked={banner.is_active} onCheckedChange={() => toggleBanner(banner)} />
                         <Button
                           variant="ghost"

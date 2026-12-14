@@ -80,24 +80,24 @@ export default function Leaderboard() {
   const activeRewards = (data?.rewards || []).filter((r) => r.is_active);
 
   return (
-    <div className="space-y-6 max-w-4xl">
-      <div className="flex items-center gap-3">
-        <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center">
-          <Trophy className="w-6 h-6 text-primary" />
+    <div className="space-y-5 sm:space-y-6 w-full max-w-4xl min-w-0">
+      <div className="flex items-center gap-3 min-w-0">
+        <div className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-primary/10 flex items-center justify-center">
+          <Trophy className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
         </div>
-        <div>
-          <h2 className="text-xl font-semibold">Leaderboard</h2>
-          <p className="text-sm text-muted-foreground">{meta.blurb}</p>
+        <div className="min-w-0">
+          <h2 className="text-lg sm:text-xl font-semibold">Leaderboard</h2>
+          <p className="text-xs sm:text-sm text-muted-foreground">{meta.blurb}</p>
         </div>
       </div>
 
       <Tabs value={period} onValueChange={(v) => setPeriod(v as LeaderboardPeriod)}>
-        <TabsList className="grid grid-cols-2 sm:grid-cols-4">
+        <TabsList className="grid grid-cols-2 sm:grid-cols-4 w-full h-auto gap-1 p-1">
           {(["daily", "weekly", "monthly", "referral"] as LeaderboardPeriod[]).map((p) => {
             const Icon = periodMeta[p].icon;
             return (
-              <TabsTrigger key={p} value={p} disabled={isLoading}>
-                <Icon className="w-4 h-4 mr-2 hidden sm:inline" />
+              <TabsTrigger key={p} value={p} disabled={isLoading} className="min-h-10 px-2 text-[13px] sm:text-sm">
+                <Icon className="w-4 h-4 mr-1.5 hidden sm:inline shrink-0" />
                 {periodMeta[p].label}
               </TabsTrigger>
             );
@@ -107,14 +107,14 @@ export default function Leaderboard() {
         <TabsContent value={period}>
           <div className="grid lg:grid-cols-[1fr_260px] gap-4 mt-4">
             {/* Rankings */}
-            <Card>
-              <CardContent className="p-4">
+            <Card className="min-w-0">
+              <CardContent className="p-3 sm:p-4">
                 {isLoading ? (
                   <div className="flex items-center justify-center h-48">
                     <Loader2 className="w-8 h-8 animate-spin text-primary" />
                   </div>
                 ) : !data?.entries?.length ? (
-                  <div className="text-center py-16 text-muted-foreground">
+                  <div className="text-center py-12 sm:py-16 px-2 text-muted-foreground">
                     <Trophy className="w-10 h-10 mx-auto mb-3 opacity-40" />
                     <p>No rankings yet for this {meta.label.toLowerCase()} period.</p>
                   </div>
@@ -128,22 +128,22 @@ export default function Leaderboard() {
                           initial={{ opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: i * 0.05 }}
-                          className={`flex items-center gap-3 p-3 rounded-xl ${
+                          className={`flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-xl min-w-0 ${
                             isMe ? "bg-primary/10 border border-primary/30" : "bg-muted/20 border border-transparent"
                           }`}
                         >
-                          <div className={`w-9 h-9 rounded-full bg-gradient-to-br ${rankColor(entry.rank)} flex items-center justify-center text-sm font-bold`}>
+                          <div className={`w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full bg-gradient-to-br ${rankColor(entry.rank)} flex items-center justify-center text-xs sm:text-sm font-bold`}>
                             {emojiFor(entry.rank)}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="text-sm font-medium truncate">
+                            <div className="text-[13px] sm:text-sm font-medium truncate">
                               {entry.name || entry.tiktok_username || "TrendUp user"}
-                              {isMe && <Badge variant="gradient" className="ml-2 text-xs">You</Badge>}
+                              {isMe && <Badge variant="gradient" className="ml-2 text-[10px] sm:text-xs align-middle">You</Badge>}
                             </div>
-                            <div className="text-xs text-muted-foreground truncate">@{entry.tiktok_username}</div>
+                            <div className="text-[11px] sm:text-xs text-muted-foreground truncate">@{entry.tiktok_username}</div>
                           </div>
-                          <div className="flex items-center gap-1.5 font-semibold text-primary">
-                            <Coins className="w-4 h-4" />
+                          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 font-semibold text-primary text-sm sm:text-base tabular-nums">
+                            <Coins className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                             {entry.points.toLocaleString()}
                           </div>
                         </motion.div>
@@ -153,7 +153,7 @@ export default function Leaderboard() {
                 )}
 
                 {data?.my_rank != null && (
-                  <div className="mt-4 p-3 rounded-xl border border-border bg-muted/40 text-center text-sm">
+                  <div className="mt-4 p-3 rounded-xl border border-border bg-muted/40 text-center text-sm px-4">
                     You are currently <span className="font-bold text-primary">#{data.my_rank}</span> on the{" "}
                     {meta.label.toLowerCase()} leaderboard.
                   </div>
@@ -162,9 +162,9 @@ export default function Leaderboard() {
             </Card>
 
             {/* Rewards */}
-            <div className="space-y-4">
-              <Card className="bg-gradient-to-br from-primary/15 to-accent/10 border-primary/25">
-                <CardContent className="p-5">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 min-w-0">
+              <Card className="bg-gradient-to-br from-primary/15 to-accent/10 border-primary/25 min-w-0">
+                <CardContent className="p-4 sm:p-5">
                   <div className="flex items-center gap-2 mb-3">
                     <Medal className="w-5 h-5 text-accent" />
                     <h3 className="font-semibold">{meta.label} Rewards</h3>
@@ -176,7 +176,7 @@ export default function Leaderboard() {
                       {activeRewards.map((r) => (
                         <div
                           key={r.rank}
-                          className="flex items-center justify-between p-2.5 rounded-lg bg-card border border-border"
+                          className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-card border border-border"
                         >
                           <div className="flex items-center gap-2">
                             <span className="text-lg">{emojiFor(r.rank)}</span>
@@ -195,8 +195,8 @@ export default function Leaderboard() {
                 </CardContent>
               </Card>
 
-              <Card>
-                <CardContent className="p-5">
+              <Card className="min-w-0">
+                <CardContent className="p-4 sm:p-5">
                   <h3 className="font-semibold text-sm mb-2">How it works</h3>
                   <ul className="text-xs text-muted-foreground space-y-1.5 list-disc pl-4">
                     <li>Earn points from content engagement, check-ins and raids.</li>

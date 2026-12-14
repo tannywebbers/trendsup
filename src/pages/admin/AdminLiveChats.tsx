@@ -13,14 +13,14 @@ const STATUS_STYLES = {
   new: 'bg-sky-50 text-sky-700',
   open: 'bg-emerald-50 text-emerald-700',
   pending: 'bg-amber-50 text-amber-700',
-  resolved: 'bg-brand-50 text-brand-700',
+  resolved: 'bg-primary/10 text-primary',
   closed: 'bg-slate-100 text-slate-600',
 }
 const STATUS_DOTS = {
   new: 'bg-sky-500',
   open: 'bg-emerald-500',
   pending: 'bg-amber-500',
-  resolved: 'bg-brand-500',
+  resolved: 'bg-primary',
   closed: 'bg-slate-400',
 }
 const STATUS_FILTERS = [
@@ -496,8 +496,10 @@ return (
                         setPage(0)
                         setActiveId(null)
                       }}
-                      className={`shrink-0 whitespace-nowrap rounded-full px-2 py-1 text-[11px] font-semibold leading-none transition-colors ${
-                        status === f.value ? 'bg-brand-600 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'
+                      className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-semibold leading-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${
+                        status === f.value
+                          ? 'bg-primary text-primary-foreground shadow-sm'
+                          : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-primary/10 hover:text-primary'
                       }`}
                     >
                       {f.label}
@@ -523,16 +525,16 @@ return (
                       type="button"
                       onClick={() => setActiveId(t.id)}
                       className={`block w-full px-4 py-4 text-left transition-colors hover:bg-slate-50/70 ${
-                        activeId === t.id ? 'bg-brand-50/60' : ''
+                        activeId === t.id ? 'bg-primary/5' : ''
                       }`}
                     >
                       <div className="flex items-start gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-100/70 text-brand-600">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                           <IconUser />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-start justify-between gap-2">
-                            <p className="truncate text-sm font-bold text-ink-950">{t.subject}</p>
+                            <p className="truncate text-sm font-bold text-slate-950">{t.subject}</p>
                             <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${STATUS_STYLES[t.status] || 'bg-slate-100 text-slate-600'}`}>
                               {t.status}
                             </span>
@@ -614,7 +616,7 @@ return (
               ) : (
                 <div className={`grid ${PANEL_H} place-items-center text-center`}>
                   <div>
-                    <p className="text-lg font-medium text-ink-950">Select a ticket</p>
+                    <p className="text-lg font-medium text-slate-950">Select a ticket</p>
                     <p className="mt-1 text-sm text-slate-400">Choose a conversation from the list to start responding.</p>
                   </div>
                 </div>

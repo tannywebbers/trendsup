@@ -87,3 +87,32 @@ user-uploaded env file; app connects through committed public values in `src/con
   totp-setup, admin-login, test-smtp, paystack-initialize, paystack-verify, create-moderator.
 - Supabase auth rate-limits its own built-in emails (recover 429 "email rate limit exceeded")
   — another reason the code-based flow through their SMTP is the primary path.
+
+## Current batch (Dec 14) — analytics, raid banner image, leaderboard mobile, live-chat tabs
+- [ ] DB first: `analytics_events` table (page_view/login/signup/click/ad_impression/ad_click,
+      session_id, path, ad_type, provider) + RLS (public insert, admin select); add
+      `sliding_banners.image_url` + `link_url`, make `message` nullable with
+      image-or-message check. Migration SQL:
+      `supabase/migrations/20261214090000_analytics_events_banner_images.sql`.
+      NOTE: direct DB connection from this machine still blocked (pooler
+      "tenant/user … not found", direct host unresolvable) — SQL must be applied via
+      the connected Supabase tool / SQL editor, then regenerate `database/schema.sql`.
+      App code tolerates the missing table/columns until then.
+- [x] Analytics tracking: `src/lib/analytics.ts` (session id, fire-and-forget insert),
+      global tracker in `__root__` (page views on route change + delegated link/button
+      clicks), login/signup events in `use-auth`, ad impressions/clicks in ad components
+      (`AdBanner`, `GlobalAdSlot`, `SocialBar`, `NativeAdCard`, `AdPopup`)
+- [x] Analytics admin UI (`reports.ts` + `AnalyticsPanel`): page views, sessions, bounce
+      rate (1-page-view sessions), logins, signup rate, clicks, ad impressions by type
+      with clicks/CTR per type, top pages, engagement chart — beyond dashboard stats
+- [x] Raid Manager sliding banner becomes image-only: exactly 2 inputs (image upload,
+      link URL), rectangular preview/list thumbnails, stored as compressed data URL in
+      `image_url`; user-side `SlidingBanners` renders a rectangular image slider where
+      clicking a slide opens `link_url` in a new tab; legacy text banners still render
+- [x] Leaderboard (`src/pages/Leaderboard.tsx`): responsive tabs/header/entry rows/
+      points/reward cards on mobile (no overflow, tap-friendly sizes)
+- [ ] Live chat tabs (`AdminLiveChats.tsx`, `LiveChat.tsx`): `brand-*`/`ink-*` classes do
+      not exist in the theme (active tab was white-on-white/invisible) — replace with
+      real `primary` pink tokens: active = pink bg + white text, inactive hover =
+      light pink bg + pink text (always contrasting, never same-color)
+- [ ] Verify: `npx tsc --noEmit`, `npm run build`, dev-server HTTP checks per change

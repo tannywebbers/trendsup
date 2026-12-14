@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { getGoogleClientId, ensureGoogleAdScript } from "./google";
+import { trackAdImpression } from "@/lib/analytics";
 
 interface AdBannerProps {
   adType: string;
@@ -71,6 +72,7 @@ export function AdBanner({ adType, className = "" }: AdBannerProps) {
       });
       
       setIsLoaded(true);
+      trackAdImpression(adType, provider);
     }
   }, [adCode, isEnabled, provider, isLoaded]);
 

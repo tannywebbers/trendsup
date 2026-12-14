@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { trackAdImpression } from "@/lib/analytics";
 
 interface NativeAdCardProps {
   className?: string;
@@ -64,6 +65,7 @@ export function NativeAdCard({ className = "" }: NativeAdCardProps) {
       });
       
       setIsLoaded(true);
+      trackAdImpression("native_feed");
     }
   }, [adCode, isEnabled, isLoaded]);
 

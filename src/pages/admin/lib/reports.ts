@@ -302,6 +302,10 @@ export interface SeriesBucket {
   revenueNaira: number;
   newUsers: number;
   submissions: number;
+  pageViews: number;
+  logins: number;
+  clicks: number;
+  adImpressions: number;
 }
 
 export async function fetchAnalyticsSeries(
@@ -309,7 +313,7 @@ export async function fetchAnalyticsSeries(
   to: string,
   nairaPerPoint: number
 ): Promise<SeriesBucket[]> {
-  const [txs, profiles, subs] = await Promise.all([
+  const [txs, profiles, subs, events] = await Promise.all([
     fetchTxs(from, to),
     supabase
       .from("profiles")
@@ -323,6 +327,7 @@ export async function fetchAnalyticsSeries(
       .gte("created_at", from)
       .lt("created_at", to)
       .limit(20000),
+    fetchEvents(from, to),
   ]);
 
   const span = new Date(to).getTime() - new Date(from).getTime();
@@ -338,10 +343,10 @@ export async function fetchAnalyticsSeries(
   const getBucket = (t: string) => {
     const start = idx(t);
     let b = buckets.get(start);
-    if (!b) {
-      b = { label: labelFor(start), purchased: 0, rewarded: 0, revenueNaira: 0, newUsers: 0, submissions: 0 };
-      buckets.set(start, b);
-    }
+      if (!b) {
+        b = { label: labelFor(start), purchased: 0, rewarded: 0, revenueNaira: 0, newUsers: 0, submissions: 0, pageViews: 0, logins: 0, clicks: 0, adImpressions: 0 };
+        buckets.set(start, b);
+      }
     return b;
   };
 
@@ -357,7 +362,138 @@ export async function fetchAnalyticsSeries(
   (profiles.data || []).forEach((p: any) => getBucket(p.created_at).newUsers += 1);
   ((subs.data as any) || []).forEach((s: any) => getBucket(s.created_at).submissions += 1);
 
+  events.rows.forEach((e) => {
+    const b = getBucket(e.created_at);
+    if (e.event_type === "page_view") b.pageViews += 1;
+    else if (e.event_type === "login") b.logins += 1;
+    else if (e.event_type === "click" || e.event_type === "ad_click") b.clicks += 1;
+    else if (e.event_type === "ad_impression") b.adImpressions += 1;
+  });
+
   return Array.from(buckets.values()).sort((a, b) => a.label.localeCompare(b.label, "en", { numeric: true }));
+}
+
+export interface AnalyticsEventRow {
+  event_type: string;
+  path: string | null;
+  ad_type: string | null;
+  session_id: string | null;
+  created_at: string;
+}
+
+async function fetchEvents(from: string, to: string): Promise<{ rows: AnalyticsEventRow[]; tracked: boolean }> {
+  const { data, error } = await (supabase as any)
+    .from("analytics_events")
+    .select("event_type, path, ad_type, session_id, created_at")
+    .gte("created_at", from)
+    .lt("created_at", to)
+    .limit(20000);
+  if (error) return { rows: [], tracked: false };
+  return { rows: (data as AnalyticsEventRow[]) || [], tracked: true };
+}
+
+export interface EngagementStats {
+  tracked: boolean;
+  pageViews: number;
+  pageViewsPrev: number;
+  sessions: number;
+  bounceRate: number;
+  logins: number;
+  loginsPrev: number;
+  signups: number;
+  signupRate: number;
+  clicks: number;
+  clicksPrev: number;
+  adImpressions: number;
+  adImpressionsPrev: number;
+  adClicks: number;
+  adCtr: number;
+  topPages: { path: string; views: number }[];
+  adsByType: { adType: string; impressions: number; clicks: number; ctr: number }[];
+}
+
+export async function fetchEngagementStats(
+  from: string,
+  to: string,
+  prevFrom: string,
+  prevTo: string
+): Promise<EngagementStats> {
+  const [cur, prev, profilesCount] = await Promise.all([
+    fetchEvents(from, to),
+    fetchEvents(prevFrom, prevTo),
+    supabase
+      .from("profiles")
+      .select("id", { count: "exact", head: true })
+      .gte("created_at", from)
+      .lt("created_at", to),
+  ]);
+
+  const rows = cur.rows;
+  const count = (list: AnalyticsEventRow[], t: string) => list.filter((r) => r.event_type === t).length;
+
+  const pageViews = count(rows, "page_view");
+  const viewRows = rows.filter((r) => r.event_type === "page_view" && r.session_id);
+
+  const perSession = new Map<string, number>();
+  viewRows.forEach((r) => perSession.set(r.session_id as string, (perSession.get(r.session_id as string) || 0) + 1));
+  const sessions = perSession.size;
+  const bounced = Array.from(perSession.values()).filter((n) => n <= 1).length;
+  const bounceRate = sessions > 0 ? (bounced / sessions) * 100 : 0;
+
+  const eventSignups = count(rows, "signup");
+  const profileSignups = profilesCount.count || 0;
+  const signups = eventSignups > 0 ? eventSignups : profileSignups;
+  const signupRate = sessions > 0 ? (signups / sessions) * 100 : 0;
+
+  const adImpressions = count(rows, "ad_impression");
+  const adClicks = count(rows, "ad_click");
+
+  const pageMap = new Map<string, number>();
+  rows
+    .filter((r) => r.event_type === "page_view")
+    .forEach((r) => pageMap.set(r.path || "(unknown)", (pageMap.get(r.path || "(unknown)") || 0) + 1));
+  const topPages = Array.from(pageMap.entries())
+    .map(([path, views]) => ({ path, views }))
+    .sort((a, b) => b.views - a.views)
+    .slice(0, 8);
+
+  const byType = new Map<string, { impressions: number; clicks: number }>();
+  rows.forEach((r) => {
+    if (r.event_type !== "ad_impression" && r.event_type !== "ad_click") return;
+    const key = r.ad_type || "unknown";
+    const entry = byType.get(key) || { impressions: 0, clicks: 0 };
+    if (r.event_type === "ad_impression") entry.impressions += 1;
+    else entry.clicks += 1;
+    byType.set(key, entry);
+  });
+  const adsByType = Array.from(byType.entries())
+    .map(([adType, v]) => ({
+      adType,
+      impressions: v.impressions,
+      clicks: v.clicks,
+      ctr: v.impressions > 0 ? (v.clicks / v.impressions) * 100 : 0,
+    }))
+    .sort((a, b) => b.impressions - a.impressions);
+
+  return {
+    tracked: cur.tracked,
+    pageViews,
+    pageViewsPrev: count(prev.rows, "page_view"),
+    sessions,
+    bounceRate,
+    logins: count(rows, "login"),
+    loginsPrev: count(prev.rows, "login"),
+    signups,
+    signupRate,
+    clicks: count(rows, "click"),
+    clicksPrev: count(prev.rows, "click"),
+    adImpressions,
+    adImpressionsPrev: count(prev.rows, "ad_impression"),
+    adClicks,
+    adCtr: adImpressions > 0 ? (adClicks / adImpressions) * 100 : 0,
+    topPages,
+    adsByType,
+  };
 }
 
 export function nairaToUsd(naira: number): number {

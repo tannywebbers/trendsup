@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { trackAdImpression } from "@/lib/analytics";
 
 interface AdSlotProps {
   slot: 'top_banner' | 'feed_inline' | 'footer_banner' | 'dashboard_banner' | 'wallet_banner';
@@ -105,6 +106,7 @@ export function GlobalAdSlot({ slot, className = "" }: AdSlotProps) {
     });
     
     setIsLoaded(true);
+    trackAdImpression(adSetting.ad_type);
   };
 
   if (!adSetting?.is_enabled || !adSetting?.ad_code) {
@@ -134,6 +136,7 @@ export function GlobalAdSlot({ slot, className = "" }: AdSlotProps) {
         ref={containerRef}
         className="ad-slot max-w-full"
         data-ad-slot={slot}
+        data-ad-type={adSetting.ad_type}
       />
     </div>
   );

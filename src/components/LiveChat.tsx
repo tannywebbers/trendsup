@@ -610,7 +610,7 @@ function LiveChat() {
                     <button
                       type="button"
                       onClick={() => setConfirmEnd(false)}
-                      className="mt-2.5 text-[11px] font-semibold text-brand-600 hover:text-brand-700"
+                      className="mt-2.5 text-[11px] font-semibold text-primary hover:text-primary/70"
                     >
                       Keep chatting
                     </button>

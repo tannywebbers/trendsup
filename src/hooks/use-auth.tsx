@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState, ReactNode, useCallback 
 import { User, Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { trackEvent } from "@/lib/analytics";
 
 interface Profile {
   id: string;
@@ -242,6 +243,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         profileData = await repairMissingProfile(data.user);
       }
       setProfile(profileData);
+      trackEvent("signup", { userId: data.user.id });
     }
 
     toast({
@@ -275,6 +277,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         profileData = await repairMissingProfile(data.user);
       }
       setProfile(profileData);
+      trackEvent("login", { userId: data.user.id });
     }
 
     toast({

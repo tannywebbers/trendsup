@@ -18,6 +18,7 @@ import { ThemeProvider } from "@/hooks/use-theme";
 import { AuthProvider } from "@/hooks/use-auth";
 import { DBInitProvider } from "@/hooks/use-db-init";
 import { LiveChat } from "@/components/LiveChat";
+import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import { PwaManifestUpdater } from "@/components/PwaManifestUpdater";
 import NotFound from "@/pages/NotFound";
 
@@ -113,6 +114,7 @@ function RootComponent() {
             <AuthProvider>
               {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
               <Outlet />
+              <AnalyticsTracker />
               {/* Global Live Chat */}
               <LiveChat />
               {/* Dynamic PWA Manifest from admin settings */}
