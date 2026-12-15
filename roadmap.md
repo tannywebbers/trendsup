@@ -174,9 +174,14 @@ user-uploaded env file; app connects through committed public values in `src/con
       (`10.19.20.75:10000/health` ? 200); public IP times out from this
       machine (NAT hairpinning) — local dev should override with the LAN
       URL, deployed hosting env must use the public URL.
-- [ ] `TRENDUP_SCRAPER_API_KEY`: awaiting the key from the user. Also set
-      both scraper vars in the deployed hosting env (Lovable) — local
-      `.env` does not reach production. Then smoke-test verify + finalize
-      against the real scraper.
+- [ ] `TRENDUP_SCRAPER_API_KEY`: key received from user and written to local
+      `.env`. Live smoke test then failed on the scraper side —
+      `Billing service is unavailable.` because the scraper process env
+      lacked `SUPABASE_URL` / `SUPABASE_SERVICE_KEY` (its `.env` only had
+      alert vars). Appended both from trendup `.env` into
+      `trendup-scraper/.env` (same Supabase project). Scraper must be
+      restarted to load them; then re-run smoke + snapshot/verify tests.
+      Also set both scraper vars in the deployed hosting env (Lovable) —
+      local `.env` does not reach production.
 - [ ] First live content: creators must create ads; admin creates a raid
       session/link before members can raid/engage.
