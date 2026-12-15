@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Play, MessageCircle, ExternalLink, Copy, Check, Loader2, Coins,
-  CheckCircle2, SkipForward, ShieldAlert, Users, Layers,
+  CheckCircle2, SkipForward, ShieldAlert, Users, Layers, Heart, Eye,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -57,6 +57,9 @@ export default function TaskBrowser() {
   const [commentCopied, setCommentCopied] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [verified, setVerified] = useState(false);
+  const [verifiedPoints, setVerifiedPoints] = useState<number | null>(null);
+  const [verifyMessage, setVerifyMessage] = useState<string | null>(null);
+  const [adStats, setAdStats] = useState<Record<string, any>>({});
 
   const { user, profile, refreshProfile } = useAuth();
   const { toast } = useToast();
@@ -109,6 +112,17 @@ export default function TaskBrowser() {
         .sort((a: any, b: any) => b._w - a._w);
 
       setContents(ads as Ad[]);
+
+      const { data: statsRows } = await (supabase as any)
+        .from("ad_stats_cache")
+        .select("ad_id, stats")
+        .in("ad_id", ads.map((a: any) => a.id));
+      if (statsRows) {
+        const map: Record<string, any> = {};
+        statsRows.forEach((r: any) => { map[r.ad_id] = r.stats; });
+        setAdStats(map);
+      }
+
       await fetchCreators(ads as Ad[]);
     } catch (error) {
       console.error("Error fetching contents:", error);
@@ -127,6 +141,30 @@ export default function TaskBrowser() {
     setGeneratedComment(null);
     setCommentCopied(false);
     setVerified(false);
+    setVerifiedPoints(null);
+    setVerifyMessage(null);
+  };
+
+  const captureSnapshot = useCallback(async (adId: string) => {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) return;
+      await fetch("/api/public/tasks/snapshot", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify({ adId }),
+      });
+    } catch {
+      // Baseline capture is best-effort; verify falls back to manual review.
+    }
+  }, []);
+
+  const openEngage = (ad: Ad) => {
+    setSelected(ad);
+    captureSnapshot(ad.id);
   };
 
   const handleClose = () => {
@@ -168,34 +206,72 @@ export default function TaskBrowser() {
     setTimeout(() => setCommentCopied(false), 3000);
   };
 
+  const submitManual = async () => {
+    const { data: submission, error } = await supabase
+      .from("task_submissions")
+      .insert({
+        user_id: user!.id,
+        ad_id: selected!.id,
+        status: "pending",
+        screenshot_urls: [],
+      })
+      .select("id")
+      .single();
+    if (error) throw error;
+    const { error: notifErr } = await supabase.from("notifications").insert({
+      user_id: user!.id,
+      type: "info",
+      title: "Submission received",
+      message: `Your submission${selected!.video_description ? ` for "${selected!.video_description}"` : ""} is pending verification. Points arrive once approved.`,
+      reference_id: submission?.id ?? null,
+    });
+    if (notifErr) console.error("notification error:", notifErr);
+    setVerified(true);
+    await refreshProfile();
+    toast({ title: "Submission received!", description: "Verification is pending. Points arrive once approved." });
+    setContents((prev) => prev.filter((c) => c.id !== selected!.id));
+  };
+
   const handleVerify = async () => {
     if (!selected || !user) return;
     setVerifying(true);
+    setVerifyMessage(null);
     try {
-      const { data: submission, error } = await supabase
-        .from("task_submissions")
-        .insert({
-          user_id: user.id,
-          ad_id: selected.id,
-          status: "pending",
-          screenshot_urls: [],
-        })
-        .select("id")
-        .single();
-      if (error) throw error;
-      const { error: notifErr } = await supabase.from("notifications").insert({
-        user_id: user.id,
-        type: "info",
-        title: "Submission received",
-        message: `Your submission${selected.video_description ? ` for "${selected.video_description}"` : ""} is pending verification. Points arrive once approved.`,
-        reference_id: submission?.id ?? null,
-      });
-      if (notifErr) console.error("notification error:", notifErr);
-      setVerified(true);
-      await refreshProfile();
-      toast({ title: "Submission received!", description: "Verification is pending. Points arrive once approved." });
-      // Remove this content from the queue
-      setContents((prev) => prev.filter((c) => c.id !== selected.id));
+      const { data: { session } } = await supabase.auth.getSession();
+      let result: any = null;
+      if (session) {
+        const res = await fetch("/api/public/tasks/verify", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${session.access_token}`,
+          },
+          body: JSON.stringify({ adId: selected.id }),
+        }).catch(() => null);
+        result = res ? await res.json().catch(() => null) : null;
+      }
+
+      if (result?.status === "approved") {
+        setVerifiedPoints(result.points ?? selected.points_per_task);
+        setVerified(true);
+        await refreshProfile();
+        toast({
+          title: "Verified & credited!",
+          description: `You earned ${result.points ?? selected.points_per_task} SP.`,
+        });
+        setContents((prev) => prev.filter((c) => c.id !== selected.id));
+        return;
+      }
+
+      if (result?.status === "failed") {
+        const msg = result.message || "Verification incomplete. Complete the listed actions and verify again.";
+        setVerifyMessage(msg);
+        toast({ variant: "destructive", title: "Not verified yet", description: msg });
+        return;
+      }
+
+      // Scraper unconfigured/unavailable or no baseline — manual admin review.
+      await submitManual();
     } catch (error) {
       console.error("Verify error:", error);
       toast({ variant: "destructive", title: "Error", description: "Could not submit verification." });
@@ -312,11 +388,24 @@ export default function TaskBrowser() {
                         <p className="text-sm text-muted-foreground mt-3 line-clamp-2 min-h-[2.5rem]">
                           {ad.video_description || "Tap Engage to see the post and start earning."}
                         </p>
+                        {adStats[ad.id] && (
+                          <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground">
+                            {adStats[ad.id].like_count != null && (
+                              <span className="flex items-center gap-1"><Heart className="w-3.5 h-3.5" />{adStats[ad.id].like_count.toLocaleString()}</span>
+                            )}
+                            {adStats[ad.id].comment_count != null && (
+                              <span className="flex items-center gap-1"><MessageCircle className="w-3.5 h-3.5" />{adStats[ad.id].comment_count.toLocaleString()}</span>
+                            )}
+                            {adStats[ad.id].view_count != null && (
+                              <span className="flex items-center gap-1"><Eye className="w-3.5 h-3.5" />{adStats[ad.id].view_count.toLocaleString()}</span>
+                            )}
+                          </div>
+                        )}
                         <div className="flex items-center justify-between mt-3">
                           <span className="text-xs text-muted-foreground">
                             {ad.required_completions - ad.completed_count} spots left
                           </span>
-                          <Button variant="gradient" size="sm" onClick={() => setSelected(ad)}>
+                          <Button variant="gradient" size="sm" onClick={() => openEngage(ad)}>
                             Engage
                           </Button>
                         </div>
@@ -361,10 +450,21 @@ export default function TaskBrowser() {
               {verified ? (
                 <div className="p-6 text-center space-y-2">
                   <CheckCircle2 className="w-12 h-12 text-success mx-auto" />
-                  <p className="font-medium">Submission received!</p>
-                  <p className="text-sm text-muted-foreground">
-                    Your points will be credited once verification is approved.
-                  </p>
+                  {verifiedPoints != null ? (
+                    <>
+                      <p className="font-medium">Verified & credited!</p>
+                      <p className="text-sm text-muted-foreground">
+                        You earned {verifiedPoints} Streak Points for this engagement.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="font-medium">Submission received!</p>
+                      <p className="text-sm text-muted-foreground">
+                        Your points will be credited once verification is approved.
+                      </p>
+                    </>
+                  )}
                 </div>
               ) : (
                 <>
@@ -434,6 +534,12 @@ export default function TaskBrowser() {
                       <li>Share the post to the chat room with your friends.</li>
                     </ul>
                   </div>
+
+                  {verifyMessage && (
+                    <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/30 text-sm text-destructive">
+                      {verifyMessage}
+                    </div>
+                  )}
 
                   <div className="flex gap-2 pt-1">
                     <Button variant="outline" className="flex-1" onClick={handleSkip}>

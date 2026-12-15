@@ -120,3 +120,42 @@ user-uploaded env file; app connects through committed public values in `src/con
       real `primary` pink tokens: active = pink bg + white text, inactive hover =
       light pink bg + pink text (always contrasting, never same-color)
 - [ ] Verify: `npx tsc --noEmit`, `npm run build`, dev-server HTTP checks per change
+
+## Scraper task verification batch (Dec 14) — trendup-scraper docs
+- [x] DB: `task_verification_snapshots` (per user+ad baseline stats),
+      `ad_stats_cache` (last known stats per ad for task cards),
+      `raid_verifications` (per raid post processing record, unique per post).
+      Migration: `supabase/migrations/20261214160000_scraper_verification.sql`;
+      apply live, patch `database/schema.sql` surgically from catalog defs.
+- [x] Server scraper client (`src/lib/server/scraper.ts`): env
+      `TRENDUP_SCRAPER_URL` / `TRENDUP_SCRAPER_API_KEY` (server-only, unset =
+      graceful fallback to current manual pending-submission flow).
+      Endpoints: /tiktok/video/stats, /tiktok/comments, /tiktok/user/profile
+      with X-API-Key + X-Scraper-Type: tiktok.
+- [x] Browse Contents instant verification:
+      task start -> baseline stats snapshot (+ TikTok profile/avatar sync);
+      Verify -> fresh stats + comments scrape; checks by task_type
+      (like: like_count up; comment: exact generated text by user's username;
+      save: save_count up; watch: views up; follow: author followers up;
+      combo_mini: like+comment; combo_large: like+comment+save+share+repost).
+      Pass -> approved submission + points + transaction + notification.
+      Fail -> per-action missing list, user retries (no manual queue).
+      Scraper down/unconfigured -> fallback to current pending submission.
+- [x] Raid contest finalization (server route, idempotent): at/after raid_end,
+      for each submitted raid post sequentially scrape comments, find
+      participants (submitted a link) among commenters, credit
+      `raid_settings.participation_reward` SP once per user per post, record
+      `raid_verifications` row, aggregate notification per user.
+      Implemented: AdminRaid "Finalize Rewards" button (works after raid end
+      too — last session id is kept in state). Auto-trigger on Raid page not
+      wired (no scheduler) — manual button is the trigger for now.
+- [x] Live stats on Browse Contents cards from `ad_stats_cache`
+      (refreshed on snapshot/verify; snapshot reuses cache fresher than 10 min).
+- [x] Test with local stub scraper: baseline->verify pass, verify fail
+      (missing actions), raid finalize + idempotent rerun; tsc/build/HTTP.
+      E2E passed Dec 14 (stub at 127.0.0.1:8791): combo_mini approved +15 SP
+      with transaction/completed_count/avatar sync, like fail named the
+      missing action with no submission row, re-verify did not double-credit,
+      raid finalize credited 5 SP and rerun was a no-op. Test data cleaned up.
+      Remaining: host the real scraper and set TRENDUP_SCRAPER_URL /
+      TRENDUP_SCRAPER_API_KEY (app falls back to manual review until then).

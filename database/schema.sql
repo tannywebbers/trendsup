@@ -783,6 +783,17 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
+-- Name: ad_stats_cache; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.ad_stats_cache (
+    ad_id uuid NOT NULL,
+    stats jsonb NOT NULL,
+    fetched_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+--
 -- Name: ad_settings; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1389,6 +1400,22 @@ CREATE TABLE public.raid_sessions (
 
 
 --
+-- Name: raid_verifications; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.raid_verifications (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    session_id uuid NOT NULL,
+    raid_post_id uuid NOT NULL,
+    comments_scanned integer DEFAULT 0 NOT NULL,
+    matched_users integer DEFAULT 0 NOT NULL,
+    credited_users integer DEFAULT 0 NOT NULL,
+    reward_points integer DEFAULT 0 NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+--
 -- Name: referral_commissions; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1486,6 +1513,19 @@ CREATE TABLE public.support_tickets (
     assigned_to uuid,
     user_read_at timestamp with time zone,
     staff_read_at timestamp with time zone
+);
+
+
+--
+-- Name: task_verification_snapshots; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.task_verification_snapshots (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    user_id uuid NOT NULL,
+    ad_id uuid NOT NULL,
+    baseline_stats jsonb NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL
 );
 
 
@@ -2006,6 +2046,46 @@ ALTER TABLE ONLY public.analytics_events
 
 
 --
+-- Name: ad_stats_cache ad_stats_cache_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.ad_stats_cache
+    ADD CONSTRAINT ad_stats_cache_pkey PRIMARY KEY (ad_id);
+
+
+--
+-- Name: raid_verifications raid_verifications_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.raid_verifications
+    ADD CONSTRAINT raid_verifications_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: raid_verifications raid_verifications_raid_post_id_key; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.raid_verifications
+    ADD CONSTRAINT raid_verifications_raid_post_id_key UNIQUE (raid_post_id);
+
+
+--
+-- Name: task_verification_snapshots task_verification_snapshots_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.task_verification_snapshots
+    ADD CONSTRAINT task_verification_snapshots_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: task_verification_snapshots task_verification_snapshots_user_id_ad_id_key; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.task_verification_snapshots
+    ADD CONSTRAINT task_verification_snapshots_user_id_ad_id_key UNIQUE (user_id, ad_id);
+
+
+--
 -- Name: sliding_banners sliding_banners_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2273,6 +2353,20 @@ CREATE INDEX raid_sessions_active_idx ON public.raid_sessions USING btree (is_ac
 --
 
 CREATE INDEX analytics_events_ad_type_idx ON public.analytics_events USING btree (ad_type, created_at DESC);
+
+
+--
+-- Name: task_verification_snapshots_user_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX task_verification_snapshots_user_idx ON public.task_verification_snapshots USING btree (user_id);
+
+
+--
+-- Name: raid_verifications_session_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX raid_verifications_session_idx ON public.raid_verifications USING btree (session_id);
 
 
 --
@@ -2610,6 +2704,46 @@ ALTER TABLE ONLY public.referrals
 
 
 --
+-- Name: ad_stats_cache ad_stats_cache_ad_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.ad_stats_cache
+    ADD CONSTRAINT ad_stats_cache_ad_id_fkey FOREIGN KEY (ad_id) REFERENCES public.ads(id) ON DELETE CASCADE NOT VALID;
+
+
+--
+-- Name: raid_verifications raid_verifications_raid_post_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.raid_verifications
+    ADD CONSTRAINT raid_verifications_raid_post_id_fkey FOREIGN KEY (raid_post_id) REFERENCES public.raid_posts(id) ON DELETE CASCADE NOT VALID;
+
+
+--
+-- Name: raid_verifications raid_verifications_session_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.raid_verifications
+    ADD CONSTRAINT raid_verifications_session_id_fkey FOREIGN KEY (session_id) REFERENCES public.raid_sessions(id) ON DELETE CASCADE NOT VALID;
+
+
+--
+-- Name: task_verification_snapshots task_verification_snapshots_ad_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.task_verification_snapshots
+    ADD CONSTRAINT task_verification_snapshots_ad_id_fkey FOREIGN KEY (ad_id) REFERENCES public.ads(id) ON DELETE CASCADE NOT VALID;
+
+
+--
+-- Name: task_verification_snapshots task_verification_snapshots_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.task_verification_snapshots
+    ADD CONSTRAINT task_verification_snapshots_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE NOT VALID;
+
+
+--
 -- Name: analytics_events analytics_events_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2759,6 +2893,27 @@ CREATE POLICY "Admins can manage all ads" ON public.ads USING (public.has_role(a
 --
 
 CREATE POLICY "Admins and moderators can read analytics events" ON public.analytics_events FOR SELECT TO authenticated USING ((public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'moderator'::public.app_role)));
+
+
+--
+-- Name: ad_stats_cache "Anyone can read ad stats cache"; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY "Anyone can read ad stats cache" ON public.ad_stats_cache FOR SELECT TO anon, authenticated USING (true);
+
+
+--
+-- Name: raid_verifications "Admins and moderators can read raid verifications"; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY "Admins and moderators can read raid verifications" ON public.raid_verifications FOR SELECT TO authenticated USING ((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'moderator'::app_role)));
+
+
+--
+-- Name: task_verification_snapshots "Users can manage own verification snapshots"; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY "Users can manage own verification snapshots" ON public.task_verification_snapshots TO authenticated USING ((auth.uid() = user_id)) WITH CHECK ((auth.uid() = user_id));
 
 
 --
@@ -3671,6 +3826,27 @@ ALTER TABLE public.referrals ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE public.analytics_events ENABLE ROW LEVEL SECURITY;
 
+
+--
+-- Name: ad_stats_cache; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.ad_stats_cache ENABLE ROW LEVEL SECURITY;
+
+
+--
+-- Name: raid_verifications; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.raid_verifications ENABLE ROW LEVEL SECURITY;
+
+
+--
+-- Name: task_verification_snapshots; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.task_verification_snapshots ENABLE ROW LEVEL SECURITY;
+
 --
 -- Name: sliding_banners; Type: ROW SECURITY; Schema: public; Owner: -
 --
@@ -4026,6 +4202,15 @@ GRANT ALL ON TABLE public.analytics_events TO service_role;
 
 
 --
+-- Name: TABLE ad_stats_cache; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.ad_stats_cache TO anon;
+GRANT ALL ON TABLE public.ad_stats_cache TO authenticated;
+GRANT ALL ON TABLE public.ad_stats_cache TO service_role;
+
+
+--
 -- Name: TABLE announcements; Type: ACL; Schema: public; Owner: -
 --
 
@@ -4278,6 +4463,15 @@ GRANT ALL ON TABLE public.referrals TO service_role;
 
 
 --
+-- Name: TABLE raid_verifications; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.raid_verifications TO anon;
+GRANT ALL ON TABLE public.raid_verifications TO authenticated;
+GRANT ALL ON TABLE public.raid_verifications TO service_role;
+
+
+--
 -- Name: TABLE sliding_banners; Type: ACL; Schema: public; Owner: -
 --
 
@@ -4311,6 +4505,15 @@ GRANT ALL ON TABLE public.support_messages TO service_role;
 GRANT ALL ON TABLE public.support_tickets TO anon;
 GRANT ALL ON TABLE public.support_tickets TO authenticated;
 GRANT ALL ON TABLE public.support_tickets TO service_role;
+
+
+--
+-- Name: TABLE task_verification_snapshots; Type: ACL; Schema: public; Owner: -
+--
+
+GRANT ALL ON TABLE public.task_verification_snapshots TO anon;
+GRANT ALL ON TABLE public.task_verification_snapshots TO authenticated;
+GRANT ALL ON TABLE public.task_verification_snapshots TO service_role;
 
 
 --

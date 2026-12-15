@@ -263,6 +263,22 @@ export async function requireAdmin(request: Request): Promise<{ userId: string }
   return { userId: user.id };
 }
 
+/**
+ * Verify that the request carries a valid Supabase bearer token belonging to
+ * any signed-in user. Throws on failure. Returns the user id.
+ */
+export async function requireUser(request: Request): Promise<{ userId: string }> {
+  const authHeader = request.headers.get("Authorization") ?? "";
+  const token = authHeader.replace(/^Bearer\s+/i, "").trim();
+  if (!token) throw new Error("unauthorized");
+
+  const admin = await getAdmin();
+  const { data, error: userError } = await admin.auth.getUser(token);
+  const user = data?.user;
+  if (userError || !user) throw new Error("unauthorized");
+  return { userId: user.id };
+}
+
 export function errorResponse(code: string, status: number) {
   return Response.json({ error: code }, { status });
 }

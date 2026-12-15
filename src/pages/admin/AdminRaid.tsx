@@ -127,6 +127,9 @@ export default function AdminRaid() {
   const [linkDialogOpen, setLinkDialogOpen] = useState(false);
   const [newLink, setNewLink] = useState("");
   const [savingLink, setSavingLink] = useState(false);
+  const [lastSessionId, setLastSessionId] = useState<string | null>(null);
+  const [finalizing, setFinalizing] = useState(false);
+  const [finalizeResult, setFinalizeResult] = useState<string | null>(null);
 
   const fetchData = useCallback(async () => {
     setLoading(true);
@@ -145,6 +148,7 @@ export default function AdminRaid() {
     if (active && active.raid_end && new Date(active.raid_end).getTime() <= Date.now()) {
       await (supabase as any).from("raid_sessions").update({ is_active: false, raid_link: null }).eq("id", active.id);
       setSession(null);
+      setLastSessionId(active.id);
       setRaidEnded(true);
       postsData = [];
     } else {
@@ -254,6 +258,38 @@ export default function AdminRaid() {
     await fetchData();
   };
 
+  const finalizeRaid = async () => {
+    const sessionId = session?.id || lastSessionId;
+    if (!sessionId) return;
+    setFinalizing(true);
+    setFinalizeResult(null);
+    try {
+      const { data: { session: authSession } } = await supabase.auth.getSession();
+      if (!authSession) throw new Error("not signed in");
+      const res = await fetch("/api/public/admin/finalize-raid", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authSession.access_token}`,
+        },
+        body: JSON.stringify({ sessionId }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok) {
+        throw new Error(data?.error || `request failed (${res.status})`);
+      }
+      const summary = `Processed ${data.processed} post(s), credited ${data.creditedTotal} member(s) at ${data.rewardPerUser} SP each.`;
+      setFinalizeResult(summary);
+      toast({ title: "Raid finalized", description: summary });
+    } catch (err: any) {
+      const msg = err?.message || "Could not finalize raid rewards.";
+      setFinalizeResult(`Finalization failed: ${msg}`);
+      toast({ variant: "destructive", title: "Finalize failed", description: msg });
+    } finally {
+      setFinalizing(false);
+    }
+  };
+
   const onBannerFile = async (file: File | null) => {
     if (!file) return;
     if (!file.type.startsWith("image/")) {
@@ -349,6 +385,16 @@ export default function AdminRaid() {
                 Submitted Posts
                 <Badge variant="secondary">{posts.length}</Badge>
               </CardTitle>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={finalizeRaid}
+                  disabled={finalizing || !(session || lastSessionId)}
+                >
+                  {finalizing ? <Loader2 className="w-4 h-4 mr-1.5 animate-spin" /> : <Zap className="w-4 h-4 mr-1.5" />}
+                  Finalize Rewards
+                </Button>
               <Dialog open={linkDialogOpen} onOpenChange={setLinkDialogOpen}>
                 <DialogTrigger asChild>
                   <Button variant="gradient" size="sm">
@@ -375,8 +421,12 @@ export default function AdminRaid() {
                   </DialogFooter>
                 </DialogContent>
               </Dialog>
+              </div>
             </CardHeader>
             <CardContent className="space-y-3">
+              {finalizeResult && (
+                <p className="text-sm rounded-lg border border-border bg-muted/30 p-3">{finalizeResult}</p>
+              )}
               {loading ? (
                 <div className="flex justify-center py-10">
                   <Loader2 className="w-8 h-8 animate-spin text-primary" />
