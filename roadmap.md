@@ -178,8 +178,10 @@ user-uploaded env file; app connects through committed public values in `src/con
       `.env`. Live smoke test then failed on the scraper side —
       `Billing service is unavailable.` because the scraper process env
       lacked `SUPABASE_URL` / `SUPABASE_SERVICE_KEY` (its `.env` only had
-      alert vars). Appended both from trendup `.env` into
-      `trendup-scraper/.env` (same Supabase project). Scraper must be
+      alert vars). First appended values from trendup `.env` (wrong
+      project); user then supplied the scraper billing project
+      (`hinlctaizcbtsxuwbixu`) — `SUPABASE_URL` + `SUPABASE_SERVICE_KEY`
+      in `trendup-scraper/.env` now point there. Scraper must be
       restarted to load them; then re-run smoke + snapshot/verify tests.
       Also set both scraper vars in the deployed hosting env (Lovable) —
       local `.env` does not reach production.
