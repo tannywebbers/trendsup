@@ -159,3 +159,24 @@ user-uploaded env file; app connects through committed public values in `src/con
       raid finalize credited 5 SP and rerun was a no-op. Test data cleaned up.
       Remaining: host the real scraper and set TRENDUP_SCRAPER_URL /
       TRENDUP_SCRAPER_API_KEY (app falls back to manual review until then).
+
+## Dec 15 — raid RPCs + scraper hosting
+- [x] Raid RPCs were missing live (`get_raid_state`, `join_raid`,
+      `submit_raid_post` all absent) — member Raid page state/join/submit
+      were broken. Implemented to the exact `Raid.tsx` contracts in
+      `supabase/migrations/20261215130000_raid_rpcs.sql`, applied live,
+      mirrored into `database/schema.sql` (function bodies + ACLs).
+      Verified as a signed-in user: state active/link, join + double-join
+      rejection, non-TikTok rejection, submit + one-per-day rejection,
+      joined/today_post in state. Test user/session/post cleaned up.
+- [x] Scraper hosted by user on port 10000. `TRENDUP_SCRAPER_URL` added to
+      local `.env` as `http://102.36.230.200:10000`. LAN health OK
+      (`10.19.20.75:10000/health` ? 200); public IP times out from this
+      machine (NAT hairpinning) — local dev should override with the LAN
+      URL, deployed hosting env must use the public URL.
+- [ ] `TRENDUP_SCRAPER_API_KEY`: awaiting the key from the user. Also set
+      both scraper vars in the deployed hosting env (Lovable) — local
+      `.env` does not reach production. Then smoke-test verify + finalize
+      against the real scraper.
+- [ ] First live content: creators must create ads; admin creates a raid
+      session/link before members can raid/engage.
