@@ -181,9 +181,19 @@ user-uploaded env file; app connects through committed public values in `src/con
       alert vars). First appended values from trendup `.env` (wrong
       project); user then supplied the scraper billing project
       (`hinlctaizcbtsxuwbixu`) — `SUPABASE_URL` + `SUPABASE_SERVICE_KEY`
-      in `trendup-scraper/.env` now point there. Scraper must be
-      restarted to load them; then re-run smoke + snapshot/verify tests.
-      Also set both scraper vars in the deployed hosting env (Lovable) —
-      local `.env` does not reach production.
+      in `trendup-scraper/.env` now point there. Restarted by user; live
+      smoke (Dec 16): billing/auth fixed, comments endpoint 200 (49s, 0
+      comments), but video/stats (500/VIDEO_NOT_FOUND after ~95-105s) and
+      user/profile (USER_NOT_FOUND after ~80s) scrapes fail server-side —
+      cookie/session (Akamai) rejection pattern; comments path unaffected.
+      Scraper client timeout raised 45s -> 180s (real scrapes take
+      50-105s). Route test vs real scraper: snapshot soft-fails gracefully,
+      verify returns manual/no_baseline. Remaining: user refreshes scraper
+      cookie/session until stats+profile succeed, confirms external
+      reachability (LAN self-connect is firewall-blocked on this host;
+      localhost works), then re-run snapshot->verify pass cycle. Also set
+      both scraper vars in the deployed hosting env (Lovable) — local
+      `.env` does not reach production. Note: production serverless
+      timeouts may cap below real scrape durations -> manual fallback.
 - [ ] First live content: creators must create ads; admin creates a raid
       session/link before members can raid/engage.

@@ -52,7 +52,8 @@ async function postJson(path: string, body: unknown): Promise<any> {
   if (!configured) throw new ScraperError("scraper_not_configured", 503);
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 45000);
+  // Real TikTok scrapes take 50-105s (browser SSR + retries); 45s was too tight.
+  const timer = setTimeout(() => controller.abort(), 180000);
   let res: Response;
   try {
     res = await fetch(`${url}${path}`, {
