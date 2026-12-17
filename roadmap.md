@@ -197,3 +197,21 @@ user-uploaded env file; app connects through committed public values in `src/con
       timeouts may cap below real scrape durations -> manual fallback.
 - [ ] First live content: creators must create ads; admin creates a raid
       session/link before members can raid/engage.
+
+## Dec 17 — admin manual credit balance bug
+- [x] Bug: admin manual credit/debit (AdminUserDetail.handleCreditDebit) and task
+      approval (AdminPanel line 193) update `profiles.tik_points` through the
+      client (auth.uid() = admin). The profiles UPDATE RLS policy
+      "Users can update own profile" (qual auth.uid() = user_id) matches zero
+      rows when crediting someone else; PostgREST returns success with 0 rows
+      affected, so transaction + notification are written but tik_points never
+      changes. Confirmed live: esod1st had an admin_credit 5000 transaction but
+      balance stuck at 10.
+- [x] Fix: migration `supabase/migrations/20261217150000_admin_profile_update_rls.sql`
+      adds policy "Admins and moderators can update profiles" (USING/WITH CHECK
+      has_role admin or moderator). Applied live, verified end-to-end:
+      superadmin client PATCH now returns the target row (was 0 rows).
+      Patched `database/schema.sql`.
+- [x] Restored esod1st's missing 5000 points via service role: balance 10 -> 5010.
+      esod1st (marvellousbenjamin02@gmail.com, tiktok_username=esod1st) can now
+      create ads.
